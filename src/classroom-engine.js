@@ -12,7 +12,7 @@ const classHas=(list,id)=>list.some(x=>x[0]===id);
 export function classInitial(){return {kind:"research",scope:"basic",custom:[6,8,26],count:10,quizMode:"symbol",blank:"symbol",difficulty:"easy",seed:1,printPart:"both",ink:"mono",researchCount:3,projection:"periodic",projectZ:6,projectIndex:0,projectReveal:false}}
 export function classPool(s){return (s.scope==="basic"?classBasic:s.scope==="first20"?Array.from({length:20},(_,i)=>i+1):s.scope==="custom"?s.custom:elements.map(e=>e.z)).filter(classValid)}
 export function classShuffle(list,seed){const a=[...list];let n=(seed>>>0)||1;for(let i=a.length-1;i>0;i--){n=(Math.imul(n,1664525)+1013904223)>>>0;const j=n%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
-export function classSelected(s,max=118){return s.scope==="custom"?classPool(s).slice(0,max):classShuffle(classPool(s),s.seed).slice(0,max)}
+export function classSelected(s,max=118){return classShuffle(classPool(s),s.seed).slice(0,max)}
 export function classSymbolQuestions(s){return classSelected(s,s.count).map((z,i)=>{const e=byZ[z],kind=s.quizMode==="mixed"?["symbol","name","number"][i%3]:s.quizMode;return {z,kind,prompt:kind==="name"?e.symbol+" の元素名":kind==="number"?e.name+" の原子番号":e.name+" の元素記号",correct:kind==="name"?e.name:kind==="number"?String(z):e.symbol,explanation:e.name+"（"+e.symbol+"）、原子番号 "+z}})}
 export function classTestPool(level){const range=level==="easy"?[1,4]:level==="standard"?[3,8]:[6,10];return towerFloors.filter(f=>f.tier>=range[0]&&f.tier<=range[1]).flatMap(f=>f.questions)}
 export function classTestQuestions(s){return classShuffle(classTestPool(s.difficulty),s.seed).slice(0,s.count).map((q,i)=>({...q,options:classShuffle(q.options,s.seed*53+i*137+17)}))}
@@ -21,15 +21,15 @@ export function classPageParts(s){if(s.kind==="research"||s.kind==="cards"||s.ki
 export function classAct(s,action,value){const n=Number(value);
  switch(action){
  case "kind":return classHas(classKinds,value)?{...s,kind:value}:s;
- case "scope":return classHas(classScopes,value)?{...s,scope:value}:s;
- case "custom":return classValid(n)?{...s,custom:s.custom.includes(n)?s.custom.filter(z=>z!==n):[...s.custom,n].sort((a,b)=>a-b)}:s;
- case "custom-clear":return {...s,custom:[]};
- case "custom-basic":return {...s,custom:[...classBasic].sort((a,b)=>a-b)};
- case "count":return [5,10,20,30].includes(n)?{...s,count:n}:s;
+ case "scope":return classHas(classScopes,value)?{...s,scope:value,projectIndex:0,projectReveal:false}:s;
+ case "custom":return classValid(n)?{...s,custom:s.custom.includes(n)?s.custom.filter(z=>z!==n):[...s.custom,n].sort((a,b)=>a-b),projectIndex:0,projectReveal:false}:s;
+ case "custom-clear":return {...s,custom:[],projectIndex:0,projectReveal:false};
+ case "custom-basic":return {...s,custom:[...classBasic].sort((a,b)=>a-b),projectIndex:0,projectReveal:false};
+ case "count":return [5,10,20,30].includes(n)?{...s,count:n,projectIndex:0,projectReveal:false}:s;
  case "research-count":return [1,2,3,4,5,6].includes(n)?{...s,researchCount:n}:s;
  case "quiz-mode":return classHas(classQuizModes,value)?{...s,quizMode:value}:s;
  case "blank":return classHas(classBlankModes,value)?{...s,blank:value}:s;
- case "difficulty":return classHas(classDifficulty,value)?{...s,difficulty:value}:s;
+ case "difficulty":return classHas(classDifficulty,value)?{...s,difficulty:value,projectIndex:0,projectReveal:false}:s;
  case "part":return classHas(classPrintParts,value)?{...s,printPart:value}:s;
  case "ink":return ["mono","color"].includes(value)?{...s,ink:value}:s;
  case "shuffle":return {...s,seed:s.seed>=1000000?1:s.seed+1,projectIndex:0,projectReveal:false};
