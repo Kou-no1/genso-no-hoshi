@@ -29,6 +29,7 @@ const uiMenu=[
  {id:"classroom",tag:"FOR CLASSROOM",title:"授業・教材作成室",kana:"じゅぎょう・きょうざいさくせいしつ",desc:"プリントと大型画面で学ぶ"}
 ];
 function uiArt(id){
+ if(id==="atlas")return '<div class="specimen-mosaic" aria-hidden="true"><img src="./assets/specimens/079.webp" alt="" loading="lazy" decoding="async"><img src="./assets/specimens/083.webp" alt="" loading="lazy" decoding="async"><img src="./assets/specimens/016.webp" alt="" loading="lazy" decoding="async"></div>';
  if(id==="quest")return '<img src="./assets/fields/space.svg" alt="" loading="lazy" decoding="async">';
  const patterns={
  periodic:'<g transform="translate(15 20)">'+Array.from({length:4},(_,y)=>Array.from({length:9},(_,x)=>y<2&&x>1&&x<6?"":'<rect x="'+x*15+'" y="'+y*18+'" width="12" height="15" rx="2" fill="'+(x===8?"#b7a3d7":x<2?"#dfbe82":x>5?"#72c6c5":"#76a7cd")+'" opacity="'+(0.65+(x+y)%3*.13)+'"/>').join("")).join("")+'</g>',

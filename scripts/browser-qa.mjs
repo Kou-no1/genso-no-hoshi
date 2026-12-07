@@ -33,7 +33,7 @@ try{
  await p.locator('[data-filter-toggle]').click();await p.locator('button[data-family="noble"]').click();assert.match(await p.locator('#result-count').innerText(),/7 \/ 118/);
  await p.locator('[data-search-clear]').click();assert.match(await p.locator('#result-count').innerText(),/118 \/ 118/);
  report.interactions.push('periodic table, filter, clear and persistent view');
- await go(p,'element/6');assert.ok(await p.locator('.element-intro').count()===1);await p.locator('[data-discover="6"]').click();await go(p,'collection');assert.ok(await p.locator('.collectible').count()>0);
+ await go(p,'element/6');assert.ok(await p.locator('.element-intro').count()===1);await p.locator('.specimen-figure img').waitFor({state:'visible'});await p.waitForFunction(()=>document.querySelector('.specimen-figure img')?.naturalWidth>0);assert.match(await p.locator('.specimen-figure img').getAttribute('src'),/006\.webp$/);await p.locator('[data-discover="6"]').click();await go(p,'collection');assert.ok(await p.locator('.collectible').count()>0);
  await go(p,'lab/molecule');await p.locator('[data-lab-action="mol-example"][data-lab-value="water"]').click();assert.match(await p.locator('#lab-result').innerText(),/H₂O/);
  await go(p,'tower-floor/1');const answer=p.locator('.tower-answer').filter({has:p.getByText('H',{exact:true})});await answer.click();assert.match(await p.locator('.tower-feedback').innerText(),/1階クリア/);
  report.interactions.push('collection, molecule and tower');
@@ -50,6 +50,6 @@ try{
  report.interactions.push('projection answer reveal and reset');
  await p.evaluate(()=>navigator.serviceWorker.ready);await p.waitForFunction(()=>!!navigator.serviceWorker.controller,null,{timeout:20000});await context.setOffline(true);await p.reload();await p.locator('.projection-shell').waitFor();
  for(const route of ['home','map','element/118','quest','field/space','lab/atom','tower','classroom']){await go(p,route);report.offline.push(route)}
- await context.close();assert.deepEqual(report.pageErrors,[]);assert.equal(report.overflows.length,0,JSON.stringify(report.overflows));
+ await go(p,'element/6');await p.waitForFunction(()=>document.querySelector('.specimen-figure img')?.naturalWidth>0);report.offline.push('element/6 photograph');await context.close();assert.deepEqual(report.pageErrors,[]);assert.equal(report.overflows.length,0,JSON.stringify(report.overflows));
  console.log(JSON.stringify({viewportChecks:report.viewportChecks.length,interactions:report.interactions,print:report.print,offline:report.offline},null,2));
 }finally{await writeFile(out+'/report.json',JSON.stringify(report,null,2));await browser?.close();server.kill()}
