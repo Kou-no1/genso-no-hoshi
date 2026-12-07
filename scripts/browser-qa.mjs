@@ -24,7 +24,7 @@ try{
    await go(page,route);await overflow(page,route,width);if(route==='home'){assert.equal(await page.locator('main').evaluate(e=>getComputedStyle(e).outlineStyle),'none');}
    if([390,1440].includes(width)&&['home','guide','more','map','atlas','element/6','element/26','element/29','quest','field/space','field/volcano','field/mine','field/ocean','field/life','field/future','field/unknown','lab','lab/atom','lab/molecule','tower','classroom','projection'].includes(route))await page.screenshot({path:out+'/'+width+'-'+route.replaceAll('/','-')+'.png',fullPage:true,animations:'disabled'});
   }
-  await context.close();
+  await page.goto(base+'guide/');await page.locator('.feature-grid').waitFor();await overflow(page,'public-guide',width);if([390,1440].includes(width))await page.screenshot({path:out+'/'+width+'-public-guide.png',fullPage:true,animations:'disabled'});await context.close();
  }
  const context=await browser.newContext({viewport:{width:390,height:844},acceptDownloads:true});
  const p=await context.newPage();p.on('pageerror',e=>report.pageErrors.push(String(e)));
