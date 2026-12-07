@@ -2,8 +2,8 @@
 let installPrompt=null,registration=null;
 const pwaNotify=()=>window.dispatchEvent(new Event("genso-pwa-change"));
 export const canInstall=()=>Boolean(installPrompt);
-export const hasUpdate=()=>Boolean(registration?.waiting&&navigator.serviceWorker.controller);
-export const offlineReady=()=>Boolean(navigator.serviceWorker?.controller);
+export const hasUpdate=()=>Boolean(registration?.waiting&&typeof navigator!=="undefined"&&navigator.serviceWorker?.controller);
+export const offlineReady=()=>Boolean(typeof navigator!=="undefined"&&navigator.serviceWorker?.controller);
 export async function requestInstall(){if(!installPrompt)return false;const prompt=installPrompt;installPrompt=null;pwaNotify();await prompt.prompt();return (await prompt.userChoice).outcome==="accepted"}
 export function requestUpdate(){if(!hasUpdate())return false;registration.waiting.postMessage({type:"SKIP_WAITING"});return true}
 export function initPwa(){
