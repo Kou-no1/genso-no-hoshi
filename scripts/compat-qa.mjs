@@ -37,7 +37,7 @@ try{
   for(const route of routes){await open(p,route);await layout(p,profile[0],route)}
   await p.goto(base+"guide/");await p.locator(".feature-grid").waitFor();await layout(p,profile[0],"public-guide");
   assert.ok(await p.locator(".hero h1").evaluate(e=>e.getBoundingClientRect().height<=parseFloat(getComputedStyle(e).lineHeight)*2+2),"Guide headline wrap in "+profile[0]);
-  for(const route of ["home","map","element/26","lab/atom","classroom","projection"]){await p.goto(base+"#"+route);await p.waitForFunction(r=>document.documentElement.dataset.route===r.split("/")[0],route);await p.screenshot({path:out+"/"+profile[0]+"-"+route.replaceAll("/","-")+".png",fullPage:false,animations:"disabled"})}
+  for(const route of ["home","map","element/26","lab/atom","classroom","projection"]){await p.goto(base+"#"+route);await p.waitForFunction(r=>document.documentElement.dataset.route===r.split("/")[0],route);await p.evaluate(async()=>{if(document.fonts)await document.fonts.ready});await p.waitForFunction(()=>Array.from(document.images).filter(img=>{const r=img.getBoundingClientRect();return !img.hidden&&r.width>0&&r.height>0&&r.top<innerHeight&&r.bottom>0&&r.left<innerWidth&&r.right>0}).every(img=>img.complete&&img.naturalWidth>0),null,{timeout:15000});if(profile[0]==="phone-landscape"&&route==="map"){assert.ok(await p.locator("#results").evaluate(el=>el.getBoundingClientRect().top<innerHeight),"landscape results must start in viewport")}await p.screenshot({path:out+"/"+profile[0]+"-"+route.replaceAll("/","-")+".png",fullPage:false,animations:"disabled"})}
   await context.close();
  }
  const context=await browser.newContext(options(profiles[0])),p=await context.newPage();monitor(p);await p.goto(base);await p.locator(".home-hero").waitFor();
@@ -61,7 +61,7 @@ try{
  await open(p,"classroom");await p.locator('[data-class-action="kind"][data-class-value="periodic"]').tap();assert.equal(await p.locator(".sheet-cell").count(),236);await p.emulateMedia({media:"print"});assert.equal(await p.locator(".class-controls").evaluate(e=>getComputedStyle(e).display),"none");await p.emulateMedia({media:"screen"});
  await open(p,"projection");await p.locator('[data-class-action="projection"][data-class-value="flash"]').tap();assert.match(await p.locator(".project-flash h2").innerText(),/？/);await p.locator('[data-class-action="project-reveal"]').tap();assert.doesNotMatch(await p.locator(".project-flash h2").innerText(),/？/);
  report.interactions.push("print stylesheet and projection reveal (physical printing not tested)");
- await p.evaluate(()=>navigator.serviceWorker.ready);await p.waitForFunction(()=>navigator.serviceWorker.controller?.scriptURL===new URL("./sw.js",location.href).href,null,{timeout:30000});
+ await p.waitForFunction(()=>navigator.serviceWorker.controller?.scriptURL===new URL("./sw.js",location.href).href,null,{timeout:30000});
  const registration=await p.evaluate(async()=>(await navigator.serviceWorker.getRegistration()).scope);assert.equal(registration,base);
  await context.setOffline(true);await p.reload();await p.locator(".projection-shell").waitFor();
  for(const route of ["home","map","element/26","quest","field/life","lab/atom","tower","classroom","guide"]){await open(p,route);if(route==="element/26")await p.waitForFunction(()=>document.querySelector(".specimen-figure img")?.naturalWidth>0);if(route==="field/life")await p.waitForFunction(()=>document.querySelector(".field-map .field-art")?.naturalWidth>0);report.offline.push(route)}

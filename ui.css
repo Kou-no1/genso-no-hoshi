@@ -126,3 +126,24 @@ main:focus,main:focus-visible{outline:none!important}.element-intro{margin:15px 
 
 /* Durable, non-blocking storage warnings: never replaced by a success toast. */
 .storage-warning[hidden]{display:none}.storage-warning:not([hidden]){display:flex;align-items:center;gap:12px;justify-content:space-between;padding:12px 15px;margin:0 auto 12px;border:1px solid #dbc393;background:#fff7e8;border-radius:12px;color:#684b24;font-size:13px;line-height:1.65}.storage-warning span{min-width:0}.storage-warning a{flex:none;display:flex;align-items:center;min-height:44px;color:#634515;text-decoration:underline;font-size:12px;font-weight:700}.storage-warning a:focus-visible{outline-offset:2px}@media(max-width:680px){.storage-warning:not([hidden]){flex-wrap:wrap;padding:10px 12px;gap:3px}.storage-warning a{min-height:44px}}@media print{.storage-warning{display:none!important}}
+
+/* rc.5: landscape phone layout, keeping the learning surface above the fold. */
+.map-top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0}.map-top .section-head{flex:1;min-width:0}.map-top .map-actions{flex:none;margin:0}
+@media(max-width:600px){.map-top{display:block}.map-top .map-actions{margin-bottom:9px}}
+@media screen and (orientation:landscape) and (min-width:761px) and (max-width:1100px) and (max-height:520px){
+ .wrap{width:calc(100% - 24px)}.header{padding:6px 0}.header .brand img{width:34px;height:34px}.brand strong{font-size:19px}.brand small{font-size:9px}.nav{margin-bottom:8px;padding:3px;gap:3px}.nav a{min-height:44px;padding:5px 3px}.section-head{margin:5px 0 8px}.section-head h1{font-size:24px;line-height:1.35}.section-head .eyebrow{margin:0 0 3px}.section-head p{font-size:12px;margin:3px 0 0}.backrow{margin:5px 0 8px}.map-top{gap:6px}
+ html[data-route="map"] #main{display:grid;grid-template-columns:minmax(230px,30%) minmax(0,1fr);gap:7px 10px;align-items:start}
+ html[data-route="map"] .map-top{grid-column:1/-1}
+ html[data-route="map"] .finder{grid-column:1;grid-row:2 / span 2;margin:0;padding:10px;min-width:0}
+ html[data-route="map"] #result-count{grid-column:2;grid-row:2;margin:0;font-size:11px;align-self:start}
+ html[data-route="map"] #results{grid-column:2;grid-row:3;min-width:0}
+ html[data-route="map"] .finder-views{align-items:stretch;flex-wrap:wrap;margin-top:8px}
+ html[data-route="map"] .finder-advanced{font-size:11px;min-height:44px}
+ html[data-route="map"] .finder-mode{padding-top:7px;margin-top:8px}
+ html[data-route="map"] .finder-mode button{min-height:44px;padding:5px 10px;font-size:11px}
+ html[data-route="map"] .family-legend{margin:0}
+ html[data-route="map"] .table-tip{margin:0 0 5px;font-size:10px}
+ html[data-route="map"] .period-scroll{padding:7px}
+ html[data-route="map"] .element-grid{grid-template-columns:repeat(auto-fill,minmax(84px,1fr))}
+ .lab-page-head{margin:8px 0}.lab-page-head .lab-icon{width:48px}.lab-page-head h1{font-size:24px}.lab-question{padding:8px 11px;margin:7px 0}.lab-stage{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:9px}.lab-controls,.lab-visual{padding:12px}.lab-picks{grid-template-columns:repeat(auto-fill,minmax(65px,1fr));gap:5px}.lab-picks .lab-choice{min-height:55px}.lab-model svg{max-height:240px}
+}
