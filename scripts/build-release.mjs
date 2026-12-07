@@ -28,7 +28,7 @@ const groups=Object.fromEntries(families.map(([id,name])=>[id,name]));
 const source=z=>"https://pubchem.ncbi.nlm.nih.gov/element/"+z+" ; https://ciaaw.org/abridged-atomic-weights.htm";
 const elementRows=elements.map(e=>{
  const p=properties[e.z],r=allResearch[e.z],w=standardWeight(e.z),photo=verifiedPhotos[e.z];
- assert.ok(r.headline&&r.uses&&r.observation&&r.history);
+ assert.ok((e.note?.[0]||r.headline)&&r.uses&&r.observation&&r.history, 'missing learning content '+e.z);
  assert.ok(p.shells.reduce((s,n)=>s+n,0)===e.z);
  return [e.z,e.symbol,e.name,e.en,e.period,e.group??"系列",groups[e.family],e.state,e.radioactive?"なし":"あり",w?.value??"",w?.uncertainty??"",w?"":p.mass,metricValue(e.z,"melting")??"",metricValue(e.z,"boiling")??"",metricValue(e.z,"density")??"",p.configuration,p.shells.join("・"),e.note?.[0]??r.headline,e.note?.[1]??r.observation,r.uses,r.observation,r.history,photo?.caption??"",photo?.page??"",photo?.license??"",source(e.z),"未レビュー","",""];
 });
