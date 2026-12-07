@@ -5,13 +5,14 @@ import assert from 'node:assert/strict';
 
 const port=8765,base='http://127.0.0.1:'+port+'/',server=spawn('python3',['-m','http.server',String(port),'--bind','127.0.0.1'],{stdio:'ignore'});
 let browser;
-const report={viewportChecks:[],interactions:[],pageErrors:[],print:[],offline:[]};
+const report={viewportChecks:[],overflows:[],interactions:[],pageErrors:[],print:[],offline:[]};
 const out='qa-output';
 await mkdir(out,{recursive:true});
 async function ready(){for(let i=0;i<80;i++){try{if((await fetch(base)).ok)return}catch{}await new Promise(r=>setTimeout(r,100))}throw Error('Local server did not start')}
 const routes=['home','map','atlas','element/6','element/118','compare','quest','field/space','investigate/space-0','collection','research-log','review','lab','lab/atom','lab/molecule','lab/temperature','lab/density','lab/flame','lab/spectrum','lab/crystal','tower','tower-floor/1','tower-review','tower-log','classroom','projection','settings','sources'];
 async function go(p,route){await p.evaluate(r=>{location.hash=r},route);await p.waitForFunction(r=>location.hash==='#'+r&&document.querySelector('main')?.innerHTML.length>0,route);await p.waitForTimeout(120);await p.locator('main').waitFor({state:'visible'})}
-async function overflow(p,route,w){const dims=await p.evaluate(()=>({width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));assert.ok(dims.scroll<=dims.width+2,route+' at '+w+'px overflow '+JSON.stringify(dims));report.viewportChecks.push({width:w,route,...dims})}
+async function overflow(p,route,w){const dims=await p.evaluate(()=>{const width=document.documentElement.clientWidth,scroll=document.documentElement.scrollWidth;const bad=Array.from(document.querySelectorAll('body *')).filter(e=>{const r=e.getBoundingClientRect();if(r.width===0||r.right<=width+2)return false;let a=e.parentElement;while(a&&a!==document.body){const cs=getComputedStyle(a);if(['auto','scroll','hidden','clip'].includes(cs.overflowX))return false;a=a.parentElement}return true}).slice(0,8).map(e=>({tag:e.tagName,cls:typeof e.className==='string'?e.className:e.getAttribute('class'),right:Math.round(e.getBoundingClientRect().right),width:Math.round(e.getBoundingClientRect().width)}));return {width,scroll,bad}});report.viewportChecks.push({width:w,route,...dims});if(dims.scroll>dims.width+2){const issue={width:w,route,...dims};report.overflows.push(issue);console.error('UI OVERFLOW '+JSON.stringify(issue));}}
+
 try{
  await ready();browser=await chromium.launch({headless:true,args:['--no-sandbox']});
  for(const width of [320,360,390,768,1024,1440]){
@@ -49,6 +50,6 @@ try{
  report.interactions.push('projection answer reveal and reset');
  await p.evaluate(()=>navigator.serviceWorker.ready);await p.waitForFunction(()=>!!navigator.serviceWorker.controller,null,{timeout:20000});await context.setOffline(true);await p.reload();await p.locator('.projection-shell').waitFor();
  for(const route of ['home','map','element/118','quest','field/space','lab/atom','tower','classroom']){await go(p,route);report.offline.push(route)}
- await context.close();assert.deepEqual(report.pageErrors,[]);
+ await context.close();assert.deepEqual(report.pageErrors,[]);assert.equal(report.overflows.length,0,JSON.stringify(report.overflows));
  console.log(JSON.stringify({viewportChecks:report.viewportChecks.length,interactions:report.interactions,print:report.print,offline:report.offline},null,2));
 }finally{await writeFile(out+'/report.json',JSON.stringify(report,null,2));await browser?.close();server.kill()}
