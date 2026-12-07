@@ -26,7 +26,7 @@ export const labMoleculeKeys=["H","C","N","O"];
 export function labMoleculeMatch(c){return labMolecules.find(m=>labMoleculeKeys.every(k=>(c[k]||0)===(m.counts[k]||0)))||null}
 export const labPhaseIds=[1,7,8,10,13,26,29,31,35,79,80];
 export function labPhase(z,t){if(!labPhaseIds.includes(z)||!Number.isFinite(t)||t< -273.15)return null;const p=properties[z],melting=p.melting-273.15,boiling=p.boiling-273.15;return {melting,boiling,temp:t,state:Math.abs(t-melting)<.051?"融点付近（固体・液体）":Math.abs(t-boiling)<.051?"沸点付近（液体・気体）":t<melting?"固体":t<boiling?"液体":"気体"}}
-export function labTempBounds(z){const p=labPhase(z,20);return p?{min:Math.max(-273,Math.floor((p.melting-50)/10)*10),max:Math.max(20,Math.ceil((p.boiling+50)/10)*10)}:null}
+export function labTempBounds(z){const p=labPhase(z,20);return p?{min:Math.min(20,Math.max(-273,Math.floor((p.melting-50)/10)*10)),max:Math.max(20,Math.ceil((p.boiling+50)/10)*10)}:null}
 export const labDensityIds=[13,26,29,47,74,79];
 export function labMass(z,volume){const density=properties[z]?.density;return labDensityIds.includes(z)&&Number.isFinite(volume)&&volume>0&&Number.isFinite(density)?{density,volume,grams:density*volume}:null}
 export const labFlames=[[3,"Li⁺","#ff5379","赤〜深紅色"],[11,"Na⁺","#ffc94b","黄色"],[19,"K⁺","#ce9bf5","淡い紫色"],[20,"Ca²⁺","#ff8958","橙赤色"],[38,"Sr²⁺","#f24e59","赤色"],[56,"Ba²⁺","#b9df6a","淡い黄緑色"],[29,"Cu²⁺","#54dfbf","青緑色"]].map(([z,ion,color,label])=>({z,ion,color,label}));
