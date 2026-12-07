@@ -42,3 +42,6 @@ GitHub Pagesの公開元をmain / rootに設定する（または任意のHTTPS�
 
 ### 公開先の検査
 公開後、`npm run build:release` のあと `npm run qa:production -- https://kou-no1.github.io/genso-no-hoshi/` で、配信されたファイルを同じコミットのSHA-256台帳と照合できます。実際のアップロードや設定変更は行わない読み取り専用の検査です。未公開・HTTPエラー・版の不一致は失敗として報告します。
+
+### 配布ZIPと本番のワンクリック検証
+Actionsの `Release package and live site verification` を追加。配布ZIPの展開後に88ファイルのSHA-256とブラウザー動作を検証します。Pagesの有効化後にRun workflow（main、verify_live=true）を選ぶと、公開先のバイト照合とHTTPS上の操作・オフライン検証を実行します。Pages設定の変更やデプロイは行わず、未公開なら検証は成功しません。

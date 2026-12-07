@@ -1,0 +1,89 @@
+name: Release package and live site verification
+on:
+  workflow_dispatch:
+    inputs:
+      verify_live:
+        description: "Verify the public GitHub Pages site (enable Pages first)"
+        type: boolean
+        default: true
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/production-check.yml'
+      - 'scripts/deployment-smoke.mjs'
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build and extract the distribution ZIP
+        run: |
+          npm run build:release
+          (cd release-output/site && python3 -m zipfile -c ../genso-site.zip .)
+          mkdir -p "$RUNNER_TEMP/release-serve/genso-no-hoshi"
+          python3 -m zipfile -e release-output/genso-site.zip "$RUNNER_TEMP/release-serve/genso-no-hoshi"
+          python3 - <<'PY'
+          import json, hashlib, pathlib, os
+          root = pathlib.Path(os.environ["RUNNER_TEMP"]) / "release-serve/genso-no-hoshi"
+          manifest = json.loads(pathlib.Path("release-output/manifest.json").read_text())
+          expected = {item["path"]: item for item in manifest["files"]}
+          actual = {p.relative_to(root).as_posix(): p for p in root.rglob("*") if p.is_file()}
+          assert actual.keys() == expected.keys(), "Distribution file list differs"
+          for name, path in actual.items():
+              body = path.read_bytes()
+              assert len(body) == expected[name]["bytes"], name
+              assert hashlib.sha256(body).hexdigest() == expected[name]["sha256"], name
+          print(f"Verified exact ZIP files: {len(actual)}")
+          PY
+      - name: Install browser
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium
+          sudo apt-get update
+          sudo apt-get install -y fonts-noto-cjk
+      - name: Test extracted ZIP under deployment subpath
+        run: node scripts/deployment-smoke.mjs package "$RUNNER_TEMP/release-serve"
+      - name: Upload package verification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: packaged-site-check
+          path: deployment-check/package/
+          if-no-files-found: ignore
+  live:
+    if: github.event_name == 'workflow_dispatch' && inputs.verify_live && github.ref == 'refs/heads/main'
+    needs: package
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check deployed bytes against this commit
+        run: |
+          mkdir -p deployment-check/live
+          npm run build:release
+          set -o pipefail
+          npm run qa:production -- https://kou-no1.github.io/genso-no-hoshi/ | tee deployment-check/live/file-verification.txt
+      - name: Install browser
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium
+          sudo apt-get update
+          sudo apt-get install -y fonts-noto-cjk
+      - name: Verify real HTTPS, application, guide and offline scope
+        run: node scripts/deployment-smoke.mjs production
+      - name: Upload live verification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: live-site-check
+          path: deployment-check/
+          if-no-files-found: ignore
