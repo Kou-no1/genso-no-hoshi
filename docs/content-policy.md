@@ -30,3 +30,6 @@
 
 ## v0.6.0
 研究所は画面内の概念モデルで、薬品の入手・合成・加熱・実験手順を指示しない。原子は中性・電子殻模式図、同位体は既知の収録例。分子は原子数と8収録例の照合であり、反応・安定性を予測しない。物性値は既存PubChem資料値。炎色はRoyal Society of Chemistry https://edu.rsc.org/resources/flame-colours-a-demonstration/760.article の代表色。スペクトルはNIST Handbook of Basic Atomic Spectroscopic Data https://physics.nist.gov/PhysRefData/Handbook/ のH、He、Ne、Na、Hg中性原子の空気中波長（Å→nm）の代表線のみ。線の幅・色・強度は模式的。結晶は構造を説明する概念図で実寸・完全な格子モデルではない。観察記録は自己申告で、学力認定ではない。
+
+## v0.7.0
+塔の設問はアプリ内図鑑・研究所の内容に基づく独自問題。物性は条件と代表値を明示し、危険な物質の採集や実験を要求しない。4択・解説付き。10階ごとの試験は3問すべての正解でクリア（再挑戦可、時間制限なし）。研究者称号と踏破カードはアプリ内の学習記念であり外部の資格・学力認定ではない。

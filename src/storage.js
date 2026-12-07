@@ -1,8 +1,9 @@
+import {normalizeTower} from "./tower-engine.js";
 import {labIds} from "./lab-engine.js";
 import {fieldMissionById as fieldStorageMissions} from "./field-data.js";
 import {normalizeField} from "./field-engine.js";
 const key="manabitane.genso.v1";
-export const initial=()=>({version:3,found:[],solved:[],ruby:true,mono:false,light:false,study:{},field:{},labDone:[]});
+export const initial=()=>({version:3,found:[],solved:[],ruby:true,mono:false,light:false,study:{},field:{},labDone:[],tower:{}});
 const validZ=z=>Number.isInteger(z)&&z>=1&&z<=118;
 const cap=n=>Number.isSafeInteger(n)&&n>=0?Math.min(n,1000000):0;
 export function normalize(value){
@@ -22,6 +23,7 @@ export function normalize(value){
  for(const [id,rec] of Object.entries(d.field)){if(rec.done){const z=fieldStorageMissions[id]?.z;if(validZ(z)&&!d.found.includes(z))d.found.push(z)}}
  d.found.sort((a,b)=>a-b);
  d.labDone=labIds.filter(id=>Array.isArray(value.labDone)&&value.labDone.includes(id));
+ d.tower=normalizeTower(value.tower);
  return d;
 }
 export function load(storage){try{return normalize(JSON.parse(storage.getItem(key)))}catch{return initial()}}
