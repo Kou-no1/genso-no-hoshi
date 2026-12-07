@@ -1,0 +1,39 @@
+name: Prepare specimen assets for review
+on:
+  push:
+    branches: [asset-review-v093]
+    paths:
+      - 'scripts/prepare_verified_photos.py'
+      - '.github/workflows/specimen-review.yml'
+permissions:
+  contents: write
+jobs:
+  review:
+    if: github.repository == 'Kou-no1/genso-no-hoshi' && github.ref == 'refs/heads/asset-review-v093'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate Commons rights and prepare WebP
+        run: |
+          pip install Pillow
+          python scripts/prepare_verified_photos.py
+      - name: Save verified candidates on the review branch only
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/specimens/
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: prepare individually verified Commons image candidates"
+            git push origin HEAD:refs/heads/asset-review-v093
+          fi
+      - name: Upload contact sheet and audit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: specimen-review
+          path: photo-review/
+          if-no-files-found: ignore
