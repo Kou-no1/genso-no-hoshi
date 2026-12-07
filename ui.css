@@ -89,3 +89,22 @@ main:focus,main:focus-visible{outline:none!important}.element-intro{margin:15px 
  .adventure-grid{grid-template-columns:1fr;gap:12px}.field-card{border-radius:15px}.field-card-content{padding:13px 14px}.field-card h2{font-size:21px}.field-card p{font-size:13px;margin-bottom:9px}.field-card-foot{font-size:12px}.field-card-foot strong{font-size:13px}
  .field-map{min-height:220px}.field-map-label{top:8px;left:8px;font-size:10px}.field-point{min-width:48px;min-height:48px;width:48px}.investigation-banner{height:155px}}
 @media(max-width:360px){.home-hero{padding:19px 13px 31px}.home-hero h1{font-size:27px}.home-hero p{font-size:12px}.field-card h2{font-size:20px}}
+
+/* v0.9.7 — seven unified worlds; illustration and interactive layer stay separate. */
+.illustrated-landing,.illustrated-tower{position:relative;isolation:isolate;overflow:hidden;background:#132b43}
+.illustrated-landing{min-height:230px;display:flex;align-items:center;padding:27px 30px 34px}
+.illustrated-landing .lab-scene-art,.illustrated-tower .tower-scene-art{position:absolute;z-index:-2;inset:0 0 0 26%;width:74%;height:100%;display:block;object-fit:cover;object-position:60% 50%;pointer-events:none}
+.illustrated-landing::before,.illustrated-tower::before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:linear-gradient(90deg,#132b43 0%,#132b43f5 25%,#132b43d6 46%,#132b4366 76%,#132b432e 100%),linear-gradient(0deg,#10273d8f,transparent 40%)}
+.lab-landing-copy{max-width:70%;min-width:0;position:relative}
+.lab-landing-copy h1,.tower-hero-copy h1{color:#fff;text-shadow:0 1px 8px #10273d}
+.lab-landing-copy p,.tower-hero-copy p{color:#e8f1f7;text-shadow:0 1px 3px #10273d}
+.lab-landing-copy progress{max-width:360px;width:100%;height:8px}
+.illustrated-tower{padding-bottom:35px}
+.illustrated-tower .tower-scene-art{object-position:68% 42%}
+.illustrated-tower::before{background:linear-gradient(90deg,#132b43 0%,#132b43f4 26%,#132b43d9 50%,#132b43b0 100%)}
+.illustrated-tower .tower-art{background:#10283eae;border:1px solid #adc9da45;border-radius:16px;padding:8px;position:relative;z-index:1}
+.scene-art-note{position:absolute;right:12px;bottom:8px;z-index:2;color:#edf5fb;background:#10263bdc;border-radius:5px;padding:3px 7px;font-size:10px;line-height:1.35;pointer-events:none}
+.mode-lab .mode-art img{object-position:55% 48%}
+[data-mono=true] .lab-scene-art,[data-mono=true] .tower-scene-art{filter:grayscale(1)}
+@media(max-width:760px){.illustrated-landing{min-height:215px;padding:18px 17px 33px}.lab-landing-copy{max-width:100%}.illustrated-landing .lab-scene-art,.illustrated-tower .tower-scene-art{inset:0;width:100%;object-position:64% center}.illustrated-landing::before{background:linear-gradient(90deg,#10283ef8,#10283ee5 46%,#10283e8f 100%)}.lab-landing-copy h1{font-size:26px}.lab-landing-copy p{font-size:13px;max-width:250px}.lab-landing-copy progress{max-width:220px}.illustrated-tower{padding-bottom:34px}.illustrated-tower .tower-art{padding:4px;border-radius:11px}.illustrated-tower::before{background:linear-gradient(90deg,#132b43f8,#132b43d9 60%,#132b43a1)}.scene-art-note{font-size:9px;right:9px}}
+@media(max-width:360px){.illustrated-landing{padding:17px 13px 30px}.lab-landing-copy h1{font-size:24px}.illustrated-tower .tower-art{padding:2px}}

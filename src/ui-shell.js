@@ -1,4 +1,4 @@
-import {fieldArtSource} from "./field-art.js";
+import {fieldArtSource,sceneArtSource} from "./field-art.js";
 // Shared visual language: consistent stroke icons, group hierarchy and compact navigation.
 export const uiIcons={
  home:'<path d="m3 10 9-7 9 7v10h-6v-6H9v6H3z"/>',
@@ -32,6 +32,7 @@ const uiMenu=[
 ];
 function uiArt(id){
  if(id==="atlas")return '<div class="specimen-mosaic" aria-hidden="true"><img src="./assets/specimens/079.webp" alt="" loading="lazy" decoding="async"><img src="./assets/specimens/083.webp" alt="" loading="lazy" decoding="async"><img src="./assets/specimens/016.webp" alt="" loading="lazy" decoding="async"></div>';
+ if(id==="lab")return '<img src="'+sceneArtSource("museum")+'" alt="" loading="lazy" decoding="async" data-scene-art="museum">';
  if(id==="quest")return '<img src="'+fieldArtSource("mine")+'" alt="" loading="lazy" decoding="async">';
  const patterns={
  periodic:'<g transform="translate(15 20)">'+Array.from({length:4},(_,y)=>Array.from({length:9},(_,x)=>y<2&&x>1&&x<6?"":'<rect x="'+x*15+'" y="'+y*18+'" width="12" height="15" rx="2" fill="'+(x===8?"#b7a3d7":x<2?"#dfbe82":x>5?"#72c6c5":"#76a7cd")+'" opacity="'+(0.65+(x+y)%3*.13)+'"/>').join("")).join("")+'</g>',
