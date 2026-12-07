@@ -1,4 +1,4 @@
-const VERSION="genso-shell-v0.9.2";
+const VERSION="genso-shell-v0.9.3";
 const SHELL=["./","./index.html","./style.css","./ui.css","./manifest.webmanifest","./assets/mark.svg","./assets/hero.svg","./assets/icon-192.png","./assets/icon-512.png","./assets/photo-catalog.json","./assets/specimens/manifest.json","./assets/fields/space.svg","./assets/fields/volcano.svg","./assets/fields/mine.svg","./assets/fields/ocean.svg","./assets/fields/life.svg","./assets/fields/future.svg","./assets/fields/unknown.svg","./src/app.js","./src/atlas-data.js","./src/classroom-engine.js","./src/classroom-ui.js","./src/compare.js","./src/elements.js","./src/field-data.js","./src/field-engine.js","./src/lab-engine.js","./src/lab-ui.js","./src/research-extra.js","./src/storage.js","./src/study.js","./src/tower-data.js","./src/tower-engine.js","./src/tower-ui.js","./src/ui-shell.js","./src/backup.js","./src/pwa.js"];
 const root=new URL("./",self.registration.scope);
 const urls=new Set(SHELL.map(p=>new URL(p,root).href));

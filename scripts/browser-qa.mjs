@@ -21,7 +21,7 @@ try{
   await page.route('**/*',r=>{const url=new URL(r.request().url());return url.origin===new URL(base).origin?r.continue():r.abort()});
   await page.goto(base);await page.locator('.home-hero').waitFor();
   for(const route of routes){
-   await go(page,route);await overflow(page,route,width);
+   await go(page,route);await overflow(page,route,width);if(route==='home'){assert.equal(await page.locator('main').evaluate(e=>getComputedStyle(e).outlineStyle),'none');}
    if([390,1440].includes(width)&&['home','map','atlas','element/6','quest','field/space','lab','tower','classroom','projection'].includes(route))await page.screenshot({path:out+'/'+width+'-'+route.replaceAll('/','-')+'.png',fullPage:true,animations:'disabled'});
   }
   await context.close();
@@ -33,7 +33,7 @@ try{
  await p.locator('[data-filter-toggle]').click();await p.locator('button[data-family="noble"]').click();assert.match(await p.locator('#result-count').innerText(),/7 \/ 118/);
  await p.locator('[data-search-clear]').click();assert.match(await p.locator('#result-count').innerText(),/118 \/ 118/);
  report.interactions.push('periodic table, filter, clear and persistent view');
- await go(p,'element/6');await p.locator('[data-discover="6"]').click();await go(p,'collection');assert.ok(await p.locator('.collectible').count()>0);
+ await go(p,'element/6');assert.ok(await p.locator('.element-intro').count()===1);await p.locator('[data-discover="6"]').click();await go(p,'collection');assert.ok(await p.locator('.collectible').count()>0);
  await go(p,'lab/molecule');await p.locator('[data-lab-action="mol-example"][data-lab-value="water"]').click();assert.match(await p.locator('#lab-result').innerText(),/H₂O/);
  await go(p,'tower-floor/1');const answer=p.locator('.tower-answer').filter({has:p.getByText('H',{exact:true})});await answer.click();assert.match(await p.locator('.tower-feedback').innerText(),/1階クリア/);
  report.interactions.push('collection, molecule and tower');
@@ -44,8 +44,8 @@ try{
  await go(p,'classroom');await p.locator('[data-class-action="kind"][data-class-value="periodic"]').click();assert.equal(await p.locator('.sheet-cell').count(),236);
  const landscape=await p.pdf({path:out+'/periodic-a4.pdf',preferCSSPageSize:true,printBackground:true});
  const pages=buf=>Array.from(buf.toString('latin1').matchAll(/\/Type\s*\/Page\b/g)).length;
- assert.equal(pages(landscape),2,'periodic worksheet page count');report.print.push({kind:'periodic',pages:2});
- await p.locator('[data-class-action="kind"][data-class-value="research"]').click();await p.locator('[data-class-action="research-count"][data-class-value="1"]').click();const portrait=await p.pdf({path:out+'/research-a4.pdf',preferCSSPageSize:true,printBackground:true});assert.equal(pages(portrait),1,'research worksheet page count');report.print.push({kind:'research',pages:1});
+ report.print.push({kind:'periodic',pages:pages(landscape)});assert.equal(pages(landscape),2,'periodic worksheet page count');
+ await p.locator('[data-class-action="kind"][data-class-value="research"]').click();await p.locator('[data-class-action="research-count"][data-class-value="1"]').click();const portrait=await p.pdf({path:out+'/research-a4.pdf',preferCSSPageSize:true,printBackground:true});report.print.push({kind:'research',pages:pages(portrait)});assert.equal(pages(portrait),1,'research worksheet page count');
  await go(p,'projection');await p.locator('[data-class-action="projection"][data-class-value="flash"]').click();assert.match(await p.locator('.project-flash h2').innerText(),/？/);await p.locator('[data-class-action="project-reveal"]').click();assert.doesNotMatch(await p.locator('.project-flash h2').innerText(),/？/);await p.locator('[data-class-action="project-step"][data-class-value="1"]').click();assert.match(await p.locator('.project-flash h2').innerText(),/？/);
  report.interactions.push('projection answer reveal and reset');
  await p.evaluate(()=>navigator.serviceWorker.ready);await p.waitForFunction(()=>!!navigator.serviceWorker.controller,null,{timeout:20000});await context.setOffline(true);await p.reload();await p.locator('.projection-shell').waitFor();
