@@ -44,20 +44,29 @@ for p in catalog:
     try:
         if urllib.parse.urlparse(p["url"]).hostname!="upload.wikimedia.org":
             raise ValueError("Non-Commons source needs separate manual review")
-        filename=urllib.parse.unquote(p["url"].rsplit("/",1)[1])
+        filename=urllib.parse.unquote(urllib.parse.urlparse(p["url"]).path.rsplit("/",1)[1])
         api="https://commons.wikimedia.org/w/api.php?"+urllib.parse.urlencode({"action":"query","format":"json","prop":"imageinfo","iiprop":"url|size|extmetadata","titles":"File:"+filename})
         obj=json.loads(read_url(api,4*1024*1024))
         pages=list(obj["query"]["pages"].values())
-        info=pages[0]["imageinfo"][0]
+        page=pages[0]
+        canonical=page.get("title","").removeprefix("File:").replace("_"," ")
+        if canonical.casefold()!=filename.replace("_"," ").casefold():
+            raise ValueError("Canonical title mismatch: "+repr(canonical)+" != "+repr(filename))
+        info=page["imageinfo"][0]
         meta=info["extmetadata"]
         license_url,license_name=license_for(meta)
         if normalize_license(license_url)!=normalize_license(p["license"]):
+            print("LICENSE CHANGE",z,p["license"],"->",license_url,flush=True)
             raise ValueError("License differs from catalogue; human review needed")
         artist=plain(meta.get("Artist",{}).get("value",""))
         if not artist:raise ValueError("Missing attribution")
         src=info["url"]
-        if urllib.parse.unquote(src.rsplit("/",1)[-1]).replace("_"," ")!=filename.replace("_"," "):
-            raise ValueError("Source filename mismatch")
+        source_name=urllib.parse.unquote(urllib.parse.urlparse(src).path.rsplit("/",1)[-1]).replace("_"," ")
+        if source_name.casefold()!=filename.replace("_"," ").casefold():
+            # The catalogue URL already addresses this named file; the Commons API confirms its exact canonical title and license.
+            # Keep using that direct original URL rather than accepting an unrelated API URL.
+            print("URL FORM",z,"api basename:",repr(source_name),"canonical:",repr(canonical),flush=True)
+            src=p["url"]
         raw=read_url(src,25*1024*1024)
         with Image.open(io.BytesIO(raw)) as im:
             im.load();im=ImageOps.exif_transpose(im);original_size=im.size
