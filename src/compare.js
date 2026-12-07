@@ -4,7 +4,7 @@ import {byZ} from "./elements.js";
 export const noStandardWeight=z=>z===43||z===61||(z>=84&&z<=89)||z>=93;
 export const metrics={
  mass:{label:"原子量",unit:"",stops:[20,60,120,200],ranges:["20未満","20〜60未満","60〜120未満","120〜200未満","200以上"],note:"標準原子量のある元素の代表値。標準原子量のない元素は対象外。"},
- melting:{label:"融点",unit:"℃",stops:[0,200,1000,2000],ranges:["0℃未満","0〜200℃未満","200〜1000℃未満","1000〜2000℃未満","2000℃以上"],note:"参考値。圧力や同素体で変化。炭素・ヘリウムなど条件の異なる値は除外。"},
+ melting:{label:"融点",unit:"℃",stops:[0,200,1000,2000],ranges:["0℃未満","0〜200℃未満","200〜1000℃未満","1000〜2000℃未満","2000℃以上"],note:"参考値。圧力や同素体で変化。炭素・ヘリウム・ヒ素など、常圧で単純に比較できない値は除外。"},
  boiling:{label:"沸点",unit:"℃",stops:[0,300,1500,3000],ranges:["0℃未満","0〜300℃未満","300〜1500℃未満","1500〜3000℃未満","3000℃以上"],note:"参考値。圧力や同素体で変化。常圧で単純に比較できない値は除外。"},
  density:{label:"密度",unit:"g/cm³",stops:[0.01,1,5,10],ranges:["0.01未満","0.01〜1未満","1〜5未満","5〜10未満","10以上"],note:"資料上の参考値。気体・固体は測定条件が異なるため厳密な同条件比較ではない。"}
 };
@@ -13,6 +13,8 @@ export function metricValue(z,key){
  const p=properties[z];if(!p||!Object.hasOwn(metrics,key))return null;
  if(key==="mass"){if(noStandardWeight(z))return null;return p.mass!==""&&Number.isFinite(Number(p.mass))?Number(p.mass):null}
  if(z>=104||z===85||z===87)return null;
+ // Arsenic sublimes at normal pressure; the source melting point is pressure dependent.
+ if(z===33&&(key==="melting"||key==="boiling"))return null;
  const n=p[key];if(!Number.isFinite(n))return null;
  return key==="melting"||key==="boiling"?toCelsius(n):n;
 }

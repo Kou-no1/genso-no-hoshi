@@ -57,3 +57,6 @@ GPT Images生成の背景4枚は架空の概念画として使用し、正確な
 
 ## v1.0.0-rc.1 科学表記レビュー
 CIAAW https://ciaaw.org/atomic-weights.htm の標準原子量の有無を確認。Bi, Th, Pa, Uは安定同位体がなくても標準原子量がある。標準原子量がない元素は代表同位体の原子質量(u)と表示し、整数の質量数と区別する。RSCの代表炎色 https://edu.rsc.org/resources/flame-colours-a-demonstration/760.article とNIST資料の参照リンクを出典画面に明示。写真30枚・概念画・模式図を区別。全118元素の専門家監修は未実施で、今回の確認は表記と一部の参照データに限定。
+
+## v1.0.0-rc.2
+全118件の物性値を機械的に検査し、ヒ素（33）の資料値が異なる圧力条件の融点と昇華温度を含むことを確認。RSC https://periodic-table.rsc.org/element/33/arsenic を参照し、融点・沸点の比較から除外、図鑑に常圧で昇華と記載。元のPubChemスナップショットは保持。電解鉄の写真と鉄隕石の記述を区別。全項目の専門家監修ではない。
