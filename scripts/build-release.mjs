@@ -1,0 +1,89 @@
+import {readFile,writeFile,mkdir,copyFile,rm,lstat} from "node:fs/promises";
+import {dirname,resolve,relative} from "node:path";
+import {fileURLToPath} from "node:url";
+import {createHash} from "node:crypto";
+import assert from "node:assert/strict";
+import {elements,byZ,families,rows} from "../src/elements.js";
+import {properties,research} from "../src/atlas-data.js";
+import {extraResearch} from "../src/research-extra.js";
+import {standardWeight,atomicWeightSource} from "../src/atomic-weights.js";
+import {metricValue} from "../src/compare.js";
+import {questionFor} from "../src/study.js";
+import {towerFloors} from "../src/tower-data.js";
+import {fieldWorlds} from "../src/field-data.js";
+import {labCatalog,labMolecules,labFlames,labSpectra,labCrystals,labPhaseIds,labDensityIds,labIsotopes} from "../src/lab-engine.js";
+import {verifiedPhotos} from "../src/verified-photos.js";
+import {generatedFieldArt,generatedSceneArt} from "../src/field-art.js";
+
+const root=fileURLToPath(new URL("../",import.meta.url)),dest=resolve(root,"release-output"),site=resolve(dest,"site"),review=resolve(dest,"review");
+const read=p=>readFile(resolve(root,p),"utf8");
+const pkg=JSON.parse(await read("package.json")),worker=await read("sw.js");
+const shell=JSON.parse(worker.match(/const SHELL=(\[.*?\]);/)[1]);
+assert.match(worker,new RegExp("genso-shell-"+pkg.version.replaceAll(".","\\.")));
+const paths=[...new Set(shell.map(p=>p.replace(/^\.\//,"")).map(p=>p.endsWith("/")?p+"index.html":p||"index.html")),"sw.js",".nojekyll","docs/content-policy.md","docs/field-art.md"];
+const files=[...new Set(paths)].sort();
+assert.ok(files.includes("index.html")&&files.includes("guide/index.html"));
+const allResearch={...research,...extraResearch};
+const groups=Object.fromEntries(families.map(([id,name])=>[id,name]));
+const source=z=>"https://pubchem.ncbi.nlm.nih.gov/element/"+z+" ; https://ciaaw.org/abridged-atomic-weights.htm";
+const elementRows=elements.map(e=>{
+ const p=properties[e.z],r=allResearch[e.z],w=standardWeight(e.z),photo=verifiedPhotos[e.z];
+ assert.ok(r.headline&&r.uses&&r.observation&&r.history);
+ assert.ok(p.shells.reduce((s,n)=>s+n,0)===e.z);
+ return [e.z,e.symbol,e.name,e.en,e.period,e.group??"系列",groups[e.family],e.state,e.radioactive?"なし":"あり",w?.value??"",w?.uncertainty??"",w?"":p.mass,metricValue(e.z,"melting")??"",metricValue(e.z,"boiling")??"",metricValue(e.z,"density")??"",p.configuration,p.shells.join("・"),e.note?.[0]??r.headline,e.note?.[1]??r.observation,r.uses,r.observation,r.history,photo?.caption??"",photo?.page??"",photo?.license??"",source(e.z),"未レビュー","",""];
+});
+assert.equal(elementRows.length,118);
+assert.deepEqual(rows.flat().filter(Number.isInteger).sort((a,b)=>a-b),elements.map(e=>e.z));
+assert.equal(elements.filter(e=>standardWeight(e.z)).length,84);
+const qs=[],add=(type,id,route,prompt,options,correct,explanation,ref)=>{
+ assert.equal(options.length,4,type+" "+id+" options");
+ assert.equal(new Set(options).size,4,type+" "+id+" uniqueness");
+ assert.equal(options.filter(x=>x===correct).length,1,type+" "+id+" answer");
+ assert.ok(prompt&&explanation&&ref);
+ qs.push([type,id,route,prompt,...options,correct,explanation,ref,"未レビュー","",""]);
+};
+for(const e of elements)for(let stage=2;stage<=5;stage++){
+ const q=questionFor(e.z,stage);add("研究",q.id,"#study/"+e.z+"/"+stage,q.prompt,q.options,q.correct,q.explanation,source(e.z));
+}
+for(const floor of towerFloors)for(const q of floor.questions)add("研究塔",q.id,"#tower-floor/"+floor.floor,q.prompt,q.options,q.correct,q.explanation,q.route);
+for(const w of fieldWorlds)for(const m of w.missions){
+ const name=z=>byZ[z].name+" "+byZ[z].symbol;
+ add("探検",m.id,"#investigate/"+m.id,m.label+"｜"+m.clues.join("｜"),m.choices.map(name),name(m.z),m.explanation,source(m.z));
+}
+assert.equal(qs.length,627);assert.equal(new Set(qs.map(q=>q[0]+":"+q[1])).size,627);
+const labs=[
+ ["原子", "同位体の収録質量数", JSON.stringify(labIsotopes),"中性原子・既知の例のみ"],
+ ...labMolecules.map(m=>["分子",m.name,m.formula+" / "+m.geometry,m.note]),
+ ...labPhaseIds.map(z=>["状態変化",byZ[z].name,"融点・沸点（℃）："+metricValue(z,"melting")+" / "+metricValue(z,"boiling"),"常圧付近の平衡モデル"]),
+ ...labDensityIds.map(z=>["密度",byZ[z].name,String(metricValue(z,"density"))+" g/cm³","同体積・常温付近の純金属の参考値"]),
+ ...labFlames.map(f=>["炎色",byZ[f.z].name,f.label,"RSCの代表色。画面の色は模式的"]),
+ ...labSpectra.map(p=>["発光線",byZ[p.z].name,p.lines.join(" / ")+" nm","NISTの代表発光線。強度は非再現"]),
+ ...labCrystals.map(c=>["結晶",c.name,c.type,c.description])
+];
+const csvCell=v=>{let s=String(v??"");if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'};
+const csv=(header,data)=>"\uFEFF"+[header,...data].map(row=>row.map(csvCell).join(",")).join("\r\n")+"\r\n";
+await rm(dest,{recursive:true,force:true});await mkdir(site,{recursive:true});await mkdir(review,{recursive:true});
+const manifest=[];
+for(const p of files){
+ assert.ok(p&&!p.startsWith("/")&&!p.split("/").includes(".."),"unsafe path "+p);
+ const src=resolve(root,p),target=resolve(site,p);assert.ok(relative(root,src)!=="");
+ const meta=await lstat(src);assert.ok(meta.isFile()&&!meta.isSymbolicLink(),"not a regular file "+p);
+ const bytes=await readFile(src);await mkdir(dirname(target),{recursive:true});await copyFile(src,target);
+ manifest.push({path:p,bytes:bytes.length,sha256:createHash("sha256").update(bytes).digest("hex")});
+}
+const set=new Set(files);
+for(const p of files.filter(p=>p.endsWith(".js")&&p.startsWith("src/"))){
+ const code=await read(p);
+ for(const match of code.matchAll(/^import\s+.*?\s+from\s+["'](\.\/[^"']+)["'];/gm)){
+  assert.ok(set.has(relative(root,resolve(root,dirname(p),match[1])).replaceAll("\\","/")),"missing runtime import "+p+" "+match[1]);
+ }
+}
+for(const p of Object.values(verifiedPhotos))assert.ok(set.has(p.local.slice(2)));
+for(const p of [...Object.values(generatedFieldArt),...Object.values(generatedSceneArt)])assert.ok(set.has(p.path.slice(2)));
+await writeFile(resolve(review,"01-elements.csv"),csv(["原子番号","記号","元素名","英名","周期","族","分類","常温付近の状態","安定同位体","標準原子量2024簡約値","不確かさ","代表同位体原子質量u","融点℃比較対象値","沸点℃比較対象値","密度g/cm3比較対象値","電子配置","電子殻","見出し","冒頭解説","用途","観察","歴史","写真キャプション","写真出典","画像ライセンス","参考資料","レビュー状況","修正案","確認した出典"],elementRows));
+await writeFile(resolve(review,"02-questions.csv"),csv(["種類","問題ID","アプリ内ルート","問題・観察資料","選択肢1","選択肢2","選択肢3","選択肢4","正解","解説","参考資料・ルート","レビュー状況","修正案","確認した出典"],qs));
+await writeFile(resolve(review,"03-laboratory.csv"),csv(["領域","題材","表示値・構造","説明","レビュー状況","修正案","確認した出典"],labs.map(r=>[...r,"未レビュー","",""])));
+const summary={version:pkg.version,kind:"release-candidate",runtimeFiles:files.length,runtimeBytes:manifest.reduce((n,f)=>n+f.bytes,0),elements:elementRows.length,standardWeights:84,questions:qs.length,researchQuestions:472,towerQuestions:120,surveyQuestions:35,labModes:labCatalog.length,labReviewRows:labs.length,photos:Object.keys(verifiedPhotos).length,generatedArt:Object.keys(generatedFieldArt).length+Object.keys(generatedSceneArt).length,atomicWeightSource,limitations:["機械的整合性の確認であり、科学専門家による内容監修ではない。","公開候補版。物理端末・本番公開URLの確認は別途必要。"]};
+await writeFile(resolve(dest,"manifest.json"),JSON.stringify({summary,files:manifest},null,2)+"\n");
+await writeFile(resolve(review,"README.md"),"# 元素のほし "+pkg.version+" 科学レビュー資料\n\n全118元素の表示データ、全627問、研究所の収録例をCSVにまとめました。判定欄は未レビューです。Excel等で開き、修正案と確認した原資料を記入してください。空欄の物性は比較対象外・未収録の意味で、0ではありません。原子量はCIAAW 2024年簡約値、他の物性は元資料の参考値です。問題IDを変更せず修正してください。物理端末の動作確認・個別出典確認・専門家レビューは別途必要です。\n");
+console.log(JSON.stringify(summary,null,2));

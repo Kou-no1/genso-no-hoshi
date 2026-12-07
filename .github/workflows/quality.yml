@@ -65,3 +65,34 @@ jobs:
           name: genso-compat-${{ matrix.engine }}
           path: qa-output/compat-${{ matrix.engine }}/
           if-no-files-found: ignore
+
+  release_candidate:
+    name: Build release candidate and review data
+    needs: [quality, compatibility]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build validated static package
+        run: npm run build:release
+      - name: Archive runtime and review materials separately
+        run: |
+          cd release-output/site
+          python3 -m zipfile -c ../genso-site.zip .
+          cd ../review
+          python3 -m zipfile -c ../science-review.zip .
+      - name: Upload static release candidate
+        uses: actions/upload-artifact@v4
+        with:
+          name: genso-release-candidate
+          path: |
+            release-output/genso-site.zip
+            release-output/manifest.json
+      - name: Upload science review packet
+        uses: actions/upload-artifact@v4
+        with:
+          name: genso-science-review
+          path: release-output/science-review.zip

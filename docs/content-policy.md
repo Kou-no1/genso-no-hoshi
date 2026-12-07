@@ -63,3 +63,6 @@ CIAAW https://ciaaw.org/atomic-weights.htm の標準原子量の有無を確認�
 
 ## v1.0.0-rc.4
 端末での保存が失敗した場合、成功通知だけを表示せず、未保存の警告を出す。他タブの変更や読めない記録は自動上書きしない。明示的なバックアップ復元は置き換え操作。外部送信はしない。
+
+## v1.0.0-rc.6
+CIAAW Abridged Standard Atomic Weights 2024（https://ciaaw.org/abridged-atomic-weights.htm、2026-12-07参照）から84元素の中心値・不確かさを `src/atomic-weights.js` に数値データとして収録し、表示桁を維持。図鑑と比較で同じ表を使用。34元素の標準原子量は対象外で、既存資料の代表同位体原子質量を別扱いにする。全118元素と627問のレビューCSVは専門家監修前の確認用資料。

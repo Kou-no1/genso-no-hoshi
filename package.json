@@ -1,6 +1,6 @@
 {
   "name": "genso-no-hoshi",
-  "version": "1.0.0-rc.5",
+  "version": "1.0.0-rc.6",
   "private": true,
   "type": "module",
   "scripts": {
@@ -8,6 +8,7 @@
     "dev": "python3 -m http.server 8000",
     "photos:import": "python3 scripts/import_photos.py",
     "qa:browser": "node scripts/browser-qa.mjs",
-    "qa:compat": "node scripts/compat-qa.mjs"
+    "qa:compat": "node scripts/compat-qa.mjs",
+    "build:release": "node scripts/build-release.mjs"
   }
 }
