@@ -29,8 +29,8 @@ try{
  const p=await context.newPage();p.on('pageerror',e=>report.pageErrors.push(String(e)));
  await p.goto(base);
  await go(p,'map');await p.locator('[data-view="table"]').click();assert.equal(await p.locator('.period-grid .element').count(),118);await go(p,'element/6');await go(p,'map');assert.equal(await p.locator('.period-grid .element').count(),118);
- await p.locator('[data-filter-toggle]').click();await p.locator('button[data-family="noble"]').click();assert.match(await p.locator('#result-count').innerText(),/7 \\/ 118/);
- await p.locator('[data-search-clear]').click();assert.match(await p.locator('#result-count').innerText(),/118 \\/ 118/);
+ await p.locator('[data-filter-toggle]').click();await p.locator('button[data-family="noble"]').click();assert.match(await p.locator('#result-count').innerText(),/7 \/ 118/);
+ await p.locator('[data-search-clear]').click();assert.match(await p.locator('#result-count').innerText(),/118 \/ 118/);
  report.interactions.push('periodic table, filter, clear and persistent view');
  await go(p,'element/6');await p.locator('[data-discover="6"]').click();await go(p,'collection');assert.ok(await p.locator('.collectible').count()>0);
  await go(p,'lab/molecule');await p.locator('[data-lab-action="mol-example"][data-lab-value="water"]').click();assert.match(await p.locator('#lab-result').innerText(),/H₂O/);
