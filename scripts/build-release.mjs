@@ -7,7 +7,7 @@ import {elements,byZ,families,rows} from "../src/elements.js";
 import {properties,research} from "../src/atlas-data.js";
 import {extraResearch} from "../src/research-extra.js";
 import {standardWeight,atomicWeightSource} from "../src/atomic-weights.js";
-import {metricValue} from "../src/compare.js";
+import {metricValue,propertyReference} from "../src/compare.js";
 import {questionFor} from "../src/study.js";
 import {towerFloors} from "../src/tower-data.js";
 import {fieldWorlds} from "../src/field-data.js";
@@ -30,7 +30,7 @@ const elementRows=elements.map(e=>{
  const p=properties[e.z],r=allResearch[e.z],w=standardWeight(e.z),photo=verifiedPhotos[e.z];
  assert.ok((e.note?.[0]||r.headline)&&r.uses&&r.observation&&r.history, 'missing learning content '+e.z);
  assert.ok(p.shells.reduce((s,n)=>s+n,0)===e.z);
- return [e.z,e.symbol,e.name,e.en,e.period,e.group??"系列",groups[e.family],e.state,e.radioactive?"なし":"あり",w?.value??"",w?.uncertainty??"",w?"":p.mass,metricValue(e.z,"melting")??"",metricValue(e.z,"boiling")??"",metricValue(e.z,"density")??"",p.configuration,p.shells.join("・"),e.note?.[0]??r.headline,e.note?.[1]??r.observation,r.uses,r.observation,r.history,photo?.caption??"",photo?.page??"",photo?.license??"",source(e.z),"未レビュー","",""];
+ return [e.z,e.symbol,e.name,e.en,e.period,e.group??"系列",groups[e.family],e.state,e.radioactive?"なし":"あり",w?.value??"",w?.uncertainty??"",w?"":p.mass,metricValue(e.z,"melting")??"",metricValue(e.z,"boiling")??"",metricValue(e.z,"density")??"",...["melting","boiling","density"].map(k=>propertyReference(e.z,k).status),p.melting??"",p.boiling??"",p.density??"",p.configuration,p.shells.join("・"),e.note?.[0]??r.headline,e.note?.[1]??r.observation,r.uses,r.observation,r.history,photo?.caption??"",photo?.page??"",photo?.license??"",source(e.z),"未レビュー","",""];
 });
 assert.equal(elementRows.length,118);
 assert.deepEqual(rows.flat().filter(Number.isInteger).sort((a,b)=>a-b),elements.map(e=>e.z));
@@ -80,10 +80,10 @@ for(const p of files.filter(p=>p.endsWith(".js")&&p.startsWith("src/"))){
 }
 for(const p of Object.values(verifiedPhotos))assert.ok(set.has(p.local.slice(2)));
 for(const p of [...Object.values(generatedFieldArt),...Object.values(generatedSceneArt)])assert.ok(set.has(p.path.slice(2)));
-await writeFile(resolve(review,"01-elements.csv"),csv(["原子番号","記号","元素名","英名","周期","族","分類","常温付近の状態","安定同位体","標準原子量2024簡約値","不確かさ","代表同位体原子質量u","融点℃比較対象値","沸点℃比較対象値","密度g/cm3比較対象値","電子配置","電子殻","見出し","冒頭解説","用途","観察","歴史","写真キャプション","写真出典","画像ライセンス","参考資料","レビュー状況","修正案","確認した出典"],elementRows));
+await writeFile(resolve(review,"01-elements.csv"),csv(["原子番号","記号","元素名","英名","周期","族","分類","常温付近の状態","安定同位体","標準原子量2024簡約値","不確かさ","代表同位体原子質量u","融点℃比較対象値","沸点℃比較対象値","密度g/cm3比較対象値","融点の扱い","沸点の扱い","密度の扱い","原資料融点K","原資料沸点K","原資料密度g/cm3","電子配置","電子殻","見出し","冒頭解説","用途","観察","歴史","写真キャプション","写真出典","画像ライセンス","参考資料","レビュー状況","修正案","確認した出典"],elementRows));
 await writeFile(resolve(review,"02-questions.csv"),csv(["種類","問題ID","アプリ内ルート","問題・観察資料","選択肢1","選択肢2","選択肢3","選択肢4","正解","解説","参考資料・ルート","レビュー状況","修正案","確認した出典"],qs));
 await writeFile(resolve(review,"03-laboratory.csv"),csv(["領域","題材","表示値・構造","説明","レビュー状況","修正案","確認した出典"],labs.map(r=>[...r,"未レビュー","",""])));
 const summary={version:pkg.version,kind:"release-candidate",runtimeFiles:files.length,runtimeBytes:manifest.reduce((n,f)=>n+f.bytes,0),elements:elementRows.length,standardWeights:84,questions:qs.length,researchQuestions:472,towerQuestions:120,surveyQuestions:35,labModes:labCatalog.length,labReviewRows:labs.length,photos:Object.keys(verifiedPhotos).length,generatedArt:Object.keys(generatedFieldArt).length+Object.keys(generatedSceneArt).length,atomicWeightSource,limitations:["機械的整合性の確認であり、科学専門家による内容監修ではない。","公開候補版。物理端末・本番公開URLの確認は別途必要。"]};
 await writeFile(resolve(dest,"manifest.json"),JSON.stringify({summary,files:manifest},null,2)+"\n");
-await writeFile(resolve(review,"README.md"),"# 元素のほし "+pkg.version+" 科学レビュー資料\n\n全118元素の表示データ、全627問、研究所の収録例をCSVにまとめました。判定欄は未レビューです。Excel等で開き、修正案と確認した原資料を記入してください。空欄の物性は比較対象外・未収録の意味で、0ではありません。原子量はCIAAW 2024年簡約値、他の物性は元資料の参考値です。問題IDを変更せず修正してください。物理端末の動作確認・個別出典確認・専門家レビューは別途必要です。\n");
+await writeFile(resolve(review,"README.md"),"# 元素のほし "+pkg.version+" 科学レビュー資料\n\n全118元素の表示データ、全627問、研究所の収録例をCSVにまとめました。判定欄は未レビューです。Excel等で開き、修正案と確認した原資料を記入してください。空欄の物性は比較対象外・未収録の意味で、0ではありません。扱い欄と原資料の値も分離しています。原資料値は必ずしも実測値ではありません。原子量はCIAAW 2024年簡約値、他の物性は元資料の参考値です。問題IDを変更せず修正してください。物理端末の動作確認・個別出典確認・専門家レビューは別途必要です。\n");
 console.log(JSON.stringify(summary,null,2));

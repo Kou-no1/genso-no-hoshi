@@ -66,3 +66,6 @@ CIAAW https://ciaaw.org/atomic-weights.htm の標準原子量の有無を確認�
 
 ## v1.0.0-rc.6
 CIAAW Abridged Standard Atomic Weights 2024（https://ciaaw.org/abridged-atomic-weights.htm、2026-12-07参照）から84元素の中心値・不確かさを `src/atomic-weights.js` に数値データとして収録し、表示桁を維持。図鑑と比較で同じ表を使用。34元素の標準原子量は対象外で、既存資料の代表同位体原子質量を別扱いにする。全118元素と627問のレビューCSVは専門家監修前の確認用資料。
+
+## v1.0.0-rc.7
+PubChem / IUPACのフェルミウム解説（https://pubchem.ncbi.nlm.nih.gov/element/100）およびRSCの100〜103番元素の資料を確認。純金属の通常の物性を確定値と誤解させないよう、100番以降・At・Frを保守的に状態未確定・物性比較対象外とする。元データを削除せずレビューCSVに別欄で保持。炭素・ヒ素の昇華、ヘリウムの固化に必要な圧力を明示。図鑑と比較・レビューで同じ判定関数を使用。原子量と質量数などの用語解説を追加。全118元素の専門家監修完了を意味しない。

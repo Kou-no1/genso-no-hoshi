@@ -16,11 +16,15 @@ export function familyOf(z,g) {
  if(g>=3&&g<=12)return "transition";
  return "metal";
 }
+// Conservative educational classification: do not present uncertain bulk phases as observed facts.
+// PubChem / IUPAC notes no prepared pure fermium metal; later actinides and superheavy elements
+// have limited amounts and insufficient bulk-phase evidence for this app's ordinary comparisons.
+export const bulkStateUncertain=z=>z===85||z===87||z>=100;
 export const elements = identity.map(([symbol,name,kana,en],i)=>{
  const z=i+1, row=rows.findIndex(r=>r.includes(z)), col=rows[row].indexOf(z);
  const period=row===7?6:row===8?7:row+1, group=row>=7?null:col+1;
  const family=familyOf(z,group);
- const state=z>=104||z===87||z===85?"未確定・推定を含む":[35,80].includes(z)?"液体":[1,2,7,8,9,10,17,18,36,54,86].includes(z)?"気体":"固体";
+ const state=bulkStateUncertain(z)?"未確定・推定を含む":[35,80].includes(z)?"液体":[1,2,7,8,9,10,17,18,36,54,86].includes(z)?"気体":"固体";
  return {z,symbol,name,kana,en,period,group,row:row+1,col:col+1,family,state,radioactive:[43,61].includes(z)||z>=83,note:notes[z]||null};
 });
 export const byZ = Object.fromEntries(elements.map(e=>[e.z,e]));
