@@ -38,9 +38,16 @@ def license_for(meta):
     if ("public domain" in short.lower() or short.lower()=="pd") and copyrighted in ("","false"):
         return "https://creativecommons.org/publicdomain/mark/1.0/",short
     raise ValueError("Unsupported license: "+short+" "+url)
-manifest=[];failures=[];seen=set();thumbs=[]
+manifest=json.loads((OUT/"manifest.json").read_text(encoding="utf8"))
+manifest=[p for p in manifest if p["z"] not in (26,29)]
+failures=[];seen={p["sha256"] for p in manifest};thumbs=[]
 for p in catalog:
+    if p["z"] not in (26,29):continue
     z=p["z"]
+    if z==26:
+        name="Iron,_electrolytic.jpg"
+        h=hashlib.md5(name.encode("utf8")).hexdigest()
+        p["url"]="https://upload.wikimedia.org/wikipedia/commons/"+h[0]+"/"+h[:2]+"/"+name
     try:
         if urllib.parse.urlparse(p["url"]).hostname!="upload.wikimedia.org":
             raise ValueError("Non-Commons source needs separate manual review")
@@ -89,6 +96,7 @@ for p in catalog:
     except Exception as e:
         failures.append({"z":z,"reason":str(e)});print("SKIP",z,str(e),flush=True)
     time.sleep(1.1)
+manifest.sort(key=lambda x:x["z"])
 (OUT/"manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n",encoding="utf8")
 (QA/"report.json").write_text(json.dumps({"verified":manifest,"skipped":failures},ensure_ascii=False,indent=2),encoding="utf8")
 if thumbs:
