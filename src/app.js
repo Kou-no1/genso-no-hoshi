@@ -4,7 +4,7 @@ import {journeyNext,journeyAlbum,journeyReward} from "./journey-ui.js";
 import {fieldArtSource,fieldArtKind} from "./field-art.js";
 import {uiIcon,uiNavigation,uiHome,uiMobileNavigation,uiMorePage} from "./ui-shell.js";
 import {makeBackup,parseBackup,backupMaxBytes} from "./backup.js";
-import {initPwa,canInstall,hasUpdate,offlineReady,requestInstall,requestUpdate} from "./pwa.js";
+import {initPwa,canInstall,hasUpdate,offlineReady,requestInstall,requestUpdate,pwaStatus,prepareOffline} from "./pwa.js";
 import {classInitial,classAct} from "./classroom-engine.js";
 import {classroomPage,classPreview,classCustomResults,projectionPage} from "./classroom-ui.js";
 import {towerQuestion,recordTower,towerProgress} from "./tower-engine.js";
@@ -19,9 +19,11 @@ import {metrics,colors,metricValue,metricBand,formatMetric,normalizeComparison,t
 import {properties,research,toCelsius} from "./atlas-data.js";
 import {verifiedPhotos as photoCatalog} from "./verified-photos.js";
 import {elements,byZ,rows,families,searchElements,worlds} from "./elements.js";
-import {load,save,discover} from "./storage.js";
+import {discover,progressKey} from "./storage.js";
+import {createProgressSession,progressWarnings} from "./progress-session.js";
 let storage;try{storage=localStorage}catch{}
-let data=load(storage),query="",family="all",state="all",view=innerWidth<760?"cards":"table",mode="family";
+const progressSession=createProgressSession(storage);
+let data=progressSession.data,query="",family="all",state="all",view=innerWidth<760?"cards":"table",mode="family";
 const allResearch={...research,...extraResearch};
 let comparison=[6,14],compareQuery="",compareMetric="mass";
 const featuredIds=Object.keys(photoCatalog).map(Number).sort((a,b)=>a-b);
@@ -35,8 +37,9 @@ const familyInfo=Object.fromEntries(families.map(f=>[f[0],f]));
 const r=(word,kana)=>data.ruby&&word==="元素くらべ"?"<ruby>元素<rt>げんそ</rt></ruby>くらべ":data.ruby&&word==="標本コレクション"?"<ruby>標本<rt>ひょうほん</rt></ruby>コレクション":data.ruby&&word!==kana&&/[一-龯]/.test(word)?"<ruby>"+word+"<rt>"+kana+"</rt></ruby>":word;
 const title=(english,jp,desc)=>'<div class="section-head"><div><div class="eyebrow">'+english+'</div><h1>'+jp+'</h1><p>'+desc+'</p></div></div>';
 const go=path=>{location.hash=path};
-function persist(){if(!save(storage,data))notice.textContent="この端末では記録を保存できません。画面を閉じると記録が消えることがあります。";}
-function toast(msg){notice.textContent=msg;if(noticeTimer!==null&&typeof window.clearTimeout==="function")window.clearTimeout(noticeTimer);if(typeof window.setTimeout==="function")noticeTimer=window.setTimeout(()=>{if(notice.textContent===msg)notice.textContent=""},4500)}
+function showStorageWarning(){const banner=document.querySelector("#storage-warning");if(!banner)return;const status=progressSession.status;banner.hidden=status==="ready";const message=banner.querySelector("span");if(message)message.textContent=progressWarnings[status]||""}
+function persist(){const ok=progressSession.commit(data);showStorageWarning();return ok}
+function toast(msg){if(progressSession.status!=="ready"&&/登録しました|保存しました|復元しました/.test(msg))msg="この画面に反映しました。端末には未保存です。";notice.textContent=msg;if(noticeTimer!==null&&typeof window.clearTimeout==="function")window.clearTimeout(noticeTimer);if(typeof window.setTimeout==="function")noticeTimer=window.setTimeout(()=>{if(notice.textContent===msg)notice.textContent=""},4500)}
 function setTheme(){document.documentElement.dataset.mono=String(data.mono);document.documentElement.dataset.light=String(data.light)}
 function progress(){return '<div class="progress"><div class="progress-label"><strong>発見した元素</strong><strong>'+data.found.length+' <span>/ 118</span></strong></div><progress aria-label="発見した元素" max="118" value="'+data.found.length+'"></progress></div>'}
 function button(label,path,cls="btn"){return '<a class="'+cls+'" href="#'+path+'">'+label+' <span aria-hidden="true">›</span></a>'}
@@ -142,10 +145,10 @@ function studyPage(z,stage,origin){
 function settingsPage(){
  const settings=[["ruby","ふりがな","漢字の元素名に読みがなを表示"],["mono","色に頼らない表示","周期表やカードをモノクロ表示"],["light","明るい探検画面","ホームの背景を明るくする"]];
  const pending=backupPending?.data;
- return title("SETTINGS","設定と学習記録","見やすさ・端末内の記録・オフライン学習を管理する。")+'<div class="settings-grid"><section class="panel preferences"><h2>見やすさ</h2>'+settings.map(([key,name,desc])=>'<button class="preference" data-pref="'+key+'" aria-pressed="'+data[key]+'"><span><strong>'+name+'</strong><small>'+desc+'</small></span><b>'+(data[key]?"ON":"OFF")+'</b></button>').join("")+'</section><section class="panel backup-panel"><h2>学習記録のバックアップ</h2><p>記録はこの端末に保存されます。端末を変える前にファイルを保存してね。</p><button class="btn primary" data-backup-action="export">バックアップを保存</button><label for="backup-file">バックアップから復元</label><input id="backup-file" type="file" accept=".json,application/json"><p class="muted">ファイルは外部に送信されません。復元は今の記録を置き換えます。</p>'+(pending?'<div class="backup-confirm" role="status"><h3>復元する記録を確認</h3><p>発見 '+pending.found.length+' / 118元素、研究塔 '+towerProgress(pending.tower).cleared+' / 100階、探検 '+adventureSummary(pending).done+' / 35地点。</p><p>現在の記録を上書きします。必要なら先にバックアップを保存してください。</p><div class="actions"><button class="btn primary" data-backup-action="restore">この記録に置き換える</button><button class="btn" data-backup-action="cancel">キャンセル</button></div></div>':'')+'</section><section class="panel pwa-panel"><h2>アプリとして使う</h2><p>'+ (typeof navigator!=="undefined"&&offlineReady()?"オフライン学習の準備ができています。":"初回の読み込み後、対応ブラウザーでオフライン学習が可能になります。")+'</p>'+ (typeof navigator!=="undefined"&&canInstall()?'<button class="btn primary" data-pwa-action="install">ホーム画面に追加</button>':'<p class="muted">iPhone・iPadはSafariの共有メニューから「ホーム画面に追加」。対応ブラウザーではインストールメニューを利用できます。</p>')+(typeof navigator!=="undefined"&&hasUpdate()?'<button class="btn" data-pwa-action="update">新しい版に更新する</button>':'')+'<p class="muted">採用済み30枚の標本写真、図鑑データ・模式図・生成イラストを含む探検背景・クイズ・教材を端末内にキャッシュします。初回に全資産の読み込みが必要です。</p></section></div>'
+ return title("SETTINGS","設定と学習記録","見やすさ・端末内の記録・オフライン学習を管理する。")+'<div class="settings-grid"><section class="panel preferences"><h2>見やすさ</h2>'+settings.map(([key,name,desc])=>'<button class="preference" data-pref="'+key+'" aria-pressed="'+data[key]+'"><span><strong>'+name+'</strong><small>'+desc+'</small></span><b>'+(data[key]?"ON":"OFF")+'</b></button>').join("")+'</section><section class="panel backup-panel"><h2>学習記録のバックアップ</h2><p>学習記録のバックアップは、この画面の内容をファイルに保存します。別の端末へ移る前や、保存できないときに利用してね。</p><button class="btn primary" data-backup-action="export">バックアップを保存</button><label for="backup-file">バックアップから復元</label><input id="backup-file" type="file" accept=".json,application/json"><p class="muted">ファイルは外部に送信されません。復元は今の記録を置き換えます。</p>'+(pending?'<div class="backup-confirm" role="status"><h3>復元する記録を確認</h3><p>発見 '+pending.found.length+' / 118元素、研究塔 '+towerProgress(pending.tower).cleared+' / 100階、探検 '+adventureSummary(pending).done+' / 35地点。</p><p>端末の保存済み記録（別タブで更新された記録も含む）を置き換えます。必要なら先にバックアップを保存してください。</p><div class="actions"><button class="btn primary" data-backup-action="restore">この記録に置き換える</button><button class="btn" data-backup-action="cancel">キャンセル</button></div></div>':'')+'</section><section class="panel pwa-panel"><h2>アプリとして使う</h2><p>'+ (({ready:"オフライン学習の準備ができています。",update:"新しい版を利用できます。今の学習を保存してから更新できます。",preparing:"オフライン学習の準備中です。初回は通信が必要です。",failed:"オフラインの準備に失敗しました。通信状況を確認して再試行してください。",unsupported:"この環境はオフライン機能に対応していません。オンラインで利用できます。"})[pwaStatus()])+'</p>'+ (typeof navigator!=="undefined"&&canInstall()?'<button class="btn primary" data-pwa-action="install">ホーム画面に追加</button>':'<p class="muted">iPhone・iPadはSafariの共有メニューから「ホーム画面に追加」。対応ブラウザーではインストールメニューを利用できます。</p>')+(typeof navigator!=="undefined"&&hasUpdate()?'<button class="btn" data-pwa-action="update">新しい版に更新する</button>':'')+(pwaStatus()==="failed"?'<button class="btn" data-pwa-action="retry">オフライン準備を再試行</button>':'')+'<p class="muted">採用済み30枚の標本写真、図鑑データ・模式図・生成イラストを含む探検背景・クイズ・教材を端末内にキャッシュします。初回に全資産の読み込みが必要です。</p></section></div>'
 }
 function sources(){return title("ABOUT","出典・使い方","科学的な正確さと、画像の権利を大切にします。")+'<section class="panel prose"><h2>調べるための資料</h2><p><a href="#guide">はじめての使い方</a> ／ <a href="./guide/">保護者・先生向け紹介ページ</a></p><p><a href="https://iupac.org/what-we-do/periodic-table-of-elements/" target="_blank" rel="noopener noreferrer">IUPAC 周期表</a> ／ <a href="https://pubchem.ncbi.nlm.nih.gov/periodic-table/" target="_blank" rel="noopener noreferrer">PubChem 周期表</a></p><p>118元素の名称、記号、原子番号、位置を収録。分類は学習用の便宜的な区分で、超重元素の性質には未確定のものがあります。主要30元素の写真資料、全118元素の用途・観察のポイント・発見の物語と、PubChem由来の物性参考値（欠損・推定を含む）を収録しています。原子量の区分には<a href="https://ciaaw.org/atomic-weights.htm" target="_blank" rel="noopener noreferrer">CIAAWの標準原子量表</a>を参照しています。標準原子量のない元素（テクネチウム、プロメチウムなど）は原子量の比較対象から外します。ビスマス、トリウム、プロトアクチニウム、ウランは安定同位体がなくても標準原子量があります。</p><p>研究所の炎色は<a href="https://edu.rsc.org/resources/flame-colours-a-demonstration/760.article" target="_blank" rel="noopener noreferrer">Royal Society of Chemistryの教育資料</a>、発光線の代表波長は<a href="https://physics.nist.gov/PhysRefData/Handbook/" target="_blank" rel="noopener noreferrer">NISTの原子スペクトル資料</a>を参考にしています。</p><h2>画像と安全性</h2><p>写真は個別に出典・著作者・ライセンスを表示します。写真資料のない元素は記号デザインを表示し、実物写真とは区別します。採用済み写真はアプリ内に保存し、個別ライセンスを表示します。未確認の写真は表示しません。原資料リンクは別途オンラインで閲覧できます。探検7世界・科学博物館の背景はGPT Imagesによる架空の概念イラストです。顕微鏡像、実際の天体観測画像・施設写真ではありません。元素の標本写真や科学的な模式図とは区別します。危険な物質を実際に採集したり触れたりしないでください。</p><h2>保存について</h2><p>発見記録・研究レベル・復習リスト・探検の観察状況・研究所の観察記録・塔の到達階と復習記録は端末内に保存されます。ブラウザーのデータを消すと記録も消えます。カードは学習用のデジタル標本で、写真のない元素は元素記号を表示します。</p></section>'}
-function render(focus=true){setTheme();const [page,id,idx,origin]=(location.hash.slice(1)||"home").split("/");const current=page==="element"||page==="gallery"?"atlas":["mission","field","investigate"].includes(page)?"quest":["study","review","research-log"].includes(page)?"collection":["tower-floor","tower-review","tower-log"].includes(page)?"tower":page==="projection"?"classroom":page==="guide"?"more":page;
+function render(focus=true){showStorageWarning();setTheme();const [page,id,idx,origin]=(location.hash.slice(1)||"home").split("/");const current=page==="element"||page==="gallery"?"atlas":["mission","field","investigate"].includes(page)?"quest":["study","review","research-log"].includes(page)?"collection":["tower-floor","tower-review","tower-log"].includes(page)?"tower":page==="projection"?"classroom":page==="guide"?"more":page;
  document.documentElement.dataset.classPage=page==="classroom"?"classroom":page==="projection"?"projection":"";
  document.documentElement.dataset.classOrientation=classroomState.kind==="periodic"?"landscape":"portrait";
  nav.innerHTML=uiNavigation(current);
@@ -157,7 +160,7 @@ function render(focus=true){setTheme();const [page,id,idx,origin]=(location.hash
  if(page==="compare"){document.querySelector("#compare-search").value=compareQuery;drawCompare()}
  if(page==="collection"){document.querySelector("#collection-search").value=collectionQuery;drawCollection()}
  if(page==="atlas"){const filter=main.querySelector(".filter-box");filter.insertAdjacentHTML("afterend",'<a class="atlas-gallery-entry gallery-visual-entry" href="#gallery"><div class="gallery-mini-art" aria-hidden="true">'+[26,29,79].map(z=>'<img src="'+photoCatalog[z].local+'" alt="" loading="lazy">').join("")+'</div><div><strong>標本ギャラリー</strong><small>30元素の実物資料を見比べよう</small></div><span class="gallery-entry-arrow">'+uiIcon("arrow")+'</span></a>')}
- if(focus){main.focus({preventScroll:true});window.scrollTo({top:0,behavior:"instant"})}}
+ if(focus){main.focus({preventScroll:true});window.scrollTo({top:0,behavior:"auto"})}}
 function syncFinderStatus(){const b=main.querySelector("[data-filter-toggle]");if(b){const count=(family!=="all"?1:0)+(state!=="all"?1:0);b.innerHTML=uiIcon("filter")+" 絞り込み"+(count?"（"+count+"）":"")+' <span aria-hidden="true">'+(advancedFilters?"−":"＋")+'</span>';b.setAttribute("aria-expanded",String(advancedFilters));}const section=document.querySelector("#advanced-filters");if(section)section.hidden=!advancedFilters;const status=main.querySelector(".finder-active");if(status)status.hidden=family==="all"&&state==="all";}
 function filterButtons(){for(const b of main.querySelectorAll("button[data-family],button[data-view],button[data-mode],button[data-state]")){const d=b.dataset;b.setAttribute("aria-pressed",String(d.family!==undefined?d.family===family:d.view!==undefined?d.view===view:d.mode!==undefined?d.mode===mode:d.state===state));}drawResults()}
 main.addEventListener("change",async e=>{if(e.target.id!=="backup-file")return;const file=e.target.files?.[0],readId=++backupReadId;backupPending=null;if(!file){render(false);return}try{if(file.size>backupMaxBytes)throw Error("2MB以下のバックアップファイルを選んでください。");const result=parseBackup(await file.text());if(location.hash==="#settings"&&readId===backupReadId){backupPending=result;render(false)}}catch(error){if(location.hash==="#settings"&&readId===backupReadId){render(false);toast(error.message||"バックアップを読み込めませんでした。")}}});
@@ -170,16 +173,17 @@ main.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)retur
  if(d.backupAction!==undefined){
   if(d.backupAction==="export"){const blob=new Blob([makeBackup(data)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="genso-no-hoshi-backup-"+new Date().toISOString().slice(0,10)+".json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);toast("バックアップファイルを作成しました。");return}
   if(d.backupAction==="cancel"){backupReadId++;backupPending=null;render(false);return}
-  if(d.backupAction==="restore"&&backupPending){if(!save(storage,backupPending.data)){toast("保存できないため復元しませんでした。");return}data=backupPending.data;backupPending=null;studyOutcome=null;fieldOutcome=null;towerOutcome=null;render(false);toast("学習記録を復元しました。");return}
+  if(d.backupAction==="restore"&&backupPending){if(!progressSession.commit(backupPending.data,{replace:true})){showStorageWarning();toast("保存できないため復元しませんでした。");return}showStorageWarning();data=backupPending.data;backupPending=null;studyOutcome=null;fieldOutcome=null;towerOutcome=null;render(false);toast("学習記録を復元しました。");return}
  }
  if(d.pwaAction==="install"){requestInstall().catch(()=>toast("インストールできませんでした。"));return}
- if(d.pwaAction==="update"){window.dispatchEvent(new Event("genso-update-accepted"));if(!requestUpdate())toast("現在、更新はありません。");return}
+ if(d.pwaAction==="update"){if(progressSession.check()!=="ready"){showStorageWarning();toast("更新前にバックアップを保存してください。");return}if(!requestUpdate())toast("現在、更新はありません。");return}
+ if(d.pwaAction==="retry"){prepareOffline();return}
  if(d.classAction!==undefined){
  const page=location.hash.slice(1).split("/")[0];if(page!=="classroom"&&page!=="projection")return;
  if(d.classAction==="print"){if(page==="classroom"&&!b.disabled){document.documentElement.dataset.classOrientation=classroomState.kind==="periodic"?"landscape":"portrait";window.print()}return}
  if(d.classAction==="fullscreen"){try{const result=document.fullscreenElement?document.exitFullscreen?.():document.documentElement.requestFullscreen?.();if(result?.catch)result.catch(()=>toast("この端末では全画面表示を利用できません。"));if(!result&&!document.fullscreenElement)toast("この端末では全画面表示を利用できません。")}catch{toast("全画面表示を利用できません。")}return}
  classroomState=classAct(classroomState,d.classAction,d.classValue);
- const scroll=window.scrollY;render(false);const found=Array.from(main.querySelectorAll("[data-class-action]")).find(x=>x.dataset.classAction===d.classAction&&x.dataset.classValue===d.classValue&&!x.disabled);found?.focus({preventScroll:true});if(Number.isFinite(scroll))window.scrollTo({top:scroll,behavior:"instant"});return
+ const scroll=window.scrollY;render(false);const found=Array.from(main.querySelectorAll("[data-class-action]")).find(x=>x.dataset.classAction===d.classAction&&x.dataset.classValue===d.classValue&&!x.disabled);found?.focus({preventScroll:true});if(Number.isFinite(scroll))window.scrollTo({top:scroll,behavior:"auto"});return
  }
  if(d.towerAction!==undefined){
   const [page,routeId]=location.hash.slice(1).split("/"),review=page==="tower-review";
@@ -225,6 +229,7 @@ main.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)retur
 });
 document.querySelector("#settings").addEventListener("click",()=>go("settings"));
 document.querySelector(".skip")?.addEventListener("click",event=>{event.preventDefault();main.focus({preventScroll:true});main.scrollIntoView({block:"start",behavior:"auto"})});
+window.addEventListener("storage",event=>{if(event.key===progressKey||event.key===null){progressSession.check();showStorageWarning()}});
 window.addEventListener("hashchange",()=>{studyOutcome=null;fieldOutcome=null;towerOutcome=null;backupReadId++;backupPending=null;render()});
 render(false);
 if(typeof navigator!=="undefined"&&typeof window.dispatchEvent==="function"){window.addEventListener("genso-pwa-change",()=>{if(location.hash==="#settings"&&!backupPending&&!document.querySelector("#backup-file")?.files?.length)render(false)});initPwa()}

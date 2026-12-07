@@ -123,3 +123,6 @@ main:focus,main:focus-visible{outline:none!important}.element-intro{margin:15px 
 [data-mono=true] .guide-hero img,[data-mono=true] .guide-step-art img,[data-mono=true] .guide-mode>img{filter:grayscale(1)}
 
 .guide-photo-credits>div{font-size:11px;color:var(--muted);overflow-wrap:anywhere}.guide-photo-credits>div>div{margin:6px 0}.guide-photo-credits a{text-decoration:underline}.guide-help summary{list-style:none}.guide-help summary::-webkit-details-marker{display:none}.guide-hero .btn:focus-visible{outline-color:#f4d599}
+
+/* Durable, non-blocking storage warnings: never replaced by a success toast. */
+.storage-warning[hidden]{display:none}.storage-warning:not([hidden]){display:flex;align-items:center;gap:12px;justify-content:space-between;padding:12px 15px;margin:0 auto 12px;border:1px solid #dbc393;background:#fff7e8;border-radius:12px;color:#684b24;font-size:13px;line-height:1.65}.storage-warning span{min-width:0}.storage-warning a{flex:none;display:flex;align-items:center;min-height:44px;color:#634515;text-decoration:underline;font-size:12px;font-weight:700}.storage-warning a:focus-visible{outline-offset:2px}@media(max-width:680px){.storage-warning:not([hidden]){flex-wrap:wrap;padding:10px 12px;gap:3px}.storage-warning a{min-height:44px}}@media print{.storage-warning{display:none!important}}
