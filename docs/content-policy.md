@@ -27,3 +27,6 @@
 
 ## v0.5.0
 フィールドは架空の調査基地・概念イラストであり、実際の産地や元素の顕微鏡像ではない。星光・岩石・海水・生命・技術・科学史に関する観察は画面上の資料や模型に限定する。選択肢とヒントは既存図鑑の学習要約に基づく。実物の採取・危険物の調製・放射性物質の操作を求めない。
+
+## v0.6.0
+研究所は画面内の概念モデルで、薬品の入手・合成・加熱・実験手順を指示しない。原子は中性・電子殻模式図、同位体は既知の収録例。分子は原子数と8収録例の照合であり、反応・安定性を予測しない。物性値は既存PubChem資料値。炎色はRoyal Society of Chemistry https://edu.rsc.org/resources/flame-colours-a-demonstration/760.article の代表色。スペクトルはNIST Handbook of Basic Atomic Spectroscopic Data https://physics.nist.gov/PhysRefData/Handbook/ のH、He、Ne、Na、Hg中性原子の空気中波長（Å→nm）の代表線のみ。線の幅・色・強度は模式的。結晶は構造を説明する概念図で実寸・完全な格子モデルではない。観察記録は自己申告で、学力認定ではない。
