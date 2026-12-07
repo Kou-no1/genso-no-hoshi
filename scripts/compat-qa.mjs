@@ -1,0 +1,75 @@
+import {chromium,webkit,devices} from "playwright";
+import {spawn} from "node:child_process";
+import {mkdtemp,mkdir,symlink,writeFile,readFile,rm} from "node:fs/promises";
+import {tmpdir} from "node:os";
+import {join} from "node:path";
+import assert from "node:assert/strict";
+
+const engine=process.argv[2]||"webkit";
+if(!["webkit","chromium"].includes(engine))throw Error("Use webkit or chromium");
+const browserType=engine==="webkit"?webkit:chromium;
+const root=await mkdtemp(join(tmpdir(),"genso-subpath-")),port=8766,base="http://127.0.0.1:"+port+"/genso-no-hoshi/",out="qa-output/compat-"+engine;
+await symlink(process.cwd(),join(root,"genso-no-hoshi"),"dir");await mkdir(out,{recursive:true});
+const server=spawn("python3",["-m","http.server",String(port),"--bind","127.0.0.1","--directory",root],{stdio:"ignore"});
+const report={engine,environment:"Linux Playwright browser, emulated dimensions and touch; not a physical iOS or Android device",layouts:[],interactions:[],offline:[],errors:[]};
+let browser;
+const key="manabitane.genso.v1";
+const routes=["home","guide","more","map","atlas","gallery","element/6","element/26","element/33","element/118","compare","quest",...["space","volcano","mine","ocean","life","future","unknown"].map(id=>"field/"+id),"investigate/space-0","collection","study/6/2","research-log","review","lab",...["atom","molecule","temperature","density","flame","spectrum","crystal"].map(id=>"lab/"+id),"tower","tower-floor/1","tower-review","tower-log","classroom","projection","settings","sources"];
+async function ready(){for(let i=0;i<70;i++){try{if((await fetch(base)).ok)return}catch{}await new Promise(r=>setTimeout(r,100))}throw Error("Server did not start")}
+async function open(p,route){await p.evaluate(r=>{location.hash=r},route);await p.waitForFunction(r=>location.hash==="#"+r&&document.documentElement.dataset.route===r.split("/")[0]&&document.querySelector("#main")?.children.length>0,route);await p.locator("#main").waitFor({state:"visible"})}
+async function layout(p,profile,route){const d=await p.evaluate(()=>({width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));report.layouts.push({profile,route,...d});assert.ok(d.scroll<=d.width+2,profile+" "+route+" horizontal overflow "+JSON.stringify(d))}
+const mobileDevice=devices[engine==="webkit"?"iPhone 13":"Pixel 7"]||{};
+const tabletDevice=devices["iPad Mini"]||{};
+const profiles=[
+ ["phone-portrait",390,844,mobileDevice],
+ ["phone-landscape",844,390,mobileDevice],
+ ["tablet-portrait",768,1024,tabletDevice],
+ ["tablet-landscape",1024,768,tabletDevice]
+];
+function options(profile){const [,width,height,d]=profile;const {defaultBrowserType,...rest}=d;return {...rest,viewport:{width,height},screen:{width,height},deviceScaleFactor:1,isMobile:true,hasTouch:true,acceptDownloads:true}}
+function monitor(p){p.on("pageerror",e=>report.errors.push(String(e)))}
+async function raw(p){return p.evaluate(k=>localStorage.getItem(k),key)}
+try{
+ await ready();browser=await browserType.launch({headless:true});
+ for(const profile of profiles){
+  const context=await browser.newContext(options(profile)),p=await context.newPage();monitor(p);await p.goto(base);await p.locator(".home-hero").waitFor();
+  // Each profile uses a fresh session. Layout checks cover the full app and the independent guide.
+  for(const route of routes){await open(p,route);await layout(p,profile[0],route)}
+  await p.goto(base+"guide/");await p.locator(".feature-grid").waitFor();await layout(p,profile[0],"public-guide");
+  assert.ok(await p.locator(".hero h1").evaluate(e=>e.getBoundingClientRect().height<=parseFloat(getComputedStyle(e).lineHeight)*2+2),"Guide headline wrap in "+profile[0]);
+  for(const route of ["home","map","element/26","lab/atom","classroom","projection"]){await p.goto(base+"#"+route);await p.waitForFunction(r=>document.documentElement.dataset.route===r.split("/")[0],route);await p.screenshot({path:out+"/"+profile[0]+"-"+route.replaceAll("/","-")+".png",fullPage:false,animations:"disabled"})}
+  await context.close();
+ }
+ const context=await browser.newContext(options(profiles[0])),p=await context.newPage();monitor(p);await p.goto(base);await p.locator(".home-hero").waitFor();
+ await p.locator(".beginner-strip a").tap();await p.locator(".guide-hero").waitFor();await p.locator('.guide-hero a[href="#element/6"]').tap();await p.locator('[data-discover="6"]').tap();assert.match(await p.locator("#element-reward").innerText(),/新しい元素カード/);assert.deepEqual(JSON.parse(await raw(p)).found,[6]);
+ await p.reload();await p.locator('[data-discover="6"]').waitFor();assert.ok(await p.locator('[data-discover="6"]').isDisabled());
+ await open(p,"lab/molecule");await p.locator('[data-lab-action="mol-example"][data-lab-value="water"]').tap();assert.match(await p.locator("#lab-live").innerText(),/H₂O/);await open(p,"map");await p.locator('[data-view="table"]').tap();assert.equal(await p.locator(".period-grid .element").count(),118);
+ // Rotate the same page: don't lose the chosen view or current progress.
+ await p.setViewportSize({width:844,height:390});await layout(p,"rotation","map");assert.equal(await p.locator(".period-grid .element").count(),118);
+ await p.setViewportSize({width:390,height:844});await layout(p,"rotation-back","map");assert.deepEqual(JSON.parse(await raw(p)).found,[6]);
+ report.interactions.push("touch navigation, discovery, reload persistence, molecule interaction, rotate and keep table selection");
+ // A stale tab cannot replace the newer saved record, including after a storage event.
+ const other=await context.newPage();monitor(other);await other.goto(base+"#element/8");await other.locator('[data-discover="8"]').waitFor();
+ await open(p,"element/26");await p.locator('[data-discover="26"]').tap();
+ await other.locator('[data-discover="8"]').tap();await other.locator("#storage-warning").waitFor({state:"visible"});assert.match(await other.locator("#storage-warning").innerText(),/別のタブ/);assert.deepEqual(JSON.parse(await raw(p)).found,[6,26]);
+ await open(other,"settings");assert.ok(await other.locator("#storage-warning").isVisible());await other.close();
+ report.interactions.push("multi-tab stale write blocked, warning persists through navigation");
+ // Verify backup and explicit restoration on the current tab.
+ await open(p,"settings");const dl=p.waitForEvent("download");await p.locator('[data-backup-action="export"]').tap();const file=await (await dl).path();assert.ok(file);const b=JSON.parse(await readFile(file,"utf8"));assert.deepEqual(b.data.found,[6,26]);
+ await p.locator("#backup-file").setInputFiles(file);await p.locator('[data-backup-action="restore"]').waitFor();await p.locator('[data-backup-action="restore"]').tap();assert.match(await p.locator("#notice").innerText(),/復元しました/);
+ report.interactions.push("backup download and confirmed restore");
+ await open(p,"classroom");await p.locator('[data-class-action="kind"][data-class-value="periodic"]').tap();assert.equal(await p.locator(".sheet-cell").count(),236);await p.emulateMedia({media:"print"});assert.equal(await p.locator(".class-controls").evaluate(e=>getComputedStyle(e).display),"none");await p.emulateMedia({media:"screen"});
+ await open(p,"projection");await p.locator('[data-class-action="projection"][data-class-value="flash"]').tap();assert.match(await p.locator(".project-flash h2").innerText(),/？/);await p.locator('[data-class-action="project-reveal"]').tap();assert.doesNotMatch(await p.locator(".project-flash h2").innerText(),/？/);
+ report.interactions.push("print stylesheet and projection reveal (physical printing not tested)");
+ await p.evaluate(()=>navigator.serviceWorker.ready);await p.waitForFunction(()=>navigator.serviceWorker.controller?.scriptURL===new URL("./sw.js",location.href).href,null,{timeout:30000});
+ const registration=await p.evaluate(async()=>(await navigator.serviceWorker.getRegistration()).scope);assert.equal(registration,base);
+ await context.setOffline(true);await p.reload();await p.locator(".projection-shell").waitFor();
+ for(const route of ["home","map","element/26","quest","field/life","lab/atom","tower","classroom","guide"]){await open(p,route);if(route==="element/26")await p.waitForFunction(()=>document.querySelector(".specimen-figure img")?.naturalWidth>0);if(route==="field/life")await p.waitForFunction(()=>document.querySelector(".field-map .field-art")?.naturalWidth>0);report.offline.push(route)}
+ await p.goto(base+"guide/");await p.locator(".feature-grid").waitFor();report.offline.push("public-guide");await context.close();
+ // Simulated denied writes must be visible and must not be reported as successfully saved.
+ const blocked=await browser.newContext(options(profiles[0]));await blocked.addInitScript(k=>{const orig=Storage.prototype.setItem;Storage.prototype.setItem=function(name,value){if(name===k)throw new DOMException("Quota","QuotaExceededError");return orig.call(this,name,value)}},key);
+ const denied=await blocked.newPage();monitor(denied);await denied.goto(base+"#element/6");await denied.locator('[data-discover="6"]').tap();await denied.locator("#storage-warning").waitFor({state:"visible"});assert.match(await denied.locator("#storage-warning").innerText(),/保存できません/);assert.doesNotMatch(await denied.locator("#notice").innerText(),/登録しました/);await open(denied,"settings");assert.ok(await denied.locator("#storage-warning").isVisible());await denied.screenshot({path:out+"/storage-warning.png",fullPage:false});await blocked.close();
+ report.interactions.push("quota failure warning survives success toast and navigation");
+ assert.deepEqual(report.errors,[]);
+ console.log(JSON.stringify({engine,layouts:report.layouts.length,interactions:report.interactions,offline:report.offline},null,2));
+}finally{await writeFile(out+"/report.json",JSON.stringify(report,null,2));await browser?.close();server.kill();await rm(root,{recursive:true,force:true})}

@@ -32,3 +32,5 @@ GitHub Pagesの公開元をmain / rootに設定する（または任意のHTTPS�
 - iOS/Android実機と科学専門家による全件監修は未完了。GitHub Pagesの公開元設定が必要。正式公開とは区別してrc.1とする。
 
 保存失敗・破損記録・他タブからの変更を検知すると、自動保存を停止し、元の記録を保護する警告を表示します。現在の画面の記録はバックアップできます。PWAは登録した自分のService Workerの制御を確認し、失敗時に再試行できます。
+
+互換性検証: `npm run qa:compat -- webkit` と `npm run qa:compat -- chromium`。GitHub Pages相当の `/genso-no-hoshi/` 配下を使い、タッチ操作、縦横回転、記録競合、保存失敗、バックアップ・復元、オフラインを確認する。Linux上のブラウザーエンジンによるエミュレーションであり、iOS/Android実機試験ではない。
