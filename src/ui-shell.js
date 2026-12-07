@@ -13,6 +13,7 @@ export const uiIcons={
  arrow:'<path d="m9 5 7 7-7 7"/>',
  search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>',
  filter:'<path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2" fill="currentColor"/><circle cx="16" cy="12" r="2" fill="currentColor"/><circle cx="10" cy="18" r="2" fill="currentColor"/>',
+ more:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
  offline:'<path d="M3 8a14 14 0 0 1 18 0M6 12a9 9 0 0 1 12 0m-9 4a4 4 0 0 1 6 0"/><circle cx="12" cy="20" r="1" fill="currentColor"/>'
 };
 export function uiIcon(id){return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">'+(uiIcons[id]||uiIcons.home)+'</svg>'}
@@ -44,4 +45,13 @@ function uiMenuCard(item,ruby,visual){
 }
 export function uiHome(data,towerCleared,fieldDone,ruby){
  return '<section class="home-hero"><div class="home-hero-copy"><div class="eyebrow">MANABITANE SCIENCE · ELEMENT QUEST</div><h1>世界は、<br>元素でできている。</h1><p>星、海、いのち、身のまわりの道具。<br>118の元素をめぐる科学探検へ。</p><div class="home-hero-actions"><a class="btn primary" href="#map">周期表をひらく '+uiIcon("arrow")+'</a><a class="btn hero-secondary" href="#quest">探検に出る '+uiIcon("arrow")+'</a></div></div><div class="home-hero-visual"><img src="./assets/hero.svg" alt="" decoding="async"></div></section><section class="home-progress-panel" aria-label="学習の記録"><div class="home-progress-top"><h2>きみの探究記録</h2><a href="#research-log">研究の記録 '+uiIcon("arrow")+'</a></div><div class="home-progress-grid">'+[["発見した元素",data.found.length,118,"collection"],["探検の調査",fieldDone,35,"quest"],["研究塔",towerCleared,100,"tower"]].map(([label,n,total,route])=>'<a class="home-stat" href="#'+route+'"><small>'+label+'</small><strong>'+n+'<span> / '+total+'</span></strong><progress value="'+n+'" max="'+total+'"></progress></a>').join("")+'</div></section><section class="home-section"><div class="home-section-head"><h2>知る・探す・体験する</h2><p>気になるところから始めよう</p></div><div class="home-mode-grid">'+uiMenu.slice(0,4).map(m=>uiMenuCard(m,ruby,true)).join("")+'</div></section><section class="home-section"><div class="home-section-head"><h2>もっと学ぶ</h2><p>知識を深め、記録に残そう</p></div><div class="home-utility-grid">'+uiMenu.slice(4).map(m=>uiMenuCard(m,ruby,false)).join("")+'</div></section><section class="home-feature"><div class="feature-emblem"><span>06</span><strong>C</strong></div><div><small>今日の発見</small><h2>同じ元素、ちがう姿。</h2><p>ダイヤモンドと黒鉛は、どちらも炭素からできている。</p></div><a class="btn" href="#element/6">調べる '+uiIcon("arrow")+'</a></section>'
+}
+
+export const uiMobileNav=[["home","ホーム"],["map","周期表"],["atlas","図鑑"],["quest","探検"],["more","メニュー"]];
+export function uiMobileNavigation(current){
+ const primary=["home","map","atlas","quest"],active=primary.includes(current)?current:"more";
+ return uiMobileNav.map(([id,label])=>'<a href="#'+id+'" '+(id===active?'aria-current="'+(current===id?"page":"location")+'"':'')+'><span class="nav-icon">'+uiIcon(id)+'</span><strong>'+label+'</strong></a>').join("");
+}
+export function uiMorePage(ruby){
+ return '<section class="more-head"><div class="eyebrow">LEARNING MENU</div><h1>学習メニュー</h1><p>調べる、体験する、挑戦する。やりたいことを選ぼう。</p></section><section class="home-section"><div class="home-section-head"><h2>研究・チャレンジ</h2></div><div class="more-grid">'+[uiMenu.find(m=>m.id==="lab"),...uiMenu.slice(4)].map(m=>uiMenuCard(m,ruby,false)).join("")+'</div></section><section class="home-section"><div class="home-section-head"><h2>使い方と設定</h2></div><div class="more-grid">'+[["settings","設定と学習記録","ふりがな・見やすさ・バックアップ","settings"],["sources","出典・使い方","資料と画像の出典、安全について","atlas"]].map(([id,label,desc,icon])=>'<a href="#'+id+'" class="home-mode utility-mode"><span class="utility-icon">'+uiIcon(icon)+'</span><div class="mode-content"><h3>'+label+'</h3><p>'+desc+'</p></div><span class="mode-arrow">'+uiIcon("arrow")+'</span></a>').join("")+'</div></section>';
 }

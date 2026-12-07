@@ -42,3 +42,6 @@
 
 ## v0.9.4
 採用写真を28枚の個別Commons原資料・ライセンス確認済みWebPに変更。`assets/specimens/manifest.json` に各ファイルの出典、作者、ライセンス、元寸法、変換寸法、バイト数、SHA-256を記録。`src/verified-photos.js` はアプリで採用する写真の正本。写真の一覧目視確認を実施。鉄26は非Commons原資料、銅29は台帳と原資料ライセンスの差異があり保留。これらの写真はアプリから自動参照しない。WebP変換は原画像のライセンスを保持。写真は外部URLを自動取得せず、明示的に原資料リンクを選んだ場合のみ外部へ移動する。
+
+## v0.9.5
+鉄26はCommonsの電解鉄標本（Leiem、CC BY-SA 4.0）、銅29は自然銅標本（Jonathan Zander / Materialscientist、原資料CC BY-SA 3.0）を採用。原資料タイトル、ライセンス、再デコード・SHA-256、一覧目視確認済み。鉄の写真は隕石ではない。採用30枚の個別出典はmanifest.jsonとverified-photos.jsに記録。

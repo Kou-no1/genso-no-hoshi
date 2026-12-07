@@ -594,6 +594,33 @@
     "changes": "EXIF orientation, resize, WebP encoding; same license as original"
   },
   {
+    "z": 26,
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/09/Iron,_electrolytic.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Iron,_electrolytic.jpg",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "credit": "Leiem",
+    "sourceTitle": "Iron, electrolytic.jpg",
+    "caption": "電解鉄の標本",
+    "kind": "標本写真",
+    "local": "./assets/specimens/026.webp",
+    "verifiedCredit": "Leiem",
+    "verifiedLicense": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "verifiedLicenseName": "CC BY-SA 4.0",
+    "verifiedAttribution": "",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Iron,_electrolytic.jpg",
+    "originalSize": [
+      3264,
+      2448
+    ],
+    "renderedSize": [
+      1800,
+      1350
+    ],
+    "sha256": "6e4ec028284141fb91ddeeb9a054974d2e6a5a5d9e3dd4c048c0c7783763891c",
+    "bytes": 367636,
+    "changes": "EXIF orientation, resize, WebP encoding; same license as original"
+  },
+  {
     "z": 28,
     "url": "https://upload.wikimedia.org/wikipedia/commons/5/57/Nickel_chunk.jpg",
     "page": "https://commons.wikimedia.org/wiki/File:Nickel_chunk.jpg",
@@ -618,6 +645,33 @@
     ],
     "sha256": "b51949a4b747521250f28dd15c15fd7c0363f1cd0f5e2914a484e8eeba7585d2",
     "bytes": 63006,
+    "changes": "EXIF orientation, resize, WebP encoding; same license as original"
+  },
+  {
+    "z": 29,
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/f0/NatCopper.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:NatCopper.jpg",
+    "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "credit": "Native_Copper_Macro_Digon3.jpg: 'Jonathan Zander (Digon3)' derivative work: Materialscientist",
+    "sourceTitle": "Macro of Native Copper about 1 ½ inches (4 cm) in size",
+    "caption": "自然銅",
+    "kind": "標本写真",
+    "local": "./assets/specimens/029.webp",
+    "verifiedCredit": "Native_Copper_Macro_Digon3.jpg : “Jonathan Zander ( Digon3 )\" \n derivative work:  Materialscientist  (  talk  )",
+    "verifiedLicense": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "verifiedLicenseName": "CC BY-SA 3.0",
+    "verifiedAttribution": "",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:NatCopper.jpg",
+    "originalSize": [
+      1534,
+      1452
+    ],
+    "renderedSize": [
+      1534,
+      1452
+    ],
+    "sha256": "2dae3631e7c553a50f5180abfca51e25b0a33f9c0dfe429cc42014ce1c337875",
+    "bytes": 304490,
     "changes": "EXIF orientation, resize, WebP encoding; same license as original"
   },
   {
