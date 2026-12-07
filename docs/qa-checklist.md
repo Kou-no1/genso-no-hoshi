@@ -13,3 +13,6 @@
 ## 残課題
 - GPT Imagesによる高精細背景、ローカル写真本体・権利・目視レビュー、専門家監修。
 - GitHub Pages有効化、実端末・印刷の検証。
+
+## 自動ブラウザー回帰
+`scripts/browser-qa.mjs` はChromiumの6画面幅×28ルート、操作、PDFページ数、オフラインを確認し、390/1440pxの実画面とPDFをqa-outputに保存する。テスト実行にはPlaywrightとChromiumが必要。実行結果を確認するまでは合格扱いにしない。

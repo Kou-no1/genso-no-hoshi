@@ -1,0 +1,54 @@
+import { chromium } from 'playwright';
+import { spawn } from 'node:child_process';
+import { mkdir,writeFile } from 'node:fs/promises';
+import assert from 'node:assert/strict';
+
+const port=8765,base='http://127.0.0.1:'+port+'/',server=spawn('python3',['-m','http.server',String(port),'--bind','127.0.0.1'],{stdio:'ignore'});
+let browser;
+const report={viewportChecks:[],interactions:[],pageErrors:[],print:[],offline:[]};
+const out='qa-output';
+await mkdir(out,{recursive:true});
+async function ready(){for(let i=0;i<80;i++){try{if((await fetch(base)).ok)return}catch{}await new Promise(r=>setTimeout(r,100))}throw Error('Local server did not start')}
+const routes=['home','map','atlas','element/6','element/118','compare','quest','field/space','investigate/space-0','collection','research-log','review','lab','lab/atom','lab/molecule','lab/temperature','lab/density','lab/flame','lab/spectrum','lab/crystal','tower','tower-floor/1','tower-review','tower-log','classroom','projection','settings','sources'];
+async function go(p,route){await p.evaluate(r=>{location.hash=r},route);await p.waitForFunction(r=>location.hash==='#'+r&&document.querySelector('main')?.innerHTML.length>0,route);await p.waitForTimeout(120);await p.locator('main').waitFor({state:'visible'})}
+async function overflow(p,route,w){const dims=await p.evaluate(()=>({width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));assert.ok(dims.scroll<=dims.width+2,route+' at '+w+'px overflow '+JSON.stringify(dims));report.viewportChecks.push({width:w,route,...dims})}
+try{
+ await ready();browser=await chromium.launch({headless:true,args:['--no-sandbox']});
+ for(const width of [320,360,390,768,1024,1440]){
+  const context=await browser.newContext({viewport:{width,height:width<768?844:960},deviceScaleFactor:1,acceptDownloads:true});
+  const page=await context.newPage();page.on('pageerror',e=>report.pageErrors.push(String(e)));
+  await page.route('**/*',r=>{const url=new URL(r.request().url());return url.origin===new URL(base).origin?r.continue():r.abort()});
+  await page.goto(base);await page.locator('.home-hero').waitFor();
+  for(const route of routes){
+   await go(page,route);await overflow(page,route,width);
+   if([390,1440].includes(width)&&['home','map','atlas','element/6','quest','field/space','lab','tower','classroom','projection'].includes(route))await page.screenshot({path:out+'/'+width+'-'+route.replaceAll('/','-')+'.png',fullPage:true,animations:'disabled'});
+  }
+  await context.close();
+ }
+ const context=await browser.newContext({viewport:{width:390,height:844},acceptDownloads:true});
+ const p=await context.newPage();p.on('pageerror',e=>report.pageErrors.push(String(e)));
+ await p.goto(base);
+ await go(p,'map');await p.locator('[data-view="table"]').click();assert.equal(await p.locator('.period-grid .element').count(),118);await go(p,'element/6');await go(p,'map');assert.equal(await p.locator('.period-grid .element').count(),118);
+ await p.locator('[data-filter-toggle]').click();await p.locator('button[data-family="noble"]').click();assert.match(await p.locator('#result-count').innerText(),/7 \\/ 118/);
+ await p.locator('[data-search-clear]').click();assert.match(await p.locator('#result-count').innerText(),/118 \\/ 118/);
+ report.interactions.push('periodic table, filter, clear and persistent view');
+ await go(p,'element/6');await p.locator('[data-discover="6"]').click();await go(p,'collection');assert.ok(await p.locator('.collectible').count()>0);
+ await go(p,'lab/molecule');await p.locator('[data-lab-action="mol-example"][data-lab-value="water"]').click();assert.match(await p.locator('#lab-result').innerText(),/H₂O/);
+ await go(p,'tower-floor/1');const answer=p.locator('.tower-answer').filter({has:p.getByText('H',{exact:true})});await answer.click();assert.match(await p.locator('.tower-feedback').innerText(),/1階クリア/);
+ report.interactions.push('collection, molecule and tower');
+ await go(p,'settings');const dl=p.waitForEvent('download');await p.locator('[data-backup-action="export"]').click();const download=await dl;const file=await download.path();assert.ok(file);
+ await p.locator('#backup-file').setInputFiles(file);await p.locator('[data-backup-action="restore"]').waitFor();await p.locator('[data-backup-action="restore"]').click();assert.match(await p.locator('#notice').innerText(),/復元しました/);
+ await p.locator('#backup-file').setInputFiles({name:'invalid.json',mimeType:'application/json',buffer:Buffer.from('{bad')});await p.waitForFunction(()=>document.querySelector('#notice').textContent.includes('JSON'));assert.equal(await p.locator('[data-backup-action="restore"]').count(),0);
+ report.interactions.push('backup download, confirm restore, invalid rejection');
+ await go(p,'classroom');await p.locator('[data-class-action="kind"][data-class-value="periodic"]').click();assert.equal(await p.locator('.sheet-cell').count(),236);
+ const landscape=await p.pdf({path:out+'/periodic-a4.pdf',preferCSSPageSize:true,printBackground:true});
+ const pages=buf=>Array.from(buf.toString('latin1').matchAll(/\/Type\s*\/Page\b/g)).length;
+ assert.equal(pages(landscape),2,'periodic worksheet page count');report.print.push({kind:'periodic',pages:2});
+ await p.locator('[data-class-action="kind"][data-class-value="research"]').click();await p.locator('[data-class-action="research-count"][data-class-value="1"]').click();const portrait=await p.pdf({path:out+'/research-a4.pdf',preferCSSPageSize:true,printBackground:true});assert.equal(pages(portrait),1,'research worksheet page count');report.print.push({kind:'research',pages:1});
+ await go(p,'projection');await p.locator('[data-class-action="projection"][data-class-value="flash"]').click();assert.match(await p.locator('.project-flash h2').innerText(),/？/);await p.locator('[data-class-action="project-reveal"]').click();assert.doesNotMatch(await p.locator('.project-flash h2').innerText(),/？/);await p.locator('[data-class-action="project-step"][data-class-value="1"]').click();assert.match(await p.locator('.project-flash h2').innerText(),/？/);
+ report.interactions.push('projection answer reveal and reset');
+ await p.evaluate(()=>navigator.serviceWorker.ready);await p.waitForFunction(()=>!!navigator.serviceWorker.controller,null,{timeout:20000});await context.setOffline(true);await p.reload();await p.locator('.projection-shell').waitFor();
+ for(const route of ['home','map','element/118','quest','field/space','lab/atom','tower','classroom']){await go(p,route);report.offline.push(route)}
+ await context.close();assert.deepEqual(report.pageErrors,[]);
+ console.log(JSON.stringify({viewportChecks:report.viewportChecks.length,interactions:report.interactions,print:report.print,offline:report.offline},null,2));
+}finally{await writeFile(out+'/report.json',JSON.stringify(report,null,2));await browser?.close();server.kill()}
