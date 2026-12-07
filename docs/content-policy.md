@@ -8,3 +8,10 @@
 - 写真は商用可否、著作者、出典URL、ライセンス、改変条件を個別記録し、審査済みの素材だけをアプリ内に保存する。外部画像の直リンクは避ける。
 - 現在のhero.svg・mark.svgは抽象的な自作SVGであり、GPT Images生成写真ではない。
 - 今後の画像台帳：elementId、assetPath、kind(photo/scientific-illustration/diagram/concept)、sourceUrl、author、license、reviewStatus、caption、alt、credit。WebPサムネイルと高精細閲覧用の2サイズ。
+
+## v0.2.0
+- 数値はPubChem periodic-table CSV（https://pubchem.ncbi.nlm.nih.gov/rest/pug/periodictable/CSV）に由来するOpen-Apps-Studio/periodic-table/data-sources/pubchem.csvのスナップショットを使用。最新の公式値・個別条件は原資料で確認する。電子殻数は同リポジトリのelements.jsonから総電子数が原子番号に一致する配列を採用。
+- 30件の画像台帳は同リポジトリの個別画像メタデータに基づく。原資料・著作者・ライセンスを表示。出典の個別条件を優先する。CC BY-SA画像を変換した場合もその画像に同じライセンスを維持。
+- 鉄隕石は純鉄ではない。発光・液化した状態は常温の気体の色ではない。
+- 写真参照カタログ先行。ローカルファイルがなければ外部原画像を暫定表示。個別の目視・寸法・画像バイトの検証は別工程。ローカル化スクリプトで解像度・SHA256を記録。
+- 原子量は資料上の代表値。放射性元素は代表同位体の参考値を含む。融点・沸点・密度は条件依存。炭素・ヘリウムの相変化は一般的な数値比較に適さない。

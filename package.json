@@ -1,10 +1,11 @@
 {
   "name": "genso-no-hoshi",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "scripts": {
     "test": "node --test",
-    "dev": "python3 -m http.server 8000"
+    "dev": "python3 -m http.server 8000",
+    "photos:import": "python3 scripts/import_photos.py"
   }
 }
