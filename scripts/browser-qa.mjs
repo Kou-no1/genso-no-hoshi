@@ -9,7 +9,7 @@ const report={viewportChecks:[],overflows:[],interactions:[],pageErrors:[],print
 const out='qa-output';
 await mkdir(out,{recursive:true});
 async function ready(){for(let i=0;i<80;i++){try{if((await fetch(base)).ok)return}catch{}await new Promise(r=>setTimeout(r,100))}throw Error('Local server did not start')}
-const routes=['home','more','map','atlas','element/6','element/26','element/29','element/118','compare','quest','field/space','investigate/space-0','collection','research-log','review','lab','lab/atom','lab/molecule','lab/temperature','lab/density','lab/flame','lab/spectrum','lab/crystal','tower','tower-floor/1','tower-review','tower-log','classroom','projection','settings','sources'];
+const routes=['home','more','map','atlas','element/6','element/26','element/29','element/118','compare','quest','field/space','field/volcano','field/mine','field/ocean','field/life','field/future','field/unknown','investigate/space-0','collection','research-log','review','lab','lab/atom','lab/molecule','lab/temperature','lab/density','lab/flame','lab/spectrum','lab/crystal','tower','tower-floor/1','tower-review','tower-log','classroom','projection','settings','sources'];
 async function go(p,route){await p.evaluate(r=>{location.hash=r},route);await p.waitForFunction(r=>location.hash==='#'+r&&document.querySelector('main')?.innerHTML.length>0,route);await p.waitForTimeout(120);await p.locator('main').waitFor({state:'visible'})}
 async function overflow(p,route,w){const dims=await p.evaluate(()=>{const width=document.documentElement.clientWidth,scroll=document.documentElement.scrollWidth;const bad=Array.from(document.querySelectorAll('body *')).filter(e=>{const r=e.getBoundingClientRect();if(r.width===0||r.right<=width+2)return false;let a=e.parentElement;while(a&&a!==document.body){const cs=getComputedStyle(a);if(['auto','scroll','hidden','clip'].includes(cs.overflowX))return false;a=a.parentElement}return true}).slice(0,8).map(e=>({tag:e.tagName,cls:typeof e.className==='string'?e.className:e.getAttribute('class'),right:Math.round(e.getBoundingClientRect().right),width:Math.round(e.getBoundingClientRect().width)}));return {width,scroll,bad}});report.viewportChecks.push({width:w,route,...dims});if(dims.scroll>dims.width+2){const issue={width:w,route,...dims};report.overflows.push(issue);console.error('UI OVERFLOW '+JSON.stringify(issue));}}
 
@@ -22,13 +22,18 @@ try{
   await page.goto(base);await page.locator('.home-hero').waitFor();
   for(const route of routes){
    await go(page,route);await overflow(page,route,width);if(route==='home'){assert.equal(await page.locator('main').evaluate(e=>getComputedStyle(e).outlineStyle),'none');}
-   if([390,1440].includes(width)&&['home','more','map','atlas','element/6','element/26','element/29','quest','field/space','lab','lab/atom','lab/molecule','tower','classroom','projection'].includes(route))await page.screenshot({path:out+'/'+width+'-'+route.replaceAll('/','-')+'.png',fullPage:true,animations:'disabled'});
+   if([390,1440].includes(width)&&['home','more','map','atlas','element/6','element/26','element/29','quest','field/space','field/volcano','field/mine','field/ocean','field/life','field/future','field/unknown','lab','lab/atom','lab/molecule','tower','classroom','projection'].includes(route))await page.screenshot({path:out+'/'+width+'-'+route.replaceAll('/','-')+'.png',fullPage:true,animations:'disabled'});
   }
   await context.close();
  }
  const context=await browser.newContext({viewport:{width:390,height:844},acceptDownloads:true});
  const p=await context.newPage();p.on('pageerror',e=>report.pageErrors.push(String(e)));
  await p.goto(base);
+ await p.waitForFunction(()=>document.querySelector('.home-hero-visual img')?.naturalWidth>0);
+ assert.match(await p.locator('.home-hero-visual img').getAttribute('src'),/space\.webp$/);
+ await go(p,'quest');assert.equal(await p.locator('.field-card').count(),7);assert.equal(await p.locator('.field-card img[data-art-kind="generated"]').count(),4);
+ for(const id of ['space','volcano','mine','ocean','life','future','unknown']){await go(p,'field/'+id);await p.waitForFunction(()=>document.querySelector('.field-map .field-art')?.naturalWidth>0);assert.equal(await p.locator('.field-point').count(),5);const src=await p.locator('.field-map .field-art').getAttribute('src');assert.ok(src.endsWith(['space','volcano','mine','ocean'].includes(id)?'.webp':'.svg'));await p.locator('.field-point').first().click();await p.locator('.investigation').waitFor();assert.equal(await p.locator('[data-field-scan]').count(),2)}
+ report.interactions.push('four generated backgrounds, seven field maps and all survey entry links');
  await p.locator('#mobile-nav a[href="#more"]').click();await p.locator('.more-head').waitFor();await p.locator('.more-grid a[href="#lab"]').click();await p.locator('.lab-landing').waitFor();assert.equal(await p.locator('#mobile-nav a[aria-current]').getAttribute('href'),'#more');report.interactions.push('mobile bottom navigation and secondary menu');
  await go(p,'map');await p.locator('[data-view="table"]').click();assert.equal(await p.locator('.period-grid .element').count(),118);await go(p,'element/6');await go(p,'map');assert.equal(await p.locator('.period-grid .element').count(),118);
  await p.locator('[data-filter-toggle]').click();await p.locator('button[data-family="noble"]').click();assert.match(await p.locator('#result-count').innerText(),/7 \/ 118/);
@@ -52,6 +57,7 @@ try{
  report.interactions.push('projection answer reveal and reset');
  await p.evaluate(()=>navigator.serviceWorker.ready);await p.waitForFunction(()=>!!navigator.serviceWorker.controller,null,{timeout:20000});await context.setOffline(true);await p.reload();await p.locator('.projection-shell').waitFor();
  for(const route of ['home','map','element/118','quest','field/space','lab/atom','tower','classroom']){await go(p,route);report.offline.push(route)}
+ for(const id of ['space','volcano','mine','ocean']){await go(p,'field/'+id);await p.waitForFunction(()=>document.querySelector('.field-map .field-art')?.naturalWidth>0);report.offline.push('field/'+id+' generated artwork')}
  for(const z of [6,26,29]){await go(p,'element/'+z);await p.waitForFunction(()=>document.querySelector('.specimen-figure img')?.naturalWidth>0);report.offline.push('element/'+z+' photograph')}await context.close();assert.deepEqual(report.pageErrors,[]);assert.equal(report.overflows.length,0,JSON.stringify(report.overflows));
  console.log(JSON.stringify({viewportChecks:report.viewportChecks.length,interactions:report.interactions,print:report.print,offline:report.offline},null,2));
 }finally{await writeFile(out+'/report.json',JSON.stringify(report,null,2));await browser?.close();server.kill()}

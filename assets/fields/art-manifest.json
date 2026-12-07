@@ -1,0 +1,50 @@
+[
+  {
+    "id": "space",
+    "sha256": "0413ea094bbe3744be6d7abb4729c913134c5338c4184d09d0b7529bca70bc19",
+    "bytes": 83644,
+    "width": 836,
+    "height": 470,
+    "title": "星が生まれる宇宙",
+    "path": "./assets/fields/space.webp",
+    "kind": "GPT Images生成の架空の概念画",
+    "generationId": "d0f7ca6e-765f-4c61-adb3-7da6972c8d14",
+    "changes": "均等4分割の素材シートから切り出し、WebPに変換。実在の景観・観測画像ではない。"
+  },
+  {
+    "id": "volcano",
+    "sha256": "f4c43421e777f464bac72d0dfa80cb07cb4de545bbadf35d268e8a69ead9b150",
+    "bytes": 102566,
+    "width": 835,
+    "height": 470,
+    "title": "灼熱の火山地帯",
+    "path": "./assets/fields/volcano.webp",
+    "kind": "GPT Images生成の架空の概念画",
+    "generationId": "d0f7ca6e-765f-4c61-adb3-7da6972c8d14",
+    "changes": "均等4分割の素材シートから切り出し、WebPに変換。実在の景観・観測画像ではない。"
+  },
+  {
+    "id": "mine",
+    "sha256": "6bf1345f6da4ed25a3a7c5a7d8bd2df9b19229ef08ceab9123512ed89c982256",
+    "bytes": 149162,
+    "width": 836,
+    "height": 470,
+    "title": "地下鉱物迷宮",
+    "path": "./assets/fields/mine.webp",
+    "kind": "GPT Images生成の架空の概念画",
+    "generationId": "d0f7ca6e-765f-4c61-adb3-7da6972c8d14",
+    "changes": "均等4分割の素材シートから切り出し、WebPに変換。実在の景観・観測画像ではない。"
+  },
+  {
+    "id": "ocean",
+    "sha256": "a76e1ee8f2779c8e9bba837e71c5ac9a4c8d518445fff24dc640cf27efebaf51",
+    "bytes": 106448,
+    "width": 835,
+    "height": 470,
+    "title": "深海のひみつ",
+    "path": "./assets/fields/ocean.webp",
+    "kind": "GPT Images生成の架空の概念画",
+    "generationId": "d0f7ca6e-765f-4c61-adb3-7da6972c8d14",
+    "changes": "均等4分割の素材シートから切り出し、WebPに変換。実在の景観・観測画像ではない。"
+  }
+]
