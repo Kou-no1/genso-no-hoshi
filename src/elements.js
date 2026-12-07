@@ -21,7 +21,7 @@ export const elements = identity.map(([symbol,name,kana,en],i)=>{
  const period=row===7?6:row===8?7:row+1, group=row>=7?null:col+1;
  const family=familyOf(z,group);
  const state=z>=104||z===87||z===85?"未確定・推定を含む":[35,80].includes(z)?"液体":[1,2,7,8,9,10,17,18,36,54,86].includes(z)?"気体":"固体";
- return {z,symbol,name,kana,en,period,group,row:row+1,col:col+1,family,state,radioactive:[43,61].includes(z)||z>=84,note:notes[z]||null};
+ return {z,symbol,name,kana,en,period,group,row:row+1,col:col+1,family,state,radioactive:[43,61].includes(z)||z>=83,note:notes[z]||null};
 });
 export const byZ = Object.fromEntries(elements.map(e=>[e.z,e]));
 export function searchElements(query="",family="all",state="all",foundOnly=false,found=[]){

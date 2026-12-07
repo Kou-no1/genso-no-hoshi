@@ -5,7 +5,7 @@ let data=load(storage),query="",family="all",state="all",view=innerWidth<760?"ca
 const main=document.querySelector("#main"),nav=document.querySelector("#nav"),notice=document.querySelector("#notice");
 const tabs=[["home","ホーム","⌂"],["map","周期表","▦"],["atlas","図鑑","▤"],["quest","探検","✦"],["collection","コレクション","★"]];
 const familyInfo=Object.fromEntries(families.map(f=>[f[0],f]));
-const r=(word,kana)=>data.ruby&&word!==kana&&/[一-龯]/.test(word)?"<ruby>"+word+"<rt>"+kana+"</rt></ruby>":word;
+const r=(word,kana)=>data.ruby&&word==="標本コレクション"?"<ruby>標本<rt>ひょうほん</rt></ruby>コレクション":data.ruby&&word!==kana&&/[一-龯]/.test(word)?"<ruby>"+word+"<rt>"+kana+"</rt></ruby>":word;
 const title=(english,jp,desc)=>'<div class="section-head"><div><div class="eyebrow">'+english+'</div><h1>'+jp+'</h1><p>'+desc+'</p></div></div>';
 const go=path=>{location.hash=path};
 function persist(){if(!save(storage,data))notice.textContent="この端末では記録を保存できません。画面を閉じると記録が消えることがあります。";}
@@ -32,7 +32,9 @@ function sources(){return title("ABOUT","出典・使い方","科学的な正確
 function render(focus=true){setTheme();const [page,id,idx]=(location.hash.slice(1)||"home").split("/");const current=page==="element"?"atlas":page==="mission"?"quest":page;
  nav.innerHTML=tabs.map(([p,n,icon])=>'<a href="#'+p+'" '+(current===p?'aria-current="page"':'')+'><span aria-hidden="true">'+icon+'</span><strong>'+n+'</strong></a>').join("");
  if(page==="atlas")view="cards";
- main.innerHTML=({home, map:()=>mapPage(false),atlas:()=>mapPage(true),element:()=>detail(Number(id)),quest,mission:()=>mission(id,Number(idx)),collection,settings:settingsPage,sources}[page]||home)();
+ if(page==="map")view=innerWidth<760?"cards":"table";
+ const routes={home,map:()=>mapPage(false),atlas:()=>mapPage(true),element:()=>detail(Number(id)),quest,mission:()=>mission(id,Number(idx)),collection,settings:settingsPage,sources};
+ main.innerHTML=(Object.hasOwn(routes,page)?routes[page]:home)();
  if(["map","atlas"].includes(page)){document.querySelector("#search").value=query;drawResults()}
  if(focus){main.focus({preventScroll:true});window.scrollTo({top:0,behavior:"instant"})}}
 function filterButtons(){for(const b of main.querySelectorAll("button[data-family],button[data-view],button[data-mode],button[data-state]")){const d=b.dataset;b.setAttribute("aria-pressed",String(d.family!==undefined?d.family===family:d.view!==undefined?d.view===view:d.mode!==undefined?d.mode===mode:d.state===state));}drawResults()}

@@ -9,3 +9,5 @@ test("search names, kana, symbols, full-width and numbers",()=>{for(const q of [
 test("mission data is valid",()=>{assert.equal(worlds.length,4);assert.equal(worlds.flatMap(w=>w.questions).length,12);for(const w of worlds)for(const q of w.questions){assert.ok(byZ[q.z]);assert.ok(q.choices.includes(q.z));assert.equal(new Set(q.choices).size,3);assert.ok(q.choices.every(z=>byZ[z]));}});
 test("versioned storage rejects corrupt data and deduplicates",()=>{assert.deepEqual(normalize({version:0,found:[1]}),initial());assert.deepEqual(normalize({version:1,found:[1,1,0,119,"2",118]}).found,[1,118]);assert.deepEqual(discover(discover(initial(),26),26).found,[26]);});
 test("storage roundtrip and failure",()=>{const m=new Map(),s={getItem:k=>m.get(k),setItem:(k,v)=>m.set(k,v)};assert.ok(save(s,discover(initial(),1)));assert.deepEqual(load(s).found,[1]);assert.equal(save(undefined,initial()),false);assert.deepEqual(load(undefined),initial());});
+
+test("bismuth has no stable isotope",()=>{assert.equal(byZ[83].radioactive,true);});
