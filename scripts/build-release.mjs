@@ -92,8 +92,8 @@ const reactionReview=reactions.map(r=>{assert.ok(reactionResult(r,r.answer)?.min
 await writeFile(resolve(review,"04-reactions.csv"),csv(["ID","題材","段階","反応前","反応後","最小係数","ヒント","説明・モデル限界","参考","レビュー状況","修正案","確認した出典"],reactionReview));
 const trainingReview=trainingQuestions.map(q=>{assert.equal(q.options.length,4,q.id);assert.equal(new Set(q.options).size,4,q.id);assert.ok(q.options.includes(q.correct),q.id);return [q.id,q.reactionId,q.level,q.kind,q.prompt,q.equation||"",...q.options,q.correct,q.explanation,q.source,"未レビュー","",""]});
 assert.equal(trainingReview.length,60);await writeFile(resolve(review,"05-reaction-training.csv"),csv(["ID","反応ID","段階","形式","問題","式","選択肢1","選択肢2","選択肢3","選択肢4","正解","解説","参考","レビュー状況","修正案","確認した出典"],trainingReview));
-const courseReview=courseLevels.flatMap(c=>c.tasks.map(([id,title,detail,route])=>[c.id,c.label,c.theme,id,title,detail,route,c.pending||"",curriculumSources.join(" ; "),"未レビュー"]));
-await writeFile(resolve(review,"06-grade-course.csv"),csv(["学年ID","学年","単元","タスクID","題材","説明","ルート","未実装","参考資料","レビュー状況"],courseReview));
+const courseReview=courseLevels.flatMap(c=>c.tasks.map(([id,title,detail,route],index)=>[c.id,c.label,c.theme,c.id+"-"+id,title,detail,route,index+1,index?c.id+"-"+c.tasks[index-1][0]:"",c.tasks[index+1]?c.id+"-"+c.tasks[index+1][0]:"",c.pending||"","recommended",curriculumSources[c.id.startsWith("e")?0:c.id.startsWith("j")?1:2],"未レビュー"]));
+await writeFile(resolve(review,"06-grade-course.csv"),csv(["学年ID","学年","単元","安定タスクID","題材","学習目標・説明","ルート","順序","前の題材","次の題材","未実装","対応状況","参考資料","レビュー状況"],courseReview));
 const particleReview=[...phaseIds.map(id=>{const m=phaseModel(id);assert.equal(m.points.length,12);return ["三態",id,m.label,m.count,m.relativeMass,m.motion,m.note,"未レビュー"]}),...waterAmounts.flatMap(w=>sugarAmounts.map(s=>{const m=solutionModel(w,s,true);assert.equal(m.total,w+s);return ["溶解",w+"g+"+s+"g","砂糖",s,m.total,m.concentration.toFixed(2)+"%","砂糖全量溶解の質量モデル","未レビュー"]}))];
 await writeFile(resolve(review,"07-particle-models.csv"),csv(["領域","ID","対象","モデル個数","相対質量または全質量g","動きまたは質量濃度","説明","レビュー状況"],particleReview));
 const advancedReview=[

@@ -1,5 +1,6 @@
 // Recommendations, not a certified full curriculum. Routes reuse the existing application.
-import {reactionTrainingSummary} from "./reaction-training.js";
+import {reactionTrainingSummary,trainingQuestions} from "./reaction-training.js";
+import {passportSummary} from "./passport.js";
 export const courseLevels=[
  {id:"e3",label:"小学3年",theme:"身の回りの物と重さ",tasks:[["compare","金属の重さをくらべる","同じ体積でも重さが違うことに気づく","lab/density","metal"],["atlas","身近な材料を調べる","鉄やアルミニウムを図鑑で見る","element/26","specimen"],["passport","元素探検に出発する","身近な20元素を集める（発展）","passport","passport"]]},
  {id:"e4",label:"小学4年",theme:"水と温度・三態",tasks:[["phase","水のすがたを変える","氷・水・水蒸気の粒子モデル（発展）","particles/phase","phase"],["temp","温度と状態を調べる","温度シミュレーターで変化を見る（発展）","lab/temperature","phase"],["atlas","酸素を調べる","身近な物質のひみつを図鑑で見る（発展）","element/8","specimen"]]},
@@ -16,10 +17,69 @@ const sourceHigh="https://www.mext.go.jp/content/20230522-mxt_kyoikujinzai02-000
 export const curriculumSources=[sourceElementary,sourceMiddle,sourceHigh];
 export const courseFor=id=>courseLevels.find(x=>x.id===id)||null;
 const art={metal:"Fe · Al",specimen:"O · Fe",passport:"H · C · O",phase:"氷 → 水 → 気体",solution:"水 ＋ 砂糖",reaction:"H₂ → H₂O",atom:"H · O",training:"□ → ✓",crystal:"Na⁺ · Cl⁻",ion:"Na → Na⁺",electrolyte:"Na⁺ · Cl⁻",neutral:"H⁺ + OH⁻",mole:"1 mol",stoich:"2 : 1 : 2"};
+export const courseNavigationKey="manabitane.genso.course-nav.v1";
+export const emptyCourseChoice=()=>({version:1,grade:null,unit:null});
+export function courseUnit(grade,unit){const c=courseFor(grade);return c?.tasks.find(t=>t[0]===unit)||null;}
+export function normalizeCourseChoice(raw){
+ if(!raw||raw.version!==1||!courseFor(raw.grade))return emptyCourseChoice();
+ return {version:1,grade:raw.grade,unit:courseUnit(raw.grade,raw.unit)?raw.unit:null};
+}
+// Isolated optional navigation preferences. Never reads or mutates the v4 progress key.
+export function createCourseNavigation(storage){
+ let choice=emptyCourseChoice(),status="ready";
+ function read(){
+  try{const raw=storage.getItem(courseNavigationKey);if(raw===null)return {choice:emptyCourseChoice(),status:"ready"};
+   let parsed;try{parsed=JSON.parse(raw)}catch{return {choice:emptyCourseChoice(),status:"unreadable"}}
+   if(!parsed||parsed.version!==1||!courseFor(parsed.grade)||parsed.unit!==null&&!courseUnit(parsed.grade,parsed.unit))return {choice:emptyCourseChoice(),status:"unreadable"};
+   return {choice:normalizeCourseChoice(parsed),status:"ready"};
+  }catch{return {choice:emptyCourseChoice(),status:"unavailable"}}
+ }
+ function refresh(){const result=read();if(result.status==="ready"&&(status==="ready"||result.choice.grade!==null))choice=result.choice;status=result.status;return choice;}
+ refresh();
+ function write(next){
+  // Preserve unreadable bytes until the user explicitly clears this preference.
+  const current=read();choice=next;status=current.status;if(status!=="ready")return false;
+  try{const raw=JSON.stringify(next);storage.setItem(courseNavigationKey,raw);if(storage.getItem(courseNavigationKey)!==raw)throw Error("write not retained");status="ready";return true}catch{status="unavailable";return false}
+ }
+ return {get choice(){return choice},get status(){return status},refresh,
+  selectGrade(grade){if(!courseFor(grade))return false;const old=read();const previous=old.status==="ready"?old.choice:choice;return write({version:1,grade,unit:previous.grade===grade?previous.unit:null})},
+  selectUnit(grade,unit){if(!courseUnit(grade,unit))return false;return write({version:1,grade,unit})},
+  clear(){choice=emptyCourseChoice();try{storage.removeItem(courseNavigationKey);if(storage.getItem(courseNavigationKey)!==null)throw Error("clear not retained");status="ready";return true}catch{status="unavailable";return false}}
+ };
+}
+export function courseEvidence(task,data={}){
+ const route=task[3],parts=route.split("/"),[page,id]=parts;
+ if(page==="element"){const found=Array.isArray(data.found)&&data.found.includes(Number(id));return {known:found,label:found?"カード登録済み":"カード未登録"}}
+ if(page==="lab"){const done=Array.isArray(data.labDone)&&data.labDone.includes(id);return {known:done,label:done?"観察記録あり":"観察記録なし"}}
+ if(page==="reaction"&&id){const done=Array.isArray(data.reaction?.balanced)&&data.reaction.balanced.includes(id);return {known:done,label:done?"反応式クリア済み":"式のクリア記録なし"}}
+ if(page==="reaction-training"){
+  const level={intro:"入門",standard:"標準",advanced:"発展"}[id],qs=trainingQuestions.filter(q=>!level||q.level===level),answers=data.reaction?.answers||{};
+  const correct=qs.filter(q=>answers[q.id]?.correct>0).length,review=qs.filter(q=>answers[q.id]?.needsReview===true).length;
+  return {known:correct===qs.length&&!review,label:"正解済み "+correct+" / "+qs.length+(review?" · 復習 "+review+"題":"")};
+ }
+ if(page==="passport"){const p=passportSummary(data);return {known:p.registered===p.total,label:"カード登録 "+p.registered+" / "+p.total}}
+ return {known:false,label:"このモデルの達成記録は未計測"};
+}
+export function courseRecommendation(grade,choice,data){
+ const c=courseFor(grade);if(!c)return null;const selected=choice?.grade===grade?courseUnit(grade,choice.unit):null;
+ if(selected)return {task:selected,reason:"前に選んだ題材をもう一度開けます。"};
+ const task=c.tasks.find(t=>!courseEvidence(t,data).known)||c.tasks[0];
+ return {task,reason:"選んだ学年の学習順と、この端末の記録を参考にしたおすすめ。"};
+}
 export function courseEntry(){return '<a class="course-home-link" href="#course"><span aria-hidden="true">▤</span> 学年から選ぶ ›</a>'}
-export function coursePage(id,data){
- const c=courseFor(id),chem=reactionTrainingSummary(data?.reaction);
- const chooser='<div class="course-grade-grid" aria-label="学年を選ぶ">'+courseLevels.map(x=>'<a class="course-grade" href="#course/'+x.id+'" '+(x.id===id?'aria-current="page"':"")+'><strong>'+x.label+'</strong><span>'+x.theme+'</span><small>'+(x.id===id?"✓ 選択中":"コースを見る ›")+'</small></a>').join("")+'</div>';
- const tasks=c?'<section class="course-selected"><h2>'+c.label+'：'+c.theme+'</h2><p>上から順に試しても、気になるものから始めても大丈夫。</p><div class="course-task-grid">'+c.tasks.map(([,title,detail,route,kind],i)=>'<a class="course-task" href="#'+route+'"><span class="course-art" aria-hidden="true">'+art[kind]+'</span><span><small>STEP '+(i+1)+'</small><strong>'+title+'</strong><span>'+detail+'</span></span><b aria-hidden="true">›</b></a>').join("")+'</div>'+(c.pending?'<p class="course-pending">'+c.pending+'</p>':"")+'</section>':'<p class="course-help">自分の学年のボタンを選ぶと、おすすめの学習順が出てくるよ。</p>';
- return '<div class="backrow"><a class="btn back" href="#home">ホームへ戻る</a><a class="btn back" href="#lab">研究所へ</a></div><section class="rx-hero"><div class="eyebrow">SCIENCE LEARNING PATH</div><h1>学年から学ぶ</h1><p>いまの学年に合わせて、何から学ぶか選ぼう。</p><p class="course-caption">学年は目安。興味や理解に合わせて自由に選べます。</p></section>'+(c?tasks:'')+'<h2>'+(c?"別の学年を選ぶ":"学年を選ぶ")+'</h2>'+chooser+(!c?tasks:"")+'<section class="panel prose"><h2>自由に学ぶ・記録を確認</h2><p>反応式 '+chem.balanced+' / 20、練習 '+chem.mastered+' / 60、復習 '+chem.review+'題。学年を変えても記録は消えません。</p><div class="actions"><a class="btn" href="#home">自由に探検する</a><a class="btn" href="#reaction-training/review">化学反応式の復習</a><a class="btn" href="#classroom">先生・保護者向け教材</a></div><p class="muted">文部科学省の理科の単元構成を参考にしたおすすめコースです。全単元対応や学年配当の認定を意味しません。小学校で原子・分子を扱う箇所は発展的なモデルです。</p><p>参考：'+curriculumSources.map((url,i)=>'<a href="'+url+'" target="_blank" rel="noopener noreferrer">'+["小学校","中学校","高等学校"][i]+' 学習指導要領解説 理科</a>').join(" ／ ")+'</p></section>';
+export function courseResume(choice,data){
+ const c=courseFor(choice?.grade);if(!c)return "";
+ const rec=courseRecommendation(c.id,choice,data),t=rec.task,selected=choice.unit===t[0];
+ return '<div class="course-resume"><a class="course-resume-link" href="#'+(selected?t[3]:"course/"+c.id)+'" '+(selected?'data-course-grade="'+c.id+'" data-course-unit="'+t[0]+'"':"")+'><span class="course-resume-mark" aria-hidden="true">▶</span><span><small>'+c.label+'向け · '+(selected?"前に選んだ題材":"きょうのおすすめ")+'</small><strong>'+t[1]+'</strong><small>'+(selected?"この題材の入口を開く（操作状態の再開ではありません）":"学年コースで学ぶ内容を確認")+'</small></span><b aria-hidden="true">›</b></a></div>';
+}
+const scenes=[
+ ["e3","同じ大きさでも重さが違う","Fe · Al"],["e4","氷・水・水蒸気を調べる","氷 → 水"],["e5","水に物が溶けるところを見る","水 ＋ 砂糖"],["e6","物が燃える仕組みを調べる","C · O₂"],["j2","原子・分子や反応式を学ぶ","H₂O · CO₂"],["j3","イオン・中和を学ぶ","Na⁺ · Cl⁻"],["high","molや反応の量を計算する","1 mol"]
+];
+function sceneChooser(){return '<section class="course-selected"><h2>どんなことを勉強している？</h2><p>教科書の単元名が分からなくても、場面から近いコースを探せるよ。学年は決めつけません。</p><div class="course-task-grid">'+scenes.map(([id,title,preview])=>'<a class="course-scene course-task" href="#course/'+id+'"><span class="course-art" aria-hidden="true">'+preview+'</span><span><strong>'+title+'</strong><span>'+courseFor(id).label+'向けの関連コースを見る</span></span><b aria-hidden="true">›</b></a>').join("")+'</div></section>'}
+export function coursePage(id,data,choice=emptyCourseChoice(),status="ready"){
+ const c=courseFor(id),chem=reactionTrainingSummary(data?.reaction),rec=c?courseRecommendation(c.id,choice,data):null,remembered=courseFor(choice?.grade);
+ const chooser='<div class="course-grade-grid" aria-label="学年を選ぶ">'+courseLevels.map(x=>'<a class="course-grade" data-course-grade="'+x.id+'" href="#course/'+x.id+'" '+(x.id===id?'aria-current="page"':"")+'><strong>'+x.label+'</strong><span>'+x.theme+'</span><small>'+(x.id===id?"✓ 選択中":x.id===choice.grade?"前回選んだ学年":"コースを見る ›")+'</small></a>').join("")+'</div>';
+ const taskList=c?'<section class="course-selected"><h2>'+c.label+'：'+c.theme+'</h2><p>今、学校で学んでいることを選ぼう。上から順に学んでも、気になる題材から始めても大丈夫。</p><div class="course-recommend"><strong>まずは：'+rec.task[1]+'</strong><p>'+rec.reason+'</p></div><div class="course-task-grid">'+c.tasks.map((t,i)=>{const [unit,title,detail,route,kind]=t,evidence=courseEvidence(t,data),recommended=t===rec.task;return '<a class="course-task '+(recommended?"recommended":"")+'" href="#'+route+'" data-course-grade="'+c.id+'" data-course-unit="'+unit+'"><span class="course-art" aria-hidden="true">'+art[kind]+'</span><span><small>STEP '+(i+1)+(recommended?" · おすすめ":"")+'</small><strong>'+title+'</strong><span>'+detail+'</span><small class="course-evidence">'+evidence.label+'</small></span><b aria-hidden="true">›</b></a>'}).join("")+'</div>'+(c.pending?'<p class="course-pending">'+c.pending+'</p>':"")+'</section>':id==="find"?sceneChooser():'<p class="course-help">自分の学年を選ぶと、おすすめの学習順が出てくるよ。学年を決めなくても自由に学べます。</p>';
+ const settings='<section class="panel prose course-preferences"><h2>学年・単元の設定</h2><p>'+(remembered?"前に選んだ学年： "+remembered.label+(choice.unit?" ／ "+courseUnit(choice.grade,choice.unit)[1]:""):"学年・単元の設定はまだありません。")+'</p><p class="muted">学年・最後に選んだ題材だけを、この端末の学習記録とは別の設定に保存します。名前などは不要です。共用端末では使う人が変わるときに解除できます。バックアップの学習記録には含めません。</p>'+(status!=="ready"?'<p class="course-pending" role="status">設定を保存できないか、以前の設定を読み取れません。この画面では選べます。必要なら設定だけを解除してください。</p>':"")+'<button type="button" class="btn" data-course-clear>学年・単元の設定だけ解除する</button></section>';
+ return '<div class="backrow"><a class="btn back" href="#home">ホームへ戻る</a><a class="btn back" href="#lab">研究所へ</a></div><section class="rx-hero"><div class="eyebrow">SCIENCE LEARNING PATH</div><h1>学年から学ぶ</h1><p>いまの学年や、学校で学んでいることに合わせて選ぼう。</p><p class="course-caption">学年は目安。興味や理解に合わせて自由に選べます。</p></section>'+(c||id==="find"?taskList:"")+'<div class="course-purpose"><a class="rx-filter" href="#course/find" '+(id==="find"?'aria-current="page"':"")+'>単元名が分からない</a><a class="rx-filter" href="#home">学年を選ばず学ぶ</a><a class="rx-filter" href="#reaction-training/review">苦手を復習する</a></div><h2>'+(c||id==="find"?"別の学年を選ぶ":"学年を選ぶ")+'</h2>'+chooser+(!c&&id!=="find"?taskList:"")+'<section class="panel prose"><h2>学習記録を確認</h2><p>反応式 '+chem.balanced+' / 20、練習 '+chem.mastered+' / 60、復習 '+chem.review+'題。学年を変えても記録は消えません。</p><p class="muted">観察記録や正解済みの問題数を表示し、操作モデルを開いただけでは達成としません。文部科学省の理科の単元構成を参考にしたおすすめコースです。全単元対応や学年配当の認定を意味しません。小学校の原子・分子は発展的なモデルです。</p><p>参考：'+curriculumSources.map((url,i)=>'<a href="'+url+'" target="_blank" rel="noopener noreferrer">'+["小学校","中学校","高等学校"][i]+' 学習指導要領解説 理科</a>').join(" ／ ")+'</p></section>'+settings;
 }
