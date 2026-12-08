@@ -1,7 +1,7 @@
 name: UI and learning regression
 on:
   push:
-    branches: [main, 'review/master-v23-cta', 'review/master-v24-passport', 'review/master-v24-reaction', 'review/master-v24-chemistry-course', 'review/master-v24-grade-particles', 'review/master-v24-advanced-chemistry', 'review/master-v25-navigation', 'review/master-v25-electrochemistry', 'review/master-v25-molecular-geometry']
+    branches: [main, 'review/master-v23-cta', 'review/master-v24-passport', 'review/master-v24-reaction', 'review/master-v24-chemistry-course', 'review/master-v24-grade-particles', 'review/master-v24-advanced-chemistry', 'review/master-v25-navigation', 'review/master-v25-electrochemistry', 'review/master-v25-molecular-geometry', 'review/master-v25-chemistry-review']
   workflow_dispatch:
 permissions:
   contents: read
