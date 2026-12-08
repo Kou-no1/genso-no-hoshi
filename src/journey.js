@@ -1,3 +1,4 @@
+import {reactionTrainingSummary} from "./reaction-training.js";
 import {elements,byZ,families} from "./elements.js";
 import {levelOf,reviewQueue,earnedAchievements,achievements} from "./study.js";
 import {fieldWorlds,fieldMissionById} from "./field-data.js";
@@ -11,6 +12,7 @@ export function nextLearning(s){
  const a=[],push=(title,detail,route,icon)=>a.push({title,detail,route,icon});
  const reviews=reviewQueue(s),tr=towerReviewQueue(s.tower);
  if(reviews.length)push("苦手な問題を復習",reviews.length+"問を見直そう","review","collection");else if(tr.length)push("塔の問題を復習",tr.length+"問を見直そう","tower-review","tower");
+ const chem=reactionTrainingSummary(s.reaction);if(chem.review)push("化学反応式の復習",chem.review+"題を見直そう","reaction-training/review","lab");else if(chem.mastered||chem.balanced)push("化学の練習を続ける",chem.mastered+" / 60題 正解済み","reaction-training","lab");
  const unfinished=fieldWorlds.flatMap(w=>w.missions.map(m=>({w,m,rec:fieldRecord(s,m.id)}))).filter(x=>!x.rec.done),field=unfinished.find(x=>x.rec.mask>0)||unfinished[0];
  if(field)push(field.rec.mask?"調査の続きをしよう":"新しい世界を探検",field.w.title+" · "+field.m.label,"investigate/"+field.m.id,"quest");
  const study=s.found.map(z=>({z,level:levelOf(s,z)})).filter(x=>x.level>=1&&x.level<5).sort((a,b)=>b.level-a.level||a.z-b.z)[0];
