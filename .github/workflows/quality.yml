@@ -1,7 +1,7 @@
 name: UI and learning regression
 on:
   push:
-    branches: [main]
+    branches: [main, 'review/master-v23-cta']
   workflow_dispatch:
 permissions:
   contents: read
@@ -57,13 +57,17 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y fonts-noto-cjk
       - name: Subpath, touch, rotate, storage and offline compatibility
-        run: npm run qa:compat -- ${{ matrix.engine }}
+        run: |
+          npm run qa:compat -- ${{ matrix.engine }}
+          node scripts/cta-qa.mjs ${{ matrix.engine }}
       - name: Upload compatibility evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: genso-compat-${{ matrix.engine }}
-          path: qa-output/compat-${{ matrix.engine }}/
+          path: |
+            qa-output/compat-${{ matrix.engine }}/
+            qa-output/cta-${{ matrix.engine }}/
           if-no-files-found: ignore
 
   release_candidate:

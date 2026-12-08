@@ -1,4 +1,5 @@
-import {fieldArtSource,sceneArtSource} from "./field-art.js";
+import {fieldArtSource} from "./field-art.js";
+import {rows,families,byZ} from "./elements.js";
 // Shared visual language: consistent stroke icons, group hierarchy and compact navigation.
 export const uiIcons={
  home:'<path d="m3 10 9-7 9 7v10h-6v-6H9v6H3z"/>',
@@ -30,25 +31,34 @@ const uiMenu=[
  {id:"compare",tag:"COMPARISON",title:"元素くらべ",kana:"げんそ",desc:"2〜3元素の性質を比較"},
  {id:"classroom",tag:"FOR CLASSROOM",title:"授業・教材作成室",kana:"じゅぎょう・きょうざいさくせいしつ",desc:"プリントと大型画面で学ぶ"}
 ];
+// Purpose-led entrances: photos and generated scene art are kept separate from data-based previews.
 function uiArt(id){
- if(id==="atlas")return '<div class="specimen-mosaic" aria-hidden="true"><img src="./assets/specimens/079.webp" alt="" loading="lazy" decoding="async"><img src="./assets/specimens/083.webp" alt="" loading="lazy" decoding="async"><img src="./assets/specimens/016.webp" alt="" loading="lazy" decoding="async"></div>';
- if(id==="lab")return '<img src="'+sceneArtSource("museum")+'" alt="" loading="lazy" decoding="async" data-scene-art="museum">';
- if(id==="quest")return '<img src="'+fieldArtSource("mine")+'" alt="" loading="lazy" decoding="async">';
- const patterns={
- periodic:'<g transform="translate(15 20)">'+Array.from({length:4},(_,y)=>Array.from({length:9},(_,x)=>y<2&&x>1&&x<6?"":'<rect x="'+x*15+'" y="'+y*18+'" width="12" height="15" rx="2" fill="'+(x===8?"#b7a3d7":x<2?"#dfbe82":x>5?"#72c6c5":"#76a7cd")+'" opacity="'+(0.65+(x+y)%3*.13)+'"/>').join("")).join("")+'</g>',
- atlas:'<g transform="translate(45 10)"><path d="M30 0 54 16 54 66 30 82 7 65 7 17z" fill="#83a7b9" stroke="#d8eef6" stroke-width="1.4"/><path d="M30 0 30 82 7 65 7 17z" fill="#c6e1e6" opacity=".58"/><path d="M30 0 54 16 30 34 7 17z" fill="#e0f1f3"/><path d="M30 34 54 16v50L30 82z" fill="#527895"/><path d="M30 34 7 17" stroke="#eef9fa"/></g><g transform="translate(100 34) scale(.63)"><path d="M30 0 54 16 54 66 30 82 7 65 7 17z" fill="#dfbd75" stroke="#f8e5b1"/><path d="M30 0 30 82 7 65 7 17z" fill="#f6dca1"/><path d="M30 34 54 16v50L30 82z" fill="#ab8647"/></g>',
- lab:'<g transform="translate(78 51)" fill="none" stroke="#9bd4e6" stroke-width="1.7"><ellipse rx="48" ry="17" transform="rotate(28)"/><ellipse rx="48" ry="17" transform="rotate(-28)"/><ellipse rx="42" ry="16" transform="rotate(90)"/><circle r="11" fill="#e4c17e" stroke="#f9e5b0"/><circle cx="0" cy="-42" r="4" fill="#e1f3fa"/><circle cx="39" cy="21" r="4" fill="#e1f3fa"/></g>'
- };
- return '<svg viewBox="0 0 160 110" aria-hidden="true"><g fill="none" stroke="#b9dce8" opacity=".13"><circle cx="80" cy="55" r="46"/><circle cx="80" cy="55" r="56"/></g>'+patterns[id]+'</svg>'
+ if(id==="atlas")return '<div class="specimen-mosaic" aria-hidden="true"><img src="./assets/specimens/079.webp" alt="" loading="eager" decoding="async"><img src="./assets/specimens/083.webp" alt="" loading="lazy" decoding="async"><img src="./assets/specimens/016.webp" alt="" loading="lazy" decoding="async"></div>';
+ if(id==="quest")return '<img src="'+fieldArtSource("mine")+'" alt="" decoding="async">';
+ if(id==="lab")return '<div class="entry-lab-preview" aria-hidden="true"><svg viewBox="0 0 160 100"><g stroke="#f6f0e3" stroke-width="6" stroke-linecap="round"><path d="M80 39L46 66M80 39L114 66"/></g><circle cx="80" cy="39" r="22" fill="#ca4a4b" stroke="#f8aeaa" stroke-width="2"/><circle cx="46" cy="66" r="15" fill="#ebf4f8" stroke="#91b3c7"/><circle cx="114" cy="66" r="15" fill="#ebf4f8" stroke="#91b3c7"/><text x="80" y="45" text-anchor="middle" fill="#fff" font-size="18" font-weight="bold">O</text><g fill="#18334c" font-size="12" font-weight="bold" text-anchor="middle"><text x="46" y="70">H</text><text x="114" y="70">H</text></g></svg><span>水分子 H₂O</span></div>';
+ const familyColors=Object.fromEntries(families.map(f=>[f[0],f[2]]));
+ return '<div class="entry-periodic" aria-hidden="true"><div class="entry-table">'+rows.flat().map(z=>Number.isInteger(z)?'<i style="--cell:'+familyColors[byZ[z].family]+'"></i>':'<i class="blank"></i>').join("")+'</div><span>118元素</span></div>';
 }
+const entryLabels={
+ map:["周期表でさがす","<ruby>周期表<rt>しゅうきひょう</rt></ruby>でさがす","118元素の位置と仲間"],
+ atlas:["元素のひみつを調べる","<ruby>元素<rt>げんそ</rt></ruby>のひみつを<ruby>調<rt>しら</rt></ruby>べる","実物資料・使い道・発見の物語"],
+ quest:["元素を探しに行く","<ruby>元素<rt>げんそ</rt></ruby>を<ruby>探<rt>さが</rt></ruby>しに<ruby>行<rt>い</rt></ruby>く","7つの世界で手がかりを発見"],
+ lab:["研究室でためす","<ruby>研究室<rt>けんきゅうしつ</rt></ruby>でためす","原子・分子・熱・光などを操作"],
+ tower:["100階に挑戦する","100<ruby>階<rt>かい</rt></ruby>に<ruby>挑戦<rt>ちょうせん</rt></ruby>する","研究者の塔・総合クイズ"],
+ collection:["元素カードを育てる","<ruby>元素<rt>げんそ</rt></ruby>カードを<ruby>育<rt>そだ</rt></ruby>てる","発見と研究の記録"],
+ compare:["元素の性質をくらべる","<ruby>元素<rt>げんそ</rt></ruby>の<ruby>性質<rt>せいしつ</rt></ruby>をくらべる","2〜3元素を表・グラフで比較"],
+ classroom:["プリント・授業資料を作る","プリント・<ruby>授業資料<rt>じゅぎょうしりょう</rt></ruby>を作る","先生・保護者向け教材作成室"]
+};
+export const primaryEntryIds=["quest","atlas","map","lab"];
 function uiMenuCard(item,ruby,visual){
- const reading={map:"<ruby>周期表<rt>しゅうきひょう</rt></ruby>",atlas:"<ruby>元素図鑑<rt>げんそずかん</rt></ruby>",quest:"<ruby>元素<rt>げんそ</rt></ruby>の<ruby>大冒険<rt>だいぼうけん</rt></ruby>",lab:"バーチャル<ruby>研究所<rt>けんきゅうじょ</rt></ruby>",tower:"<ruby>元素研究者<rt>げんそけんきゅうしゃ</rt></ruby>の<ruby>塔<rt>とう</rt></ruby>",collection:"<ruby>元素<rt>げんそ</rt></ruby>カード",compare:"<ruby>元素<rt>げんそ</rt></ruby>くらべ",classroom:"<ruby>授業<rt>じゅぎょう</rt></ruby>・<ruby>教材作成室<rt>きょうざいさくせいしつ</rt></ruby>"};const name=ruby?reading[item.id]:item.title;
- return '<a class="home-mode '+(visual?"visual-mode":"utility-mode")+' mode-'+item.id+'" href="#'+item.id+'">'+(visual?'<div class="mode-art">'+uiArt(item.art)+'</div>':'<span class="utility-icon">'+uiIcon(item.id)+'</span>')+'<div class="mode-content"><small>'+item.tag+'</small><h3>'+name+'</h3><p>'+item.desc+'</p></div><span class="mode-arrow">'+uiIcon("arrow")+'</span></a>'
+ const [name,reading,desc]=entryLabels[item.id];
+ return '<a class="home-mode '+(visual?"visual-mode":"utility-mode")+' mode-'+item.id+'" href="#'+item.id+'" aria-label="'+name+'。'+desc+'">'+(visual?'<div class="mode-art">'+uiArt(item.art)+'</div>':'<span class="utility-icon">'+uiIcon(item.id)+'</span>')+'<div class="mode-content"><h3>'+(ruby?reading:name)+'</h3><p>'+desc+'</p></div><span class="mode-arrow" aria-hidden="true">'+uiIcon("arrow")+'</span></a>'
 }
 export function uiHome(data,towerCleared,fieldDone,ruby,nextStep='',beginner='',started=false){
- return '<section class="home-hero"><div class="home-hero-copy"><div class="eyebrow">MANABITANE SCIENCE · ELEMENT QUEST</div><h1>世界は、<br>元素でできている。</h1><p>星、海、いのち、身のまわりの道具。<br>118の元素をめぐる科学探検へ。</p><div class="home-hero-actions"><a class="btn primary" href="#map">周期表をひらく '+uiIcon("arrow")+'</a><a class="btn hero-secondary" href="#quest">探検に出る '+uiIcon("arrow")+'</a></div></div><div class="home-hero-visual"><img src="'+fieldArtSource("space")+'" alt="" decoding="async" fetchpriority="high"></div><span class="hero-art-note">科学探検の概念イラスト</span></section>'+beginner+'<section class="home-progress-panel" aria-label="学習の記録"><div class="home-progress-top"><h2>きみの探究記録</h2><a href="#research-log">研究の記録 '+uiIcon("arrow")+'</a></div><div class="home-progress-grid">'+[["発見した元素",data.found.length,118,"collection"],["探検の調査",fieldDone,35,"quest"],["研究塔",towerCleared,100,"tower"]].map(([label,n,total,route])=>'<a class="home-stat" href="#'+route+'"><small>'+label+'</small><strong>'+n+'<span> / '+total+'</span></strong><progress value="'+n+'" max="'+total+'" aria-label="'+label+'"></progress></a>').join("")+'</div></section>'+(started?nextStep:"")+'<section class="home-section"><div class="home-section-head"><h2>知る・探す・体験する</h2><p>気になるところから始めよう</p></div><div class="home-mode-grid">'+uiMenu.slice(0,4).map(m=>uiMenuCard(m,ruby,true)).join("")+'</div></section>'+(started?"":nextStep)+'<section class="home-section"><div class="home-section-head"><h2>もっと学ぶ</h2><p>知識を深め、記録に残そう</p></div><div class="home-utility-grid">'+uiMenu.slice(4).map(m=>uiMenuCard(m,ruby,false)).join("")+'</div></section><section class="home-feature"><div class="feature-emblem"><span>06</span><strong>C</strong></div><div><small>元素のひみつ</small><h2>同じ元素、ちがう姿。</h2><p>ダイヤモンドと黒鉛は、どちらも炭素からできている。</p></div><a class="btn" href="#element/6">調べる '+uiIcon("arrow")+'</a></section>'
+ const primary=primaryEntryIds.map(id=>uiMenu.find(m=>m.id===id));
+ return '<section class="home-hero master-hero"><div class="home-hero-copy"><div class="eyebrow">MANABITANE SCIENCE</div><h1>世界は、元素でできている。</h1><p>118の元素をめぐる科学探検へ。</p></div><div class="home-hero-visual"><img src="'+fieldArtSource("space")+'" alt="" decoding="async" fetchpriority="high"></div><span class="hero-art-note">科学探検の概念イラスト</span></section><section class="home-section master-primary" aria-label="学習の入口"><div class="home-section-head"><h2>今日は何をする？</h2><p>やってみたい入口をえらぼう。</p></div><div class="home-mode-grid">'+primary.map(m=>uiMenuCard(m,ruby,true)).join("")+'</div></section>'+beginner+(started?nextStep:"")+'<section class="home-progress-panel" aria-label="学習の記録"><div class="home-progress-top"><h2>きみの探究記録</h2><a href="#research-log">研究の記録 '+uiIcon("arrow")+'</a></div><div class="home-progress-grid">'+[["発見した元素",data.found.length,118,"collection"],["探検の調査",fieldDone,35,"quest"],["研究塔",towerCleared,100,"tower"]].map(([label,n,total,route])=>'<a class="home-stat" href="#'+route+'"><small>'+label+'</small><strong>'+n+'<span> / '+total+'</span></strong><progress value="'+n+'" max="'+total+'" aria-label="'+label+'"></progress></a>').join("")+'</div></section>'+(started?"":nextStep)+'<section class="home-section"><div class="home-section-head"><h2>もっと学ぶ</h2><p>知識を深め、記録に残そう</p></div><div class="home-utility-grid">'+uiMenu.slice(4).map(m=>uiMenuCard(m,ruby,false)).join("")+'</div></section><section class="home-feature"><div class="feature-emblem"><span>06</span><strong>C</strong></div><div><small>元素のひみつ</small><h2>同じ元素、ちがう姿。</h2><p>ダイヤモンドと黒鉛は、どちらも炭素からできている。</p></div><a class="btn" href="#element/6">調べる '+uiIcon("arrow")+'</a></section>'
 }
-
+ 
 export const uiMobileNav=[["home","ホーム"],["map","周期表"],["atlas","図鑑"],["quest","探検"],["more","メニュー"]];
 export function uiMobileNavigation(current){
  const primary=["home","map","atlas","quest"],active=primary.includes(current)?current:"more";
