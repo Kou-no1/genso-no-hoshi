@@ -1,7 +1,7 @@
 name: UI and learning regression
 on:
   push:
-    branches: [main, 'review/master-v23-cta', 'review/master-v24-passport']
+    branches: [main, 'review/master-v23-cta', 'review/master-v24-passport', 'review/master-v24-reaction']
   workflow_dispatch:
 permissions:
   contents: read
