@@ -3,6 +3,7 @@ import {dirname,resolve,relative} from "node:path";
 import {fileURLToPath} from "node:url";
 import {createHash} from "node:crypto";
 import assert from "node:assert/strict";
+import {advancedSources,ionExamples,ionModel,electrolyteExamples,electrolyteAmounts,electrolyteModel,acidAmounts,neutralizationModel,moleExamples,moleAmounts,moleModel,stoichIds,stoichAmounts,stoichModel} from "../src/advanced-chemistry.js";
 import {courseLevels,curriculumSources} from "../src/grade-course.js";
 import {phaseIds,phaseModel,waterAmounts,sugarAmounts,solutionModel} from "../src/particle-model.js";
 import {trainingQuestions} from "../src/reaction-training.js";
@@ -95,7 +96,15 @@ const courseReview=courseLevels.flatMap(c=>c.tasks.map(([id,title,detail,route])
 await writeFile(resolve(review,"06-grade-course.csv"),csv(["学年ID","学年","単元","タスクID","題材","説明","ルート","未実装","参考資料","レビュー状況"],courseReview));
 const particleReview=[...phaseIds.map(id=>{const m=phaseModel(id);assert.equal(m.points.length,12);return ["三態",id,m.label,m.count,m.relativeMass,m.motion,m.note,"未レビュー"]}),...waterAmounts.flatMap(w=>sugarAmounts.map(s=>{const m=solutionModel(w,s,true);assert.equal(m.total,w+s);return ["溶解",w+"g+"+s+"g","砂糖",s,m.total,m.concentration.toFixed(2)+"%","砂糖全量溶解の質量モデル","未レビュー"]}))];
 await writeFile(resolve(review,"07-particle-models.csv"),csv(["領域","ID","対象","モデル個数","相対質量または全質量g","動きまたは質量濃度","説明","レビュー状況"],particleReview));
-const summary={gradeCourses:courseLevels.length,particleModels:particleReview.length,reactionExamples:reactionReview.length,reactionTrainingQuestions:trainingReview.length,version:pkg.version,kind:"release-candidate",runtimeFiles:files.length,runtimeBytes:manifest.reduce((n,f)=>n+f.bytes,0),elements:elementRows.length,standardWeights:84,questions:qs.length,researchQuestions:472,towerQuestions:120,surveyQuestions:35,labModes:labCatalog.length,labReviewRows:labs.length,photos:Object.keys(verifiedPhotos).length,generatedArt:Object.keys(generatedFieldArt).length+Object.keys(generatedSceneArt).length,atomicWeightSource,limitations:["機械的整合性の確認であり、科学専門家による内容監修ではない。","公開候補版。物理端末・本番公開URLの確認は別途必要。"]};
+const advancedReview=[
+ ...ionExamples.flatMap(e=>Array.from({length:7},(_,i)=>{const m=ionModel(e.id,i-3);assert.equal(m.z-m.electrons,m.charge);return ["イオン",e.id+":"+m.electrons,m.label,"陽子 "+m.z+"、電子 "+m.electrons,"電荷 "+m.charge,advancedSources.ions,"未レビュー"]})),
+ ...electrolyteExamples.flatMap(e=>electrolyteAmounts.map(n=>{const m=electrolyteModel(e.id,n);assert.equal(m.netCharge,0);return ["溶解",e.id+":"+n,m.equation,n+"組",m.particles.map(p=>p.label+" "+p.count).join("、"),advancedSources.electrolytes,"未レビュー"]})),
+ ...acidAmounts.flatMap(h=>acidAmounts.map(oh=>{const m=neutralizationModel(h,oh);assert.equal(m.netChargeBefore,m.netChargeAfter);return ["中和",h+":"+oh,"H⁺ + OH⁻ → H₂O",h+" : "+oh,"水 "+m.water+"、H⁺ "+m.leftH+"、OH⁻ "+m.leftOH,advancedSources.acid,"未レビュー"]})),
+ ...moleExamples.flatMap(e=>moleAmounts.map(n=>{const m=moleModel(e.id,n);return ["物質量",e.id+":"+n,e.formula,n+" mol",m.mass+" g / "+m.entities+" "+m.entity,advancedSources.mole,"未レビュー"]})),
+ ...stoichIds.flatMap(id=>stoichAmounts.flatMap(a=>stoichAmounts.map(b=>{const m=stoichModel(id,a,b);assert.ok(m.limiting.length);return ["反応量",id+":"+a+":"+b,id,a+" : "+b,m.products.map(p=>p.symbol+" "+p.amount+" mol").join("、"),advancedSources.stoich,"未レビュー"]})))
+];assert.equal(advancedReview.length,178);
+await writeFile(resolve(review,"08-advanced-chemistry.csv"),csv(["領域","ID","対象","条件","結果","参考","レビュー状況"],advancedReview));
+const summary={advancedModelCases:advancedReview.length,advancedModes:5,gradeCourses:courseLevels.length,particleModels:particleReview.length,reactionExamples:reactionReview.length,reactionTrainingQuestions:trainingReview.length,version:pkg.version,kind:"release-candidate",runtimeFiles:files.length,runtimeBytes:manifest.reduce((n,f)=>n+f.bytes,0),elements:elementRows.length,standardWeights:84,questions:qs.length,researchQuestions:472,towerQuestions:120,surveyQuestions:35,labModes:labCatalog.length,labReviewRows:labs.length,photos:Object.keys(verifiedPhotos).length,generatedArt:Object.keys(generatedFieldArt).length+Object.keys(generatedSceneArt).length,atomicWeightSource,limitations:["機械的整合性の確認であり、科学専門家による内容監修ではない。","公開候補版。物理端末・本番公開URLの確認は別途必要。"]};
 await writeFile(resolve(dest,"manifest.json"),JSON.stringify({summary,files:manifest},null,2)+"\n");
 await writeFile(resolve(review,"README.md"),"# 元素のほし "+pkg.version+" 科学レビュー資料\n\n全118元素の表示データ、全627問、研究所の収録例をCSVにまとめました。判定欄は未レビューです。Excel等で開き、修正案と確認した原資料を記入してください。空欄の物性は比較対象外・未収録の意味で、0ではありません。扱い欄と原資料の値も分離しています。原資料値は必ずしも実測値ではありません。原子量はCIAAW 2024年簡約値、他の物性は元資料の参考値です。問題IDを変更せず修正してください。物理端末の動作確認・個別出典確認・専門家レビューは別途必要です。\n");
 console.log(JSON.stringify(summary,null,2));
