@@ -31,7 +31,7 @@ export function worksheetDiagram(id,answer=false){
  switch(id){
  case "particle-1":{
   const m=phaseModel("solid"),g=phaseModel("gas");
-  label=answer?"同じ水分子の数を数える模式図":"氷のモデルと気体の予想欄";
+  label=answer?"水分子の数を比べる模式図（○1つ＝水分子1個）":"氷と気体の予想欄（○1つ＝水分子1個）";
   body=flow(group("氷",repeat(m.count,"","dot")),group("気体",answer?repeat(g.count,"","dot"):blank));break;}
  case "particle-2":{
   const m=solutionModel(100,8,true);label="水と砂糖の質量関係";
@@ -58,13 +58,13 @@ export function worksheetDiagram(id,answer=false){
   const a=phModel(3),b=phModel(5);label="pHの値の比較";
   body=answer?eq("10⁻³ ÷ 10⁻⁵ ＝ 100"):flow(group("pH "+a.ph,token("10⁻³")),group("pH "+b.ph,token("10⁻⁵")))+eq("倍率 ＝ ?");break;}
  case "geometry-1":{
-  const a=structureById.water,b=structureById["carbon-dioxide"];label=answer?"水分子の折れ線形と二酸化炭素の直線形":"分子式から形を考える欄";
-  body=answer?'<div class="ws-geometry"><div><svg viewBox="0 0 100 60" role="img" aria-label="水分子の折れ線形"><path d="M50 15 L24 43 M50 15 L76 43" stroke="currentColor" stroke-width="2"/><circle cx="50" cy="15" r="11" fill="white" stroke="currentColor"/><circle cx="24" cy="43" r="8" fill="white" stroke="currentColor"/><circle cx="76" cy="43" r="8" fill="white" stroke="currentColor"/><g font-size="10" text-anchor="middle" fill="currentColor"><text x="50" y="18">O</text><text x="24" y="46">H</text><text x="76" y="46">H</text></g></svg><small>'+a.formula+' 約'+a.angle+'°（模式図）</small></div><div>'+eq("O=C=O")+'<small>'+b.formula+' '+b.angle+'°</small></div></div>':flow(group(a.formula,blank),group(b.formula,blank));break;}
+  const a=structureById.water,b=structureById["carbon-dioxide"];const pts=a.atoms.map(p=>[50+35*p.x,16-35*p.y]);const [o,h1,h2]=pts;const dot=(p,r,s)=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+r+'" fill="white" stroke="currentColor"/><text x="'+p[0]+'" y="'+(p[1]+3)+'" font-size="10" fill="currentColor" text-anchor="middle">'+s+'</text>';label=answer?"水分子の折れ線形と二酸化炭素の直線形":"分子式から形を考える欄";
+  body=answer?'<div class="ws-geometry"><div><svg viewBox="0 0 100 60" role="img" aria-label="水分子の折れ線形"><path d="M'+o.join(" ")+' L'+h1.join(" ")+' M'+o.join(" ")+' L'+h2.join(" ")+'" stroke="currentColor" stroke-width="2"/>'+dot(o,11,"O")+dot(h1,8,"H")+dot(h2,8,"H")+'</svg><small>'+a.formula+' 約'+a.angle+'°（模式図）</small></div><div>'+eq("O=C=O")+'<small>'+b.formula+' '+b.angle+'°</small></div></div>':flow(group(a.formula,blank),group(b.formula,blank));break;}
  default:throw Error("Unknown visual worksheet question "+id);
  }
  return '<figure class="ws-diagram" aria-label="'+esc(label)+'">'+body+'<figcaption>'+esc(label)+'</figcaption></figure>';
 }
-function writeArea(q,number){const spec=worksheetSpecs.find(s=>s.questionId===q.id);return '<div class="ws-write"><span class="ws-answer">答え（記号）：<span></span></span><small>'+esc(spec.writing)+'</small><div class="ws-lines" aria-label="考えを書く欄"></div></div>';}
+function writeArea(q,number){const spec=worksheetSpecs.find(s=>s.questionId===q.id);return '<div class="ws-write"><span class="ws-answer">答え（記号）：<span></span></span><small>'+esc(spec.writing)+'</small><div class="ws-lines" data-writing-kind="'+(q.id==='geometry-1'?'sketch':'reason')+'" aria-label="考えを書く欄"></div></div>';}
 export function renderVisualWorksheet(questions){
  if(questions.length!==10||questions.some((q,i)=>q.id!==worksheetSpecs[i].questionId))throw Error("Worksheet question order mismatch");
  const render=(q,i,answer)=>'<li class="ws-item" data-worksheet-question="'+q.id+'"><div class="ws-item-title"><strong>問'+(i+1)+'</strong> '+esc(answer?String.fromCharCode(65+q.options.indexOf(q.answer))+'：'+q.answer:q.prompt)+'</div><div class="ws-item-grid">'+worksheetDiagram(q.id,answer)+'<div class="ws-content">'+(answer?'<p>'+esc(q.explain)+'</p><small class="ws-next">アプリで確かめる：'+esc(worksheetSpecs[i].operation)+'</small>':'<div class="cross-paper-options">'+q.options.map((o,j)=>'<span>'+String.fromCharCode(65+j)+'．'+esc(o)+'</span>').join("")+'</div>'+writeArea(q,i+1))+'</div></div></li>';
