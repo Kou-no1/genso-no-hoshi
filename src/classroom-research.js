@@ -35,7 +35,7 @@ function referencePhoto(m){
 }
 export function researchVisualBody(z,ink="mono"){
  const m=researchSheetModel(z);if(!m)return "";
- return '<div class="cr-visual" data-research-element="'+z+'" data-worksheet-id="'+researchWorksheetId+'"><div class="cr-intro"><div class="cr-identity"><span class="cr-symbol"><small>'+z+'</small><b>'+esc(m.symbol)+'</b></span><div><small>調べる元素</small><h2>'+esc(m.name)+'</h2><p>原子番号 '+z+'</p></div></div>'+researchLocator(z,ink==="color")+referencePhoto(m)+'</div><p class="cr-guide"><b>調べる → 比べる → 根拠を書く</b>　図鑑や安全な資料で観察しよう。薬品・危険物を採集したり、触ったりしません。'+(m.uncertain?' この元素の単体の性質には未確定・推定が含まれます。':"")+'</p><div class="cr-grid">'+
+ return '<div class="cr-visual '+(ink==="color"?"cr-color":"cr-mono")+'" data-research-element="'+z+'" data-worksheet-id="'+researchWorksheetId+'"><div class="cr-intro"><div class="cr-identity"><span class="cr-symbol"><small>'+z+'</small><b>'+esc(m.symbol)+'</b></span><div><small>調べる元素</small><h2>'+esc(m.name)+'</h2><p>原子番号 '+z+'</p></div></div>'+researchLocator(z,ink==="color")+referencePhoto(m)+'</div><p class="cr-guide"><b>調べる → 比べる → 根拠を書く</b>　図鑑や安全な資料で観察しよう。薬品・危険物を採集したり、触ったりしません。'+(m.uncertain?' この元素の単体の性質には未確定・推定が含まれます。':"")+'</p><div class="cr-grid">'+
  field("① 基本情報と分類",'<p>常温付近の単体の状態：＿＿＿＿＿＿</p><p>仲間・周期表で気づいたこと：</p>'+lines(1))+
  field("② 観察した事実",'<p>色・形・性質など、資料で確かめたこと。</p>'+lines(2))+
  field("③ 身近な用途と材料",'<p>単体・化合物・合金のどれ？</p>'+lines(2))+
