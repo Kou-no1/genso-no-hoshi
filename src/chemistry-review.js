@@ -1,4 +1,5 @@
 // Cross-topic review. All question state stays in memory; never writes learning storage.
+import {renderVisualWorksheet} from "./worksheet-visual.js";
 import {solutionModel,phaseModel} from "./particle-model.js";
 import {ionModel,electrolyteModel,neutralizationModel,moleModel,stoichModel} from "./advanced-chemistry.js";
 import {phModel,cellModel,splitModel} from "./electrochemistry.js";
@@ -9,7 +10,7 @@ export const reviewTopics=[
 const q=(topic,n,prompt,answer,wrong,explain)=>({id:topic+"-"+n,topic,prompt,answer:String(answer),options:[String(answer),...wrong.map(String)],explain});
 const sol=solutionModel(100,8,true),sol2=solutionModel(200,12,true),ion=ionModel("Mg",-2),chloride=ionModel("Cl",1),salt=electrolyteModel("calcium",3),neutral=neutralizationModel(5,2),neutral2=neutralizationModel(2,6),mole=moleModel("carbon-dioxide",2),mole2=moleModel("salt",0.5),st=stoichModel("water",3,1),st2=stoichModel("magnesium",2,2),cell=cellModel(3),split=splitModel(2),ph=phModel(5);
 const raw=[
- q("particle",1,"氷・水・水蒸気で同じ水分子を12個ずつ表すモデル。気体になったときの分子数は？",phaseModel("gas").count+"個",["6個","24個"],"状態が変わっても、閉じた系では水分子の種類と数は変わらない。"),
+ q("particle",1,"閉じた系で、氷の水分子を12個で表すモデル。すべて気体になったときの分子数は？",phaseModel("gas").count+"個",["6個","24個"],"状態が変わっても、閉じた系では水分子の種類と数は変わらない。"),
  q("particle",2,"水100 gに砂糖8 gがすべて溶けるモデル。全体の質量は？",sol.total+" g",["100 g","92 g"],"100 + 8 = 108 g。外へ出ない限り全体の質量は保存される。"),
  q("particle",3,"水200 gに砂糖12 gがすべて溶けた。質量パーセント濃度の目安は？",sol2.concentration.toFixed(1)+" %",["6.0 %","17.7 %"],"溶質の質量 ÷ 溶液の質量 × 100。12 ÷ 212 × 100 ≈ 5.7 %。"),
  q("particle",4,"目に見える白い湯気の主な正体は？","小さな液体の水滴",["酸素分子","目に見える水蒸気そのもの"],"水蒸気そのものは目に見えない。冷えて生じた細かな水滴が白く見える。"),
@@ -76,8 +77,4 @@ export function crossReviewPage(s){
  return '<div class="backrow"><a class="btn back" href="#lab">研究所へ</a><a class="btn back" href="#course">学年別コースへ</a></div><section class="rx-hero"><div class="eyebrow">CHEMISTRY REVIEW</div><h1>化学の総合トレーニング</h1><p>モデルで学んだことを、8分野40問で確かめよう。</p><div class="cross-stats"><span>回答 '+stats.answered+' / 40</span><span>正解 '+stats.correct+'</span><span>要復習 '+stats.retry+'</span></div></section><div class="rx-filters">'+choose+'</div>'+content+'<section class="panel prose"><h2>紙で確認したい人へ</h2><a class="btn" href="#chem-review/worksheet">無料の印刷見本（10問＋解説）を見る ›</a><p class="muted">この総合練習はセッション内のみ。ページを再読み込みするとリセットされ、既存の学習記録・バックアップを変更しません。未回答を苦手とは判定しません。</p>'+btn("reset","","この練習の回答を消す",'class="btn"')+'</section>';
 }
 export const worksheetQuestions=["particle-1","particle-2","particle-4","ion-1","ion-3","neutral-1","mole-1","stoich-1","ph-3","geometry-1"].map(id=>reviewById[id]);
-export function reviewWorksheet(){
- const exercises=worksheetQuestions.map((q,i)=>'<li><strong>問'+(i+1)+'</strong> '+esc(q.prompt)+'<div class="cross-paper-options">'+q.options.map((o,j)=>'<span>'+String.fromCharCode(65+j)+'．'+esc(o)+'</span>').join("")+'</div><span class="cross-answer-line">答え：＿＿＿＿</span></li>').join("");
- const solutions=worksheetQuestions.map((q,i)=>'<li><strong>問'+(i+1)+'　'+String.fromCharCode(65+q.options.indexOf(q.answer))+'：'+esc(q.answer)+'</strong><p>'+esc(q.explain)+'</p></li>').join("");
- return '<div class="cross-worksheet-screen"><div class="backrow"><a class="btn back" href="#chem-review">練習へ戻る</a></div><section class="rx-hero"><h1>化学トレーニング・無料印刷見本</h1><p>基礎から発展まで10問。解答・解説は別紙。A4縦2ページ想定。</p></section><div class="rx-actions"><button class="btn primary" type="button" data-cross-print>印刷する</button><a class="btn" href="#chem-review">画面で練習する</a></div></div><div class="cross-paper"><div class="cross-paper-head"><small>まなびたね SCIENCE ／ 元素のほし</small><h1>化学トレーニング　無料見本</h1><p>基礎〜発展・10問　　日付：＿＿＿＿＿＿　　名前（任意）：＿＿＿＿＿＿</p></div><p>正しいものを1つ選び、記号を書こう。計算は余白を使おう。</p><ol class="cross-paper-questions">'+exercises+'</ol><footer>1 / 2　　学習用のモデル問題です。実験の手順ではありません。</footer></div><div class="cross-paper"><div class="cross-paper-head"><small>まなびたね SCIENCE ／ 元素のほし</small><h1>解答・解説</h1><p>間違えた問題は、対応する画面のモデルで確かめよう。</p></div><ol class="cross-paper-solutions">'+solutions+'</ol><footer>2 / 2　　無料見本・科学レビュー前</footer></div>';
-}
+export function reviewWorksheet(){return renderVisualWorksheet(worksheetQuestions);}
