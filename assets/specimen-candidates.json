@@ -33,19 +33,99 @@
   },
   {
     "z": 27,
-    "file": "Cobalt Sample.jpg",
-    "credit": "Tim Denholm",
-    "license": "https://creativecommons.org/licenses/by/4.0/",
-    "licenseName": "CC BY 4.0",
-    "caption": "コバルトの金属標本（約1cm幅、フォーカススタッキング合成）",
+    "file": "Cobalt-cathode.jpg",
+    "credit": "Jurii",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "licenseName": "CC BY 3.0",
+    "caption": "コバルトの陰極片（原資料の説明）",
     "originalSize": [
-      1400,
-      896
+      1160,
+      1160
     ],
-    "page": "https://commons.wikimedia.org/wiki/File:Cobalt_Sample.jpg",
-    "note": "取得・権利・寸法検証済み。合焦合成の境界と黒い余白が目立つため代替写真を探す。",
+    "page": "https://commons.wikimedia.org/wiki/File:Cobalt-cathode.jpg",
+    "note": "前回の合焦合成写真とは別の原資料。電池の正極材などに使う化合物と金属コバルトを区別する。",
     "checked": "2026-12-11",
-    "status": "held-visual-quality"
+    "status": "source-checked-pending-image-review",
+    "previousCandidate": {
+      "z": 27,
+      "file": "Cobalt Sample.jpg",
+      "credit": "Tim Denholm",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "licenseName": "CC BY 4.0",
+      "caption": "コバルトの金属標本（約1cm幅、フォーカススタッキング合成）",
+      "originalSize": [
+        1400,
+        896
+      ],
+      "page": "https://commons.wikimedia.org/wiki/File:Cobalt_Sample.jpg",
+      "note": "取得・権利・寸法検証済み。合焦合成の境界と黒い余白が目立つため代替写真を探す。",
+      "checked": "2026-12-11",
+      "status": "held-visual-quality"
+    }
+  },
+  {
+    "z": 32,
+    "file": "Polycrystalline-germanium.jpg",
+    "credit": "Jurii",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "licenseName": "CC BY 3.0",
+    "caption": "多結晶ゲルマニウム",
+    "originalSize": [
+      1056,
+      1056
+    ],
+    "page": "https://commons.wikimedia.org/wiki/File:Polycrystalline-germanium.jpg",
+    "note": "半導体材料。写真のみで純度・結晶方位は判断しない。",
+    "checked": "2026-12-11",
+    "status": "source-checked-pending-image-review"
+  },
+  {
+    "z": 35,
+    "file": "Bromine-ampoule.jpg",
+    "credit": "Jurii",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "licenseName": "CC BY 3.0",
+    "caption": "アクリルで保護されたガラスアンプル内の液体臭素",
+    "originalSize": [
+      1384,
+      1384
+    ],
+    "page": "https://commons.wikimedia.org/wiki/File:Bromine-ampoule.jpg",
+    "note": "液体の見た目は光路長・照明などで異なる。有害なため写真での観察に限定。",
+    "checked": "2026-12-11",
+    "status": "source-checked-pending-image-review"
+  },
+  {
+    "z": 38,
+    "file": "Strontium-1.jpg",
+    "credit": "Jurii",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "licenseName": "CC BY 3.0",
+    "caption": "パラフィン油中のストロンチウム金属片",
+    "originalSize": [
+      1044,
+      1044
+    ],
+    "page": "https://commons.wikimedia.org/wiki/File:Strontium-1.jpg",
+    "note": "原資料の保管条件を説明。赤い発光は化合物の利用例であり金属固有色ではない。",
+    "checked": "2026-12-11",
+    "status": "source-checked-pending-image-review"
+  },
+  {
+    "z": 39,
+    "file": "Yttrium.jpg",
+    "credit": "Jurii",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "licenseName": "CC BY 3.0",
+    "caption": "アクリル中に封入されたイットリウムの樹枝状結晶",
+    "originalSize": [
+      1216,
+      1216
+    ],
+    "page": "https://commons.wikimedia.org/wiki/File:Yttrium.jpg",
+    "note": "原資料に基づく標本の説明。蛍光体などは主に化合物の用途。",
+    "checked": "2026-12-11",
+    "status": "source-checked-pending-image-review"
   },
   {
     "z": 40,
@@ -96,20 +176,116 @@
     "status": "accepted-visual"
   },
   {
-    "z": 50,
-    "file": "Tin sample.jpg",
-    "credit": "Nefronus",
-    "license": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "licenseName": "CC0 1.0",
-    "caption": "時計皿の上のスズの粒",
+    "z": 49,
+    "file": "Indium sample 5g.jpg",
+    "credit": "Leiem",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "licenseName": "CC BY-SA 4.0",
+    "caption": "インジウムの金属標本（原資料は5gと説明）",
     "originalSize": [
-      2556,
-      2556
+      2448,
+      3264
     ],
-    "page": "https://commons.wikimedia.org/wiki/File:Tin_sample.jpg",
-    "note": "原資料ページはCC0表記だがAPIのライセンス照合で不一致。再確認まで登録しない。",
+    "page": "https://commons.wikimedia.org/wiki/File:Indium_sample_5g.jpg",
+    "note": "透明導電膜の酸化物と金属単体を区別。元写真の回転情報は変換時に保持して向きを補正。",
     "checked": "2026-12-11",
-    "status": "held-license-mismatch"
+    "status": "source-checked-pending-image-review"
+  },
+  {
+    "z": 50,
+    "file": "Tin-2.jpg",
+    "credit": "Jurii",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "licenseName": "CC BY 3.0",
+    "caption": "スズの金属塊",
+    "originalSize": [
+      1144,
+      1144
+    ],
+    "page": "https://commons.wikimedia.org/wiki/File:Tin-2.jpg",
+    "note": "前回のCC0候補とは別のCC BY 3.0原資料。はんだは合金の場合がある。",
+    "checked": "2026-12-11",
+    "status": "source-checked-pending-image-review",
+    "previousCandidate": {
+      "z": 50,
+      "file": "Tin sample.jpg",
+      "credit": "Nefronus",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "licenseName": "CC0 1.0",
+      "caption": "時計皿の上のスズの粒",
+      "originalSize": [
+        2556,
+        2556
+      ],
+      "page": "https://commons.wikimedia.org/wiki/File:Tin_sample.jpg",
+      "note": "原資料ページはCC0表記だがAPIのライセンス照合で不一致。再確認まで登録しない。",
+      "checked": "2026-12-11",
+      "status": "held-license-mismatch"
+    }
+  },
+  {
+    "z": 51,
+    "file": "Antimony-piece.jpg",
+    "credit": "Jurii",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "licenseName": "CC BY 3.0",
+    "caption": "金属状アンチモンの標本",
+    "originalSize": [
+      1074,
+      1074
+    ],
+    "page": "https://commons.wikimedia.org/wiki/File:Antimony-piece.jpg",
+    "note": "金属状の単体と難燃材料などの化合物用途を区別。有害性に配慮。",
+    "checked": "2026-12-11",
+    "status": "source-checked-pending-image-review"
+  },
+  {
+    "z": 52,
+    "file": "Tellurium crystals.jpg",
+    "credit": "Hi-Res Images of Chemical Elements",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "licenseName": "CC BY 3.0",
+    "caption": "テルルの結晶",
+    "originalSize": [
+      968,
+      968
+    ],
+    "page": "https://commons.wikimedia.org/wiki/File:Tellurium_crystals.jpg",
+    "note": "太陽電池・熱電材料の一部ではテルル化物が使われる。写真から化学組成を独自に認定しない。",
+    "checked": "2026-12-11",
+    "status": "source-checked-pending-image-review"
+  },
+  {
+    "z": 53,
+    "file": "Iodine crystals.jpg",
+    "credit": "Jurii",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "licenseName": "CC BY 3.0",
+    "caption": "ヨウ素の結晶",
+    "originalSize": [
+      1024,
+      1024
+    ],
+    "page": "https://commons.wikimedia.org/wiki/File:Iodine_crystals.jpg",
+    "note": "原資料にはLanthanum-138の転載情報もあるため、APIの著作者・帰属表記を採用時に確認。ヨウ素を含む化合物の用途とは区別。",
+    "checked": "2026-12-11",
+    "status": "source-checked-pending-image-review"
+  },
+  {
+    "z": 73,
+    "file": "Tantalum.jpg",
+    "credit": "Jurii",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "licenseName": "CC BY 3.0",
+    "caption": "タンタルの金属片",
+    "originalSize": [
+      739,
+      739
+    ],
+    "page": "https://commons.wikimedia.org/wiki/File:Tantalum.jpg",
+    "note": "電子部品との関連。元画像の解像度を明示。",
+    "checked": "2026-12-11",
+    "status": "source-checked-pending-image-review"
   },
   {
     "z": 74,
@@ -126,6 +302,22 @@
     "note": "表面酸化を明示し、無処理の金属の色と混同しない。 画像バイト・寸法・SHA-256・目視確認済み。",
     "checked": "2026-12-11",
     "status": "accepted-visual"
+  },
+  {
+    "z": 78,
+    "file": "Platinum crystals.jpg",
+    "credit": "Periodictableru",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "licenseName": "CC BY 3.0",
+    "caption": "白金の結晶",
+    "originalSize": [
+      2084,
+      1460
+    ],
+    "page": "https://commons.wikimedia.org/wiki/File:Platinum_crystals.jpg",
+    "note": "触媒や装飾に関係する金属。撮影時の結晶の形を全ての標本に一般化しない。",
+    "checked": "2026-12-11",
+    "status": "source-checked-pending-image-review"
   },
   {
     "z": 82,

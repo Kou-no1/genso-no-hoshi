@@ -73,7 +73,7 @@ def prepare(c,out):
         if im.format!="WEBP" or list(im.size)!=size:raise ValueError("WebP decode failed")
         thumb=im.copy();thumb.thumbnail((232,172))
     dst=out/f'{c["z"]:03}.webp';dst.write_bytes(data)
-    return {**c,**credit,"originalURL":info["url"],"originalSHA1":digest,"stagedFile":dst.name,"renderedSize":size,"sha256":hashlib.sha256(data).hexdigest(),"bytes":len(data),"status":"staged-pending-visual-review","changes":"EXIF orientation, resize, WebP; original license retained"},thumb
+    return {**c,**credit,"originalURL":info["url"],"originalSHA1":digest,"stagedFile":dst.name,"renderedSize":size,"sha256":hashlib.sha256(data).hexdigest(),"bytes":len(data),"gitBlobSHA1":hashlib.sha1(b"blob "+str(len(data)).encode()+b"\x00"+data).hexdigest(),"status":"staged-pending-visual-review","changes":"EXIF orientation, resize, WebP; original license retained"},thumb
 def main():
     parser=argparse.ArgumentParser();parser.add_argument("--output",default="photo-candidate-review");args=parser.parse_args()
     out=(ROOT/args.output).resolve()
@@ -83,9 +83,9 @@ def main():
     accepted={p["z"] for p in json.loads((ROOT/"assets/specimens/manifest.json").read_text(encoding="utf-8"))}
     records=[];failed=[];thumbs=[]
     for c in candidates:
-        if c["z"] in accepted:continue
+        if c["z"] in accepted or c["status"].startswith("held-"):continue
         try:
-            r,im=prepare(c,out);records.append(r);thumbs.append((r,im));print("STAGED",c["z"],r["renderedSize"],r["bytes"],flush=True)
+            r,im=prepare(c,out);records.append(r);thumbs.append((r,im));print("STAGED",c["z"],r["renderedSize"],r["bytes"],flush=True);print("STAGED_METADATA",json.dumps({k:r[k] for k in ("z","file","artist","license","licenseName","attribution","originalURL","originalSHA1","originalSize","renderedSize","sha256","gitBlobSHA1","bytes")},ensure_ascii=False),flush=True)
         except Exception as e:
             failed.append({"z":c["z"],"reason":str(e)});print("HELD",c["z"],str(e),flush=True)
         time.sleep(1)
