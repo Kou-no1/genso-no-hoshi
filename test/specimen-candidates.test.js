@@ -4,12 +4,12 @@ import {readFileSync} from "node:fs";
 import {specimenCandidates,pendingSpecimenCandidates,specimenCandidate,specimenCandidateDetail,specimenCandidatePage} from "../src/specimen-candidates.js";
 import {verifiedPhotos} from "../src/verified-photos.js";
 import {byZ} from "../src/elements.js";
-test("28 source records all accepted; earlier held source records retained",()=>{
+test("37 source records; nine pending photos remain unregistered",()=>{
  const json=JSON.parse(readFileSync(new URL("../assets/specimen-candidates.json",import.meta.url),"utf8"));
- assert.deepEqual(specimenCandidates,json);assert.equal(specimenCandidates.length,28);assert.deepEqual(pendingSpecimenCandidates(),[]);
+ assert.deepEqual(specimenCandidates,json);assert.equal(specimenCandidates.length,37);assert.deepEqual(pendingSpecimenCandidates().map(c=>c.z),[33,34,37,55,56,59,62,72,77]);assert.equal(new Set(specimenCandidates.map(c=>c.z)).size,37);
  for(const c of specimenCandidates){assert.ok(byZ[c.z]);assert.ok(c.page.startsWith("https://commons.wikimedia.org/wiki/File:"));assert.ok(c.license.startsWith("https://creativecommons.org/"));assert.ok(c.credit&&c.caption&&c.note);if(c.status==="accepted-visual"){assert.ok(verifiedPhotos[c.z]);assert.equal(specimenCandidateDetail(c.z),"");}else{assert.equal(c.status,"source-checked-pending-image-review");assert.equal(verifiedPhotos[c.z],undefined);const h=specimenCandidateDetail(c.z);assert.match(h,/図鑑未登録/);assert.ok(h.includes(c.page));assert.doesNotMatch(h,/<img|<picture|src=/);}}
  assert.equal(specimenCandidate(79),null);assert.equal(specimenCandidate(118),null);
- const h=specimenCandidatePage();assert.equal((h.match(/data-spc-z=/g)||[]).length,0);assert.match(h,/今回の候補はすべて審査済み/);assert.doesNotMatch(h,/<img|<picture|src=/);
+ const h=specimenCandidatePage();assert.equal((h.match(/data-spc-z=/g)||[]).length,9);assert.doesNotMatch(h,/今回の候補はすべて審査済み/);assert.doesNotMatch(h,/<img|<picture|src=/);
 });
 
 test("alternate source choices preserve the earlier review decisions",()=>{
@@ -19,3 +19,7 @@ test("alternate source choices preserve the earlier review decisions",()=>{
 });
 
 test("indium recheck preserves the previous dimension mismatch",()=>{const c=specimenCandidates.find(c=>c.z===49);assert.equal(c.previousCandidate.status,"held-dimension-mismatch");assert.deepEqual(c.originalSize,[2448,3264]);assert.equal(c.status,"accepted-visual");assert.match(c.note,/EXIF/);assert.equal(specimenCandidate(49),null);});
+
+test("new source candidates have explicit attribution, dimensions and no accepted photos",()=>{
+ for(const c of pendingSpecimenCandidates()){assert.equal(c.status,"source-checked-pending-image-review");assert.ok(c.originalSize.every(n=>Number.isInteger(n)&&n>=500));assert.ok(c.originalSize[0]*c.originalSize[1]<=30000000);assert.ok(c.credit);assert.ok(c.license);assert.ok(c.note);assert.equal(verifiedPhotos[c.z],undefined);assert.ok(specimenCandidatePage().includes(c.page));}assert.match(specimenCandidate(56).note,/低解像度/);assert.match(specimenCandidate(77).note,/低解像度/);
+});

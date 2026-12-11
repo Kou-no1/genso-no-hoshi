@@ -99,6 +99,38 @@ export const specimenCandidates=Object.freeze([
     "status": "accepted-visual"
   },
   {
+    "z": 33,
+    "file": "Arsenic.jpg",
+    "credit": "Choij",
+    "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "licenseName": "Public domain",
+    "caption": "ヒ素の単体の金属状標本（原資料ではインゴット）",
+    "originalSize": [
+      1283,
+      1622
+    ],
+    "page": "https://commons.wikimedia.org/wiki/File:Arsenic.jpg",
+    "note": "有害なため写真資料での観察のみ。純度は原資料の説明であり写真から判定しない。",
+    "checked": "2026-12-11",
+    "status": "source-checked-pending-image-review"
+  },
+  {
+    "z": 34,
+    "file": "Selenium (powder form).jpg",
+    "credit": "Leiem",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "licenseName": "CC BY 4.0",
+    "caption": "粉末状のセレン標本",
+    "originalSize": [
+      1830,
+      1657
+    ],
+    "page": "https://commons.wikimedia.org/wiki/File:Selenium_(powder_form).jpg",
+    "note": "粉末の見え方を全同素体の固有色とみなさない。原資料の純度表記を目視で認定しない。",
+    "checked": "2026-12-11",
+    "status": "source-checked-pending-image-review"
+  },
+  {
     "z": 35,
     "file": "Bromine-ampoule.jpg",
     "credit": "Jurii",
@@ -129,6 +161,22 @@ export const specimenCandidates=Object.freeze([
     "note": "放電中の光であり通常の気体の色ではない。 画像取得・寸法・SHA-256・目視確認済み。",
     "checked": "2026-12-11",
     "status": "accepted-visual"
+  },
+  {
+    "z": 37,
+    "file": "Rubidium.jpg",
+    "credit": "Choij",
+    "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "licenseName": "Public domain",
+    "caption": "アルゴンで保護されたルビジウム金属",
+    "originalSize": [
+      1419,
+      1561
+    ],
+    "page": "https://commons.wikimedia.org/wiki/File:Rubidium.jpg",
+    "note": "撮影時の保護条件を示す。反応性が高いため実物の取り扱い・採集は行わない。",
+    "checked": "2026-12-11",
+    "status": "source-checked-pending-image-review"
   },
   {
     "z": 38,
@@ -387,6 +435,38 @@ export const specimenCandidates=Object.freeze([
     "status": "accepted-visual"
   },
   {
+    "z": 55,
+    "file": "Cesium.jpg",
+    "credit": "Dnn87",
+    "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "licenseName": "CC BY-SA 3.0",
+    "caption": "セシウム金属の標本（原資料の説明）",
+    "originalSize": [
+      4000,
+      3000
+    ],
+    "page": "https://commons.wikimedia.org/wiki/File:Cesium.jpg",
+    "note": "写真だけで温度・相・保護気体を判定しない。実物の取り扱いを求めない。",
+    "checked": "2026-12-11",
+    "status": "source-checked-pending-image-review"
+  },
+  {
+    "z": 56,
+    "file": "Barium.jpg",
+    "credit": "Wilco Oelen",
+    "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "licenseName": "CC BY-SA 3.0",
+    "caption": "鉱油中のバリウム金属（元画像600×700px）",
+    "originalSize": [
+      600,
+      700
+    ],
+    "page": "https://commons.wikimedia.org/wiki/File:Barium.jpg",
+    "note": "低解像度のため元寸法を明示。拡大生成はせず、高精細代替も探す。単体と硫酸バリウムなどの化合物を区別。",
+    "checked": "2026-12-11",
+    "status": "source-checked-pending-image-review"
+  },
+  {
     "z": 57,
     "file": "Lanthanum.jpg",
     "credit": "Jurii",
@@ -419,6 +499,22 @@ export const specimenCandidates=Object.freeze([
     "status": "accepted-visual"
   },
   {
+    "z": 59,
+    "file": "Praseodymium.jpg",
+    "credit": "Jurii",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "licenseName": "CC BY 3.0",
+    "caption": "アルゴン中のプラセオジム金属片",
+    "originalSize": [
+      848,
+      848
+    ],
+    "page": "https://commons.wikimedia.org/wiki/File:Praseodymium.jpg",
+    "note": "原資料の保護気体の説明を保持。写真から純度・表面状態を断定しない。",
+    "checked": "2026-12-11",
+    "status": "source-checked-pending-image-review"
+  },
+  {
     "z": 60,
     "file": "Neodymium.jpg",
     "credit": "Wilco Oelen",
@@ -433,6 +529,38 @@ export const specimenCandidates=Object.freeze([
     "note": "元画像は500×667px。磁石は単体ネオジムと同一ではない。 画像取得・寸法・SHA-256・目視確認済み。",
     "checked": "2026-12-11",
     "status": "accepted-visual"
+  },
+  {
+    "z": 62,
+    "file": "Samarium.jpg",
+    "credit": "Choij",
+    "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "licenseName": "Public domain",
+    "caption": "アルゴンで保護されたサマリウム金属塊",
+    "originalSize": [
+      1178,
+      1461
+    ],
+    "page": "https://commons.wikimedia.org/wiki/File:Samarium.jpg",
+    "note": "サマリウムを含む磁石材料と単体標本を区別する。",
+    "checked": "2026-12-11",
+    "status": "source-checked-pending-image-review"
+  },
+  {
+    "z": 72,
+    "file": "Hafnium.jpg",
+    "credit": "Choij",
+    "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "licenseName": "Public domain",
+    "caption": "ハフニウム金属の標本",
+    "originalSize": [
+      768,
+      1024
+    ],
+    "page": "https://commons.wikimedia.org/wiki/File:Hafnium.jpg",
+    "note": "原資料は金属標本と記載。表面の状態や純度は目視で判定しない。",
+    "checked": "2026-12-11",
+    "status": "source-checked-pending-image-review"
   },
   {
     "z": 73,
@@ -465,6 +593,22 @@ export const specimenCandidates=Object.freeze([
     "note": "表面酸化を明示し、無処理の金属の色と混同しない。 画像バイト・寸法・SHA-256・目視確認済み。",
     "checked": "2026-12-11",
     "status": "accepted-visual"
+  },
+  {
+    "z": 77,
+    "file": "Iridium.jpg",
+    "credit": "Greenhorn1",
+    "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "licenseName": "Public domain",
+    "caption": "イリジウムの円盤状金属標本（元画像728×697px）",
+    "originalSize": [
+      728,
+      697
+    ],
+    "page": "https://commons.wikimedia.org/wiki/File:Iridium.jpg",
+    "note": "原資料は溶融して成形した標本。低解像度を明示し、形を単体固有の形とみなさない。",
+    "checked": "2026-12-11",
+    "status": "source-checked-pending-image-review"
   },
   {
     "z": 78,
