@@ -1,0 +1,29 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {trendValue,trendText,trendStatus,trendIds,trendBand,trendPlotData,trendState,trendAct,trendPage,trendMetrics,covalentRadius,electronegativity,trendMissions} from "../src/periodic-trends.js";
+import {metricValue} from "../src/compare.js";
+import {byZ} from "../src/elements.js";
+test("source snapshot coverage and sentinel values; never substitute zero for missing",()=>{
+ assert.equal(Object.keys(covalentRadius).length,36);assert.equal(Object.values(electronegativity).filter(v=>v!==null).length,33);
+ for(let z=1;z<=118;z++){assert.equal(trendValue(z,"mass"),metricValue(z,"mass"));if(z>36){assert.equal(trendValue(z,"radius"),null);assert.equal(trendValue(z,"en"),null)}}
+ assert.equal(trendValue(11,"radius"),155);assert.equal(trendValue(17,"radius"),99);assert.equal(trendValue(9,"en"),3.98);assert.equal(trendValue(19,"en"),0.82);
+ for(const z of [2,10,18]){assert.equal(trendValue(z,"en"),null);assert.equal(trendStatus(z,"en"),"資料値なし");assert.equal(trendBand(z,"en"),-1)}
+ assert.ok(trendValue(18,"mass")>trendValue(19,"mass"));assert.equal(trendText(118,"mass"),"標準原子量なし");
+ assert.equal(trendValue(0,"mass"),null);assert.equal(trendValue(6,"bad"),null);
+});
+test("scope filters and selected cells are consistent with canonical periodic table",()=>{
+ assert.deepEqual(trendIds("period2"),[3,4,5,6,7,8,9,10]);assert.deepEqual(trendIds("period3"),[11,12,13,14,15,16,17,18]);assert.equal(trendIds("period4").length,18);assert.equal(trendIds("all").length,118);
+ for(const z of trendIds("group17"))assert.equal(byZ[z].group,17);
+ let s=trendState();s=trendAct(s,"element",79);assert.equal(s.scope,"all");assert.equal(s.z,79);s=trendAct(s,"scope","period2");assert.equal(s.z,3);
+ assert.deepEqual(trendAct(s,"metric","bad"),s);assert.deepEqual(trendAct(s,"element",999),s);
+ for(const m of trendMissions){const q=trendAct(s,"mission",m.id);assert.ok(trendIds(q.scope).includes(q.z));assert.equal(q.metric,m.metric);}
+});
+test("plots omit missing observations; table keeps 118 selectable IDs and accessible values",()=>{
+ for(const metric of Object.keys(trendMetrics)){
+  const s={...trendState(),scope:"all",metric},h=trendPage(s);
+  const data=trendPlotData("all",metric);assert.equal(data.length,118);
+  assert.equal((h.match(/class="tr-cell/g)||[]).length,118);
+  assert.equal((h.match(/data-tr-plot-z=/g)||[]).length,data.filter(p=>p.value!==null).length);
+  assert.ok(data.every(p=>p.ratio===null||p.ratio>=0&&p.ratio<=1));assert.match(h,/欠損値は点を描きません/);assert.match(h,/数値一覧/);
+ }
+});
