@@ -30,7 +30,7 @@ import {extraResearch} from "./research-extra.js";
 import {metrics,colors,metricValue,metricBand,formatMetric,normalizeComparison,toggleComparison,noStandardWeight,propertyReference,bulkPropertyNote} from "./compare.js";
 import {properties,research,toCelsius} from "./atlas-data.js";
 import {verifiedPhotos as photoCatalog} from "./verified-photos.js";
-import {specimenGallery} from "./specimen-gallery.js";
+import {specimenGallery,specimenComparePage,parseSpecimenSelection,specimenSelectionKey,toggleSpecimenSelection} from "./specimen-gallery.js";
 import {elements,byZ,rows,families,searchElements,worlds} from "./elements.js";
 import {discover,progressKey} from "./storage.js";
 import {createProgressSession,progressWarnings} from "./progress-session.js";
@@ -179,7 +179,7 @@ function render(focus=true){showStorageWarning();setTheme();const [page,id,idx,o
  activeStructureRoute=page==="structure"?id||"":null;
  if(page==="chem-review"&&id&&id!==activeCrossReviewRoute&&reviewTopics.some(t=>t.id===id))crossReviewState=reviewAction(crossReviewState,"topic",id);
  activeCrossReviewRoute=page==="chem-review"?id||"":null;
- const routes={home,guide:guidePage,more:()=>courseEntry()+uiMorePage(data.ruby)+passportEntry(data),course:()=>coursePage(id,data,courseNavigation.choice,courseNavigation.status),particles:()=>particlePage(id,particleState),advanced:()=>advancedPage(id,advancedState),electro:()=>electroPage(id,electroState),structure:()=>geometryPage(id,geometryState),"chem-review":()=>id==="worksheet"?reviewWorksheet():crossReviewPage(crossReviewState),passport:()=>id==="notebook"?passportNotebookPage():passportPage(data),reaction:()=>reactionPage(reactionState),"reaction-training":()=>trainingPage(trainingState,data.reaction),map:()=>mapPage(false),atlas:()=>mapPage(true),compare:()=>comparePage(Number(id)),gallery:()=>specimenGallery(id,{photo,label:e=>r(e.name,e.kana)}),element:()=>detail(Number(id)),quest,field:()=>fieldPage(id),investigate:()=>investigate(id),mission:()=>mission(id,Number(idx)),collection,lab:()=>labPage(id,labState,data.labDone,data.reaction)+(id==="temperature"?particleEntry():"")+(id==="molecule"?geometryEntry()+trainingEntry(data.reaction):"")+(id==="atom"||id==="crystal"?advancedEntry("ion"):""),tower:()=>towerMenu(data.tower),"tower-floor":()=>towerFloorPage(data.tower,Number(id),towerOutcome),"tower-review":()=>towerReviewPage(data.tower,id,towerOutcome),"tower-log":()=>towerLogPage(data.tower),classroom:()=>classroomPage(classroomState,classQuery),projection:()=>projectionPage(classroomState),study:()=>studyPage(Number(id),Number(idx),origin),review:reviewPage,"research-log":researchLog,settings:settingsPage,sources};
+ const routes={home,guide:guidePage,more:()=>courseEntry()+uiMorePage(data.ruby)+passportEntry(data),course:()=>coursePage(id,data,courseNavigation.choice,courseNavigation.status),particles:()=>particlePage(id,particleState),advanced:()=>advancedPage(id,advancedState),electro:()=>electroPage(id,electroState),structure:()=>geometryPage(id,geometryState),"chem-review":()=>id==="worksheet"?reviewWorksheet():crossReviewPage(crossReviewState),passport:()=>id==="notebook"?passportNotebookPage():passportPage(data),reaction:()=>reactionPage(reactionState),"reaction-training":()=>trainingPage(trainingState,data.reaction),map:()=>mapPage(false),atlas:()=>mapPage(true),compare:()=>comparePage(Number(id)),gallery:()=>id==="compare"?specimenComparePage(idx,{photo,label:e=>r(e.name,e.kana)}):specimenGallery(id,{photo,label:e=>r(e.name,e.kana)}),element:()=>detail(Number(id)),quest,field:()=>fieldPage(id),investigate:()=>investigate(id),mission:()=>mission(id,Number(idx)),collection,lab:()=>labPage(id,labState,data.labDone,data.reaction)+(id==="temperature"?particleEntry():"")+(id==="molecule"?geometryEntry()+trainingEntry(data.reaction):"")+(id==="atom"||id==="crystal"?advancedEntry("ion"):""),tower:()=>towerMenu(data.tower),"tower-floor":()=>towerFloorPage(data.tower,Number(id),towerOutcome),"tower-review":()=>towerReviewPage(data.tower,id,towerOutcome),"tower-log":()=>towerLogPage(data.tower),classroom:()=>classroomPage(classroomState,classQuery),projection:()=>projectionPage(classroomState),study:()=>studyPage(Number(id),Number(idx),origin),review:reviewPage,"research-log":researchLog,settings:settingsPage,sources};
  main.innerHTML=(Object.hasOwn(routes,page)?routes[page]:home)();
  if(["map","atlas"].includes(page)){document.querySelector("#search").value=query;drawResults()}
  if(page==="compare"){document.querySelector("#compare-search").value=compareQuery;drawCompare()}
@@ -201,6 +201,15 @@ main.addEventListener("click",e=>{
   return;
  }
  const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+ if(d.specimenPick!==undefined||d.specimenClear!==undefined){
+  const [page,mode,key]=location.hash.slice(1).split("/");
+  if(page!=="gallery"||mode!=="compare")return;
+  const ids=d.specimenClear!==undefined?[]:toggleSpecimenSelection(parseSpecimenSelection(key),Number(d.specimenPick));
+  const y=window.scrollY;
+  history.replaceState(history.state,"","#gallery/compare/"+specimenSelectionKey(ids));render(false);
+  const target=d.specimenClear!==undefined?main.querySelector("[data-specimen-clear]"):[...main.querySelectorAll("[data-specimen-pick]")].find(x=>x.dataset.specimenPick===d.specimenPick);
+  target?.focus({preventScroll:true});window.scrollTo({top:y,behavior:"auto"});return;
+ }
  if(d.courseClear!==undefined){if(document.documentElement.dataset.route!=="course")return;const ok=courseNavigation.clear();render(false);main.querySelector("[data-course-clear]")?.focus({preventScroll:true});toast(ok?"学年・単元の設定だけを解除しました。":"端末の学年・単元の設定を解除できませんでした。");return}
  if(d.hubGroup!==undefined){if(document.documentElement.dataset.route!=="lab")return;const group=hubGroupId(d.hubGroup);if(group){const section=document.getElementById("hub-"+group);section?.focus({preventScroll:true});section?.scrollIntoView({block:"start",behavior:"auto"});}return}
  if(d.hubTop!==undefined){if(document.documentElement.dataset.route!=="lab")return;main.querySelector(".lab-hub-jump")?.focus({preventScroll:true});main.querySelector(".lab-hub-start")?.scrollIntoView({block:"start",behavior:"auto"});return}
