@@ -7,6 +7,7 @@ import {advancedEntry} from "./advanced-chemistry.js";
 import {electroEntry} from "./electrochemistry.js";
 import {geometryEntry} from "./molecular-geometry.js";
 import {crossReviewEntry} from "./chemistry-review.js";
+import {highStudyEntry} from "./high-school-study.js";
 export const hubGroups=[
  {id:"matter",title:"物質のすがた・性質",description:"水の変化、溶け方、重さをくらべる",mark:"氷 → 水",items:["particles","temperature","density"]},
  {id:"atoms",title:"原子・分子・結晶",description:"粒子を組み立て、回して、つながりを見る",mark:"H₂O · 3D",items:["atom","molecule","geometry","crystal"]},
@@ -23,5 +24,5 @@ export function labHub(done,icon,reactionProgress){
   if(m){const i=labCatalog.indexOf(m);return '<a class="lab-menu-card" href="#lab/'+m.id+'">'+icon(m.id)+'<div><small>LAB '+String(i+1).padStart(2,"0")+(done.includes(m.id)?" · 観察記録済み":"")+'</small><h2>'+m.title+'</h2><p>'+m.sub+'</p></div><b aria-hidden="true">›</b></a>'}
   return id==="training"?trainingEntry(reactionProgress):extra[id]();
  };
- return '<section class="lab-hub-start"><h2>どんなことを研究する？</h2><p>知りたいテーマを選ぼう。学年が分かるときは、学年別コースからも始められるよ。</p><a class="btn" href="#course">学年・単元から選ぶ ›</a><div class="lab-hub-nav" aria-label="研究テーマの選択">'+hubGroups.map(g=>'<button type="button" class="lab-hub-jump" data-hub-group="'+g.id+'" aria-controls="hub-'+g.id+'"><span class="hub-mark" aria-hidden="true">'+g.mark+'</span><strong>'+g.title+'</strong><small>'+g.description+'</small></button>').join("")+'</div></section>'+hubGroups.map(g=>'<section class="lab-hub-section" id="hub-'+g.id+'" tabindex="-1"><h2>'+g.title+'</h2><p>'+g.description+'</p><div class="lab-hub-items">'+g.items.map(tile).join("")+'</div><button type="button" class="btn hub-back" data-hub-top>テーマ一覧へ戻る ↑</button></section>').join("");
+ return '<section class="lab-hub-start"><h2>どんなことを研究する？</h2><p>知りたいテーマを選ぼう。学年が分かるときは、学年別コースからも始められるよ。</p><a class="btn" href="#course">学年・単元から選ぶ ›</a>'+highStudyEntry()+'<div class="lab-hub-nav" aria-label="研究テーマの選択">'+hubGroups.map(g=>'<button type="button" class="lab-hub-jump" data-hub-group="'+g.id+'" aria-controls="hub-'+g.id+'"><span class="hub-mark" aria-hidden="true">'+g.mark+'</span><strong>'+g.title+'</strong><small>'+g.description+'</small></button>').join("")+'</div></section>'+hubGroups.map(g=>'<section class="lab-hub-section" id="hub-'+g.id+'" tabindex="-1"><h2>'+g.title+'</h2><p>'+g.description+'</p><div class="lab-hub-items">'+g.items.map(tile).join("")+'</div><button type="button" class="btn hub-back" data-hub-top>テーマ一覧へ戻る ↑</button></section>').join("");
 }
