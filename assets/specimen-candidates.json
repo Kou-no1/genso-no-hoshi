@@ -5,15 +5,15 @@
     "credit": "Choij",
     "license": "https://creativecommons.org/publicdomain/mark/1.0/",
     "licenseName": "パブリックドメイン",
-    "caption": "バナジウムの金属標本（原資料の純度表記99.7%）",
+    "caption": "容器入りバナジウム金属標本（ラベルに純度99.7%の表記）",
     "originalSize": [
       768,
       923
     ],
     "page": "https://commons.wikimedia.org/wiki/File:Vanadium.jpg",
-    "note": "純金属の色・光沢を観察する。",
+    "note": "純金属の色・光沢を観察する。 画像バイト・寸法・SHA-256・目視確認済み。",
     "checked": "2026-12-11",
-    "status": "source-checked-pending-image-review"
+    "status": "accepted-visual"
   },
   {
     "z": 25,
@@ -21,15 +21,15 @@
     "credit": "W. Oelen",
     "license": "https://creativecommons.org/licenses/by-sa/3.0/",
     "licenseName": "CC BY-SA 3.0",
-    "caption": "マンガン金属の2片",
+    "caption": "マンガン金属の2片（原資料667×500px）",
     "originalSize": [
       667,
       500
     ],
     "page": "https://commons.wikimedia.org/wiki/File:Manganese_element.jpg",
-    "note": "元画像の解像度が比較的小さいため代替高精細資料も探す。",
+    "note": "元画像の解像度が比較的小さいため代替高精細資料も探す。 画像バイト・寸法・SHA-256・目視確認済み。",
     "checked": "2026-12-11",
-    "status": "source-checked-pending-image-review"
+    "status": "accepted-visual"
   },
   {
     "z": 27,
@@ -43,9 +43,9 @@
       896
     ],
     "page": "https://commons.wikimedia.org/wiki/File:Cobalt_Sample.jpg",
-    "note": "合焦範囲を広げた写真であり生成画像ではない。",
+    "note": "取得・権利・寸法検証済み。合焦合成の境界と黒い余白が目立つため代替写真を探す。",
     "checked": "2026-12-11",
-    "status": "source-checked-pending-image-review"
+    "status": "held-visual-quality"
   },
   {
     "z": 40,
@@ -53,15 +53,15 @@
     "credit": "Choij",
     "license": "https://creativecommons.org/publicdomain/mark/1.0/",
     "licenseName": "パブリックドメイン",
-    "caption": "ジルコニウム金属",
+    "caption": "容器に入ったジルコニウムの金属片",
     "originalSize": [
       909,
       1430
     ],
     "page": "https://commons.wikimedia.org/wiki/File:Zirconium.jpg",
-    "note": "ジルコン鉱物やジルコニアと区別。",
+    "note": "ジルコン鉱物やジルコニアと区別。 画像バイト・寸法・SHA-256・目視確認済み。",
     "checked": "2026-12-11",
-    "status": "source-checked-pending-image-review"
+    "status": "accepted-visual"
   },
   {
     "z": 41,
@@ -69,15 +69,15 @@
     "credit": "Choij",
     "license": "https://creativecommons.org/publicdomain/mark/1.0/",
     "licenseName": "パブリックドメイン",
-    "caption": "ニオブの標本",
+    "caption": "Nbと記された容器と金属片（原資料はニオブ標本）",
     "originalSize": [
       1191,
       1465
     ],
     "page": "https://commons.wikimedia.org/wiki/File:Niobium.jpg",
-    "note": "原資料の説明は元素名のみ。目視審査で標本種を確認。",
+    "note": "原資料の説明は元素名のみ。目視審査で標本種を確認。 画像バイト・寸法・SHA-256・目視確認済み。",
     "checked": "2026-12-11",
-    "status": "source-checked-pending-image-review"
+    "status": "accepted-visual"
   },
   {
     "z": 42,
@@ -85,15 +85,15 @@
     "credit": "Jurii",
     "license": "https://creativecommons.org/licenses/by/3.0/",
     "licenseName": "CC BY 3.0",
-    "caption": "モリブデン結晶（表面の陽極酸化による着色あり）",
+    "caption": "モリブデン結晶（原資料は陽極酸化による着色ありと説明）",
     "originalSize": [
       1180,
       1180
     ],
     "page": "https://commons.wikimedia.org/wiki/File:Molybdenum.jpg",
-    "note": "色を純金属の固有色と断定しない。",
+    "note": "色を純金属の固有色と断定しない。 画像バイト・寸法・SHA-256・目視確認済み。",
     "checked": "2026-12-11",
-    "status": "source-checked-pending-image-review"
+    "status": "accepted-visual"
   },
   {
     "z": 50,
@@ -107,9 +107,9 @@
       2556
     ],
     "page": "https://commons.wikimedia.org/wiki/File:Tin_sample.jpg",
-    "note": "粒の形や光沢を観察する。",
+    "note": "原資料ページはCC0表記だがAPIのライセンス照合で不一致。再確認まで登録しない。",
     "checked": "2026-12-11",
-    "status": "source-checked-pending-image-review"
+    "status": "held-license-mismatch"
   },
   {
     "z": 74,
@@ -123,9 +123,9 @@
       1160
     ],
     "page": "https://commons.wikimedia.org/wiki/File:Tungsten_rod_with_oxidized_surface%2C_80_grams._Original_size_in_cm_-_1.3_x_3.jpg",
-    "note": "表面酸化を明示し、無処理の金属の色と混同しない。",
+    "note": "表面酸化を明示し、無処理の金属の色と混同しない。 画像バイト・寸法・SHA-256・目視確認済み。",
     "checked": "2026-12-11",
-    "status": "source-checked-pending-image-review"
+    "status": "accepted-visual"
   },
   {
     "z": 82,
@@ -133,14 +133,14 @@
     "credit": "Jurii",
     "license": "https://creativecommons.org/licenses/by/3.0/",
     "licenseName": "CC BY 3.0",
-    "caption": "鉛の金属粒",
+    "caption": "鉛の金属粒（写真資料で観察する）",
     "originalSize": [
       1076,
       1076
     ],
     "page": "https://commons.wikimedia.org/wiki/File:Lead.jpg",
-    "note": "有害性があるため写真資料の観察に限定。",
+    "note": "有害性があるため写真資料の観察に限定。 画像バイト・寸法・SHA-256・目視確認済み。",
     "checked": "2026-12-11",
-    "status": "source-checked-pending-image-review"
+    "status": "accepted-visual"
   }
 ]

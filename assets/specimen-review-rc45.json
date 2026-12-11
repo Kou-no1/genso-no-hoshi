@@ -1,0 +1,96 @@
+{
+  "checked": "2026-12-11",
+  "sourceRun": 48742118935,
+  "sourceArtifact": 16498768441,
+  "sourceDigest": "6724c2b30dac64d742b911517e33e34be4be57c8948393abc11676f266f06108",
+  "decisions": [
+    {
+      "z": 23,
+      "bytes": 27308,
+      "sha256": "58b1350a74d4bad1d960af4c30cc3c8ed8d7632b9654fa3983fead6b572af74f",
+      "gitsha": "1ca4786bc986594779290b424844039801282fd8",
+      "originalSHA1": "7981c68af8fd81a75b6de8de70c90e19e6d8c07c",
+      "source": "https://commons.wikimedia.org/wiki/File:Vanadium.jpg",
+      "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "decision": "accepted-visual",
+      "artifact": 16498768441
+    },
+    {
+      "z": 25,
+      "bytes": 41998,
+      "sha256": "d124178032c2db8a6e19e0b1ed276ef8b375051c7803bdb54531a2c3868f5e6e",
+      "gitsha": "5fcd52f9006ecfd06db388452d49ffb7b97bcef9",
+      "originalSHA1": "1b034609cc316d1b76b080267b22187aa87fbaa2",
+      "source": "https://commons.wikimedia.org/wiki/File:Manganese_element.jpg",
+      "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "decision": "accepted-visual",
+      "artifact": 16498768441
+    },
+    {
+      "z": 40,
+      "bytes": 91954,
+      "sha256": "7830a3ea288c66a945358e482a08e955c383169d58f5726d7b98bffd98f83a65",
+      "gitsha": "d3911d7a9de7d6e294e62e7959e407d926c56055",
+      "originalSHA1": "4cb6839a6c1169bfd51f53ffb8ac7ded6bd0403b",
+      "source": "https://commons.wikimedia.org/wiki/File:Zirconium.jpg",
+      "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "decision": "accepted-visual",
+      "artifact": 16498768441
+    },
+    {
+      "z": 41,
+      "bytes": 105970,
+      "sha256": "ce12bffd9e89db7f8c1b5027b4d9cdc1e21c5fd74f9fb061483a987fe26254ed",
+      "gitsha": "c3f057c965f6965bab487622339b3ed70f83597e",
+      "originalSHA1": "746f9083d353cde4751ebf11138d1b7d53df617f",
+      "source": "https://commons.wikimedia.org/wiki/File:Niobium.jpg",
+      "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "decision": "accepted-visual",
+      "artifact": 16498768441
+    },
+    {
+      "z": 42,
+      "bytes": 182584,
+      "sha256": "949662ce505a6e71ff2543997a1409d1518da628ba1755a8045a57503c2a5a94",
+      "gitsha": "7436869cb3d02cbe25d67c70fb3d5db6a9028c32",
+      "originalSHA1": "a637ee942e697afa6513f0e1890e6c0786d9047b",
+      "source": "https://commons.wikimedia.org/wiki/File:Molybdenum.jpg",
+      "license": "https://creativecommons.org/licenses/by/3.0/",
+      "decision": "accepted-visual",
+      "artifact": 16498768441
+    },
+    {
+      "z": 74,
+      "bytes": 159870,
+      "sha256": "d06603945e32e74fde2e345da4adada698a7813e171747f8c50a0f38eec32eda",
+      "gitsha": "e08c7ca2e20a528cbff0ecdc1649cdfd0919975d",
+      "originalSHA1": "7387bfed312b744569aa17aa43d237fbb2e9c863",
+      "source": "https://commons.wikimedia.org/wiki/File:Tungsten_rod_with_oxidized_surface%2C_80_grams._Original_size_in_cm_-_1.3_x_3.jpg",
+      "license": "https://creativecommons.org/licenses/by/3.0/",
+      "decision": "accepted-visual",
+      "artifact": 16498768441
+    },
+    {
+      "z": 82,
+      "bytes": 129878,
+      "sha256": "7f3cec11b25f9728644680ceb85944fbc4783ba8f8bece878c5fd580b0730c3b",
+      "gitsha": "d88df1ff3824ba2849200c404624c5d05ecd0463",
+      "originalSHA1": "637c95373af7ed5dde2fc7eadf9e6ccb601c358c",
+      "source": "https://commons.wikimedia.org/wiki/File:Lead.jpg",
+      "license": "https://creativecommons.org/licenses/by/3.0/",
+      "decision": "accepted-visual",
+      "artifact": 16498768441
+    },
+    {
+      "z": 27,
+      "decision": "held-visual-quality",
+      "sha256": "aab642ec4eb8dc1e1d30632ac9aaee9f58afdb3d7b4ad874e1098fbce3a40b81",
+      "source": "https://commons.wikimedia.org/wiki/File:Cobalt_Sample.jpg"
+    },
+    {
+      "z": 50,
+      "decision": "held-license-mismatch",
+      "source": "https://commons.wikimedia.org/wiki/File:Tin_sample.jpg"
+    }
+  ]
+}

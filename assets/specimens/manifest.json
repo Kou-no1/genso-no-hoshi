@@ -567,6 +567,37 @@
     "changes": "EXIF orientation, resize, WebP encoding; same license as original"
   },
   {
+    "z": 23,
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/57/Vanadium.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Vanadium.jpg",
+    "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "credit": "Choij",
+    "sourceTitle": "Vanadium.jpg",
+    "caption": "容器入りバナジウム金属標本（ラベルに純度99.7%の表記）",
+    "kind": "容器入り標本の写真",
+    "local": "./assets/specimens/023.webp",
+    "verifiedCredit": "Choij",
+    "verifiedLicense": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "verifiedLicenseName": "Public domain",
+    "verifiedAttribution": "",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Vanadium.jpg",
+    "originalSize": [
+      768,
+      923
+    ],
+    "renderedSize": [
+      768,
+      923
+    ],
+    "sha256": "58b1350a74d4bad1d960af4c30cc3c8ed8d7632b9654fa3983fead6b572af74f",
+    "bytes": 27308,
+    "changes": "EXIF orientation, resize, WebP encoding; same license as original",
+    "originalSHA1": "7981c68af8fd81a75b6de8de70c90e19e6d8c07c",
+    "reviewed": "2026-12-11",
+    "reviewArtifact": 16498768441,
+    "reviewStatus": "accepted-visual"
+  },
+  {
     "z": 24,
     "url": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Chromium.jpg",
     "page": "https://commons.wikimedia.org/wiki/File:Chromium.jpg",
@@ -592,6 +623,37 @@
     "sha256": "f96462f0f9ec2f004b9bb63df14e275a64ae5d0f27c058fe94635328b7f8e2ea",
     "bytes": 357504,
     "changes": "EXIF orientation, resize, WebP encoding; same license as original"
+  },
+  {
+    "z": 25,
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/64/Manganese_element.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Manganese_element.jpg",
+    "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "credit": "W. Oelen",
+    "sourceTitle": "Manganese element.jpg",
+    "caption": "マンガン金属の2片（原資料667×500px）",
+    "kind": "標本写真",
+    "local": "./assets/specimens/025.webp",
+    "verifiedCredit": "W. Oelen",
+    "verifiedLicense": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "verifiedLicenseName": "CC BY-SA 3.0",
+    "verifiedAttribution": "",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Manganese_element.jpg",
+    "originalSize": [
+      667,
+      500
+    ],
+    "renderedSize": [
+      667,
+      500
+    ],
+    "sha256": "d124178032c2db8a6e19e0b1ed276ef8b375051c7803bdb54531a2c3868f5e6e",
+    "bytes": 41998,
+    "changes": "EXIF orientation, resize, WebP encoding; same license as original",
+    "originalSHA1": "1b034609cc316d1b76b080267b22187aa87fbaa2",
+    "reviewed": "2026-12-11",
+    "reviewArtifact": 16498768441,
+    "reviewStatus": "accepted-visual"
   },
   {
     "z": 26,
@@ -729,6 +791,99 @@
     "changes": "EXIF orientation, resize, WebP encoding; same license as original"
   },
   {
+    "z": 40,
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Zirconium.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Zirconium.jpg",
+    "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "credit": "Choij",
+    "sourceTitle": "Zirconium.jpg",
+    "caption": "容器に入ったジルコニウムの金属片",
+    "kind": "容器入り標本の写真",
+    "local": "./assets/specimens/040.webp",
+    "verifiedCredit": "Choij",
+    "verifiedLicense": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "verifiedLicenseName": "Public domain",
+    "verifiedAttribution": "",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Zirconium.jpg",
+    "originalSize": [
+      909,
+      1430
+    ],
+    "renderedSize": [
+      909,
+      1430
+    ],
+    "sha256": "7830a3ea288c66a945358e482a08e955c383169d58f5726d7b98bffd98f83a65",
+    "bytes": 91954,
+    "changes": "EXIF orientation, resize, WebP encoding; same license as original",
+    "originalSHA1": "4cb6839a6c1169bfd51f53ffb8ac7ded6bd0403b",
+    "reviewed": "2026-12-11",
+    "reviewArtifact": 16498768441,
+    "reviewStatus": "accepted-visual"
+  },
+  {
+    "z": 41,
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/33/Niobium.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Niobium.jpg",
+    "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "credit": "Choij",
+    "sourceTitle": "Niobium.jpg",
+    "caption": "Nbと記された容器と金属片（原資料はニオブ標本）",
+    "kind": "標本写真",
+    "local": "./assets/specimens/041.webp",
+    "verifiedCredit": "Choij",
+    "verifiedLicense": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "verifiedLicenseName": "Public domain",
+    "verifiedAttribution": "",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Niobium.jpg",
+    "originalSize": [
+      1191,
+      1465
+    ],
+    "renderedSize": [
+      1191,
+      1465
+    ],
+    "sha256": "ce12bffd9e89db7f8c1b5027b4d9cdc1e21c5fd74f9fb061483a987fe26254ed",
+    "bytes": 105970,
+    "changes": "EXIF orientation, resize, WebP encoding; same license as original",
+    "originalSHA1": "746f9083d353cde4751ebf11138d1b7d53df617f",
+    "reviewed": "2026-12-11",
+    "reviewArtifact": 16498768441,
+    "reviewStatus": "accepted-visual"
+  },
+  {
+    "z": 42,
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Molybdenum.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Molybdenum.jpg",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "credit": "Jurii",
+    "sourceTitle": "Molybdenum.jpg",
+    "caption": "モリブデン結晶（原資料は陽極酸化による着色ありと説明）",
+    "kind": "標本写真",
+    "local": "./assets/specimens/042.webp",
+    "verifiedCredit": "Jurii",
+    "verifiedLicense": "https://creativecommons.org/licenses/by/3.0/",
+    "verifiedLicenseName": "CC BY 3.0",
+    "verifiedAttribution": "",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Molybdenum.jpg",
+    "originalSize": [
+      1180,
+      1180
+    ],
+    "renderedSize": [
+      1180,
+      1180
+    ],
+    "sha256": "949662ce505a6e71ff2543997a1409d1518da628ba1755a8045a57503c2a5a94",
+    "bytes": 182584,
+    "changes": "EXIF orientation, resize, WebP encoding; same license as original",
+    "originalSHA1": "a637ee942e697afa6513f0e1890e6c0786d9047b",
+    "reviewed": "2026-12-11",
+    "reviewArtifact": 16498768441,
+    "reviewStatus": "accepted-visual"
+  },
+  {
     "z": 47,
     "url": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Silver-nugget.jpg",
     "page": "https://commons.wikimedia.org/wiki/File:Silver-nugget.jpg",
@@ -756,6 +911,37 @@
     "changes": "EXIF orientation, resize, WebP encoding; same license as original"
   },
   {
+    "z": 74,
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Tungsten_rod_with_oxidized_surface%2C_80_grams._Original_size_in_cm_-_1.3_x_3.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Tungsten_rod_with_oxidized_surface%2C_80_grams._Original_size_in_cm_-_1.3_x_3.jpg",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "credit": "Hi-Res Images of Chemical Elements",
+    "sourceTitle": "Tungsten rod with oxidized surface, 80 grams. Original size in cm - 1.3 x 3.jpg",
+    "caption": "表面が酸化したタングステン棒",
+    "kind": "標本写真",
+    "local": "./assets/specimens/074.webp",
+    "verifiedCredit": "Hi-Res Images of Chemical Elements",
+    "verifiedLicense": "https://creativecommons.org/licenses/by/3.0/",
+    "verifiedLicenseName": "CC BY 3.0",
+    "verifiedAttribution": "",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Tungsten_rod_with_oxidized_surface%2C_80_grams._Original_size_in_cm_-_1.3_x_3.jpg",
+    "originalSize": [
+      1160,
+      1160
+    ],
+    "renderedSize": [
+      1160,
+      1160
+    ],
+    "sha256": "d06603945e32e74fde2e345da4adada698a7813e171747f8c50a0f38eec32eda",
+    "bytes": 159870,
+    "changes": "EXIF orientation, resize, WebP encoding; same license as original",
+    "originalSHA1": "7387bfed312b744569aa17aa43d237fbb2e9c863",
+    "reviewed": "2026-12-11",
+    "reviewArtifact": 16498768441,
+    "reviewStatus": "accepted-visual"
+  },
+  {
     "z": 79,
     "url": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Gold_%2879_Au%29.jpg",
     "page": "https://commons.wikimedia.org/wiki/File:Gold_(79_Au).jpg",
@@ -781,6 +967,37 @@
     "sha256": "90c7977f74735b0cd27fdfee71a584c059cf30f05c5bdb51e2c717ddcc32c28b",
     "bytes": 75908,
     "changes": "EXIF orientation, resize, WebP encoding; same license as original"
+  },
+  {
+    "z": 82,
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Lead.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Lead.jpg",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "credit": "Jurii",
+    "sourceTitle": "Lead.jpg",
+    "caption": "鉛の金属粒（写真資料で観察する）",
+    "kind": "標本写真",
+    "local": "./assets/specimens/082.webp",
+    "verifiedCredit": "Jurii",
+    "verifiedLicense": "https://creativecommons.org/licenses/by/3.0/",
+    "verifiedLicenseName": "CC BY 3.0",
+    "verifiedAttribution": "",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Lead.jpg",
+    "originalSize": [
+      1076,
+      1076
+    ],
+    "renderedSize": [
+      1076,
+      1076
+    ],
+    "sha256": "7f3cec11b25f9728644680ceb85944fbc4783ba8f8bece878c5fd580b0730c3b",
+    "bytes": 129878,
+    "changes": "EXIF orientation, resize, WebP encoding; same license as original",
+    "originalSHA1": "637c95373af7ed5dde2fc7eadf9e6ccb601c358c",
+    "reviewed": "2026-12-11",
+    "reviewArtifact": 16498768441,
+    "reviewStatus": "accepted-visual"
   },
   {
     "z": 83,

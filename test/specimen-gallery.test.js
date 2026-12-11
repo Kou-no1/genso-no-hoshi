@@ -4,11 +4,11 @@ import {specimenRooms,specimenIds,gallerySelection,specimenGallery,specimenPrese
 import {verifiedPhotos} from "../src/verified-photos.js";
 import {byZ} from "../src/elements.js";
 const render=id=>specimenGallery(id,{photo:(z)=>'<img data-stub="'+z+'" alt="photo">'});
-test("five observation rooms cover all 30 accepted photos exactly once",()=>{
- assert.equal(specimenRooms.length,5);
+test("six observation rooms cover all 37 accepted photos exactly once",()=>{
+ assert.equal(specimenRooms.length,6);
  const ids=specimenRooms.flatMap(r=>r.ids);
- assert.equal(ids.length,30);assert.equal(new Set(ids).size,30);assert.deepEqual([...ids].sort((a,b)=>a-b),specimenIds);
- assert.equal(new Set(specimenRooms.map(r=>r.id)).size,5);
+ assert.equal(ids.length,37);assert.equal(new Set(ids).size,37);assert.deepEqual([...ids].sort((a,b)=>a-b),specimenIds);
+ assert.equal(new Set(specimenRooms.map(r=>r.id)).size,6);
  for(const r of specimenRooms){assert.ok(r.ids.includes(r.cover)&&r.prompt&&r.note&&r.lab);assert.ok(r.ids.every(z=>byZ[z]&&verifiedPhotos[z]));assert.match(r.lab,/^lab\/(spectrum|temperature|density|crystal)$/);}
  const glow=specimenRooms.find(r=>r.id==="glow");assert.ok(glow.ids.every(z=>verifiedPhotos[z].kind==="放電管の写真"));
 });
@@ -39,7 +39,7 @@ test("comparison displays accepted caption, source link and reference labels for
  for(const p of [...specimenPresets,{ids:[]},{ids:[6]},{ids:[1,2]}]){
   const h=specimenComparePage(specimenSelectionKey(p.ids),{photo:z=>'<img data-stub="'+z+'" alt="photo">'});
   assert.deepEqual([...h.matchAll(/data-specimen-plate="(\d+)"/g)].map(x=>Number(x[1])),p.ids);
-  assert.equal((h.match(/data-specimen-pick=/g)||[]).length,30);
+  assert.equal((h.match(/data-specimen-pick=/g)||[]).length,37);
   assert.equal((h.match(/aria-pressed="true"/g)||[]).length,p.ids.length);
   for(const z of p.ids){assert.ok(h.includes(verifiedPhotos[z].caption));assert.ok(h.includes('href="#element/'+z+'"')); }
   assert.match(h,/同じ倍率/);
