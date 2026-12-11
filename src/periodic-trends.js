@@ -12,20 +12,20 @@ export const trendSources={
  ion:"https://pubchem.ncbi.nlm.nih.gov/periodic-table/ionization-energy",
  ionNist:"https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html"
 };
-// Z=1–36. Pyykko & Atsumi (2009), single bond column, pm, as tabulated by LibreTexts.
-export const covalentRadius=Object.freeze(Object.fromEntries([32,46,133,102,85,75,71,63,64,67,155,139,126,116,111,103,99,96,196,171,148,136,134,122,119,116,111,110,112,118,124,121,121,116,114,117].map((v,i)=>[i+1,v])));
-// PubChem Pauling scale, Z=1–36. He, Ne, Ar are blank in this source.
-export const electronegativity=Object.freeze(Object.fromEntries([2.20,null,0.98,1.57,2.04,2.55,3.04,3.44,3.98,null,0.93,1.31,1.61,1.90,2.19,2.58,3.16,null,0.82,1.00,1.36,1.54,1.63,1.66,1.55,1.83,1.88,1.91,1.90,1.65,1.81,2.01,2.18,2.55,2.96,3.00].map((v,i)=>[i+1,v])));
+// Z=1–83. Pyykko & Atsumi (2009), single bond column, pm, as tabulated by LibreTexts.
+export const covalentRadius=Object.freeze(Object.fromEntries([32,46,133,102,85,75,71,63,64,67,155,139,126,116,111,103,99,96,196,171,148,136,134,122,119,116,111,110,112,118,124,121,121,116,114,117,210,185,163,154,147,138,128,125,125,120,128,136,142,140,140,136,133,131,232,196,180,163,176,174,173,172,168,169,168,167,166,165,164,170,162,152,146,137,131,129,122,123,124,133,144,144,151].map((v,i)=>[i+1,v])));
+// PubChem Pauling scale, Z=1–83. He, Ne, Ar, Pm, Eu, Tb, Yb are blank in this source. Entries beyond Bi are deliberately not yet included.
+export const electronegativity=Object.freeze(Object.fromEntries([2.20,null,0.98,1.57,2.04,2.55,3.04,3.44,3.98,null,0.93,1.31,1.61,1.90,2.19,2.58,3.16,null,0.82,1.00,1.36,1.54,1.63,1.66,1.55,1.83,1.88,1.91,1.90,1.65,1.81,2.01,2.18,2.55,2.96,3.00,0.82,0.95,1.22,1.33,1.6,2.16,1.9,2.2,2.28,2.2,1.93,1.69,1.78,1.96,2.05,2.1,2.66,2.6,0.79,0.89,1.1,1.12,1.13,1.14,null,1.17,null,1.2,null,1.22,1.23,1.24,1.25,null,1.27,1.3,1.5,2.36,1.9,2.2,2.2,2.28,2.54,2,1.62,2.33,2.02].map((v,i)=>[i+1,v])));
 // PubChem tabular ionization energies (eV), neutral atoms, rounded source values, Z=1–36.
 export const firstIonization=Object.freeze(Object.fromEntries([13.598,24.587,5.392,9.323,8.298,11.260,14.534,13.618,17.423,21.565,5.139,7.646,5.986,8.152,10.487,10.360,12.968,15.760,4.341,6.113,6.561,6.828,6.746,6.767,7.434,7.902,7.881,7.640,7.726,9.394,5.999,7.900,9.815,9.752,11.814,14.000].map((v,i)=>[i+1,v])));
 export const trendMetrics={
  mass:{label:"標準原子量",unit:"単位なし",max:250,ticks:[0,50,100,150,200,250],note:"CIAAW 2024年簡約標準原子量。標準原子量がない元素は対象外。原子番号順に必ず増えるわけではありません。"},
- radius:{label:"共有結合半径",unit:"pm",max:200,ticks:[0,50,100,150,200],note:"Pyykkö・Atsumiの分子単結合共有結合半径（2009年）。実験値・理論値に基づく当てはめモデル。原子の境界や実際の大きさを直接測った値ではありません。初期収録1〜36番。"},
- en:{label:"電気陰性度",unit:"単位なし",max:4,ticks:[0,1,2,3,4],note:"PubChemのポーリング尺度。結合中の電子を引きつける傾向を相対的に表した値。電子を失う・受け取る能力そのものではありません。初期収録1〜36番、資料の空欄を維持。"},
+ radius:{label:"共有結合半径",unit:"pm",max:250,ticks:[0,50,100,150,200,250],note:"Pyykkö・Atsumiの分子単結合共有結合半径（2009年）。実験値・理論値に基づく当てはめモデル。原子の境界や実際の大きさを直接測った値ではありません。収録1〜83番。"},
+ en:{label:"電気陰性度",unit:"単位なし",max:4,ticks:[0,1,2,3,4],note:"PubChemのポーリング尺度。結合中の電子を引きつける傾向を相対的に表した値。電子を失う・受け取る能力そのものではありません。収録1〜83番。資料にない値は空欄のままです。"},
  ion:{label:"第1イオン化エネルギー",unit:"eV",max:25,ticks:[0,5,10,15,20,25],note:"孤立した基底状態の中性原子から電子1個を取り去るのに必要なエネルギー。PubChemの資料値（eV/原子、初期収録1〜36番）。電気陰性度・電子親和力とは異なる。周期・族の変化には例外があります。"}
 };
 export const trendScopes=[
- ["period2","第2周期"],["period3","第3周期"],["period4","第4周期"],["group1","1族"],["group17","17族"],["first36","1〜36番"],["all","全118元素"]
+ ["period2","第2周期"],["period3","第3周期"],["period4","第4周期"],["period5","第5周期"],["period6","第6周期"],["group1","1族"],["group17","17族"],["first36","1〜36番"],["first83","1〜83番"],["all","全118元素"]
 ];
 export const trendMissions=[
  {id:"size",metric:"radius",scope:"period3",z:11,reference:17,title:"原子の大きさの目安を比べる",prompt:"第3周期の Na と Cl の共有結合半径を比べよう。横方向の変化に注目。"},
@@ -33,7 +33,9 @@ export const trendMissions=[
  {id:"reversal",metric:"mass",scope:"first36",z:19,reference:18,title:"原子量の逆転を探す",prompt:"第3周期の Ar と第4周期の K を比べよう。原子番号が増えても原子量が減る例がある。"},
  {id:"ion-period",metric:"ion",scope:"period2",z:10,reference:3,title:"電子を取り去るには？",prompt:"Li と Ne の第1イオン化エネルギーを比較しよう。同じ第2周期でも値が大きく違う。"},
  {id:"ion-exception",metric:"ion",scope:"period2",z:8,reference:7,title:"周期の傾向の例外を探す",prompt:"N と O を比べよう。右に進むほど第1イオン化エネルギーが必ず増えるわけではない。電子殻の個数だけでは説明できず、副殻や電子間の相互作用も関係する。"},
- {id:"shell-down",metric:"radius",scope:"group1",z:19,reference:11,title:"電子殻と半径の違い",prompt:"Na と K の電子殻と共有結合半径を比べよう。1族の下方向で殻が増える例。水素は1族だがアルカリ金属ではない。"}
+ {id:"shell-down",metric:"radius",scope:"group1",z:19,reference:11,title:"電子殻と半径の違い",prompt:"Na と K の電子殻と共有結合半径を比べよう。1族の下方向で殻が増える例。水素は1族だがアルカリ金属ではない。"},
+ {id:"heavy-radius",metric:"radius",scope:"group1",z:55,reference:37,title:"第5・6周期の半径を比べる",prompt:"Rb と Cs の分子単結合共有結合半径を比べよう。原子の実寸を測った値ではない。"},
+ {id:"halogen",metric:"en",scope:"group17",z:53,reference:9,title:"ハロゲンの電気陰性度",prompt:"F・Cl・Br・I のポーリング電気陰性度を比べよう。収録範囲外の At・Ts は0ではない。"}
 ];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 export function trendValue(z,key){
@@ -44,11 +46,12 @@ export function trendValue(z,key){
  if(key==="ion")return firstIonization[z]??null;
  return null;
 }
+export const trendCoverageLimit={radius:83,en:83,ion:36};
 export function trendStatus(z,key){
  const v=trendValue(z,key);
  if(v!==null)return "収録値";
  if(key==="mass")return "標準原子量なし";
- if(z>36)return "今回の収録範囲外";
+ if(z>(trendCoverageLimit[key]??0))return "今回の収録範囲外";
  return "資料値なし";
 }
 export function trendText(z,key){
@@ -61,9 +64,9 @@ export function trendText(z,key){
 }
 export function trendIds(scope){
  const s=trendScopes.some(([id])=>id===scope)?scope:"period3";
- return elements.filter(e=>s==="all"||s==="first36"&&e.z<=36||s.startsWith("period")&&e.period===Number(s.slice(6))||s.startsWith("group")&&e.group===Number(s.slice(5))).map(e=>e.z);
+ return elements.filter(e=>s==="all"||s==="first36"&&e.z<=36||s==="first83"&&e.z<=83||s.startsWith("period")&&e.period===Number(s.slice(6))||s.startsWith("group")&&e.group===Number(s.slice(5))).map(e=>e.z);
 }
-export function trendState(){return {metric:"radius",scope:"period3",z:11,reference:17,mission:"size"}}
+export function trendState(z){if(Number.isInteger(z)&&Object.hasOwn(byZ,z))return {metric:"radius",scope:"all",z,reference:null,mission:null};return {metric:"radius",scope:"period3",z:11,reference:17,mission:"size"}}
 export function trendAct(s,action,value){
  if(action==="metric"&&Object.hasOwn(trendMetrics,value))return {...s,metric:value,mission:null};
  if(action==="scope"&&trendScopes.some(([id])=>id===value)){const ids=trendIds(value);return {...s,scope:value,z:ids.includes(s.z)?s.z:ids[0],mission:null};}
