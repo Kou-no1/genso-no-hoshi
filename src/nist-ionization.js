@@ -1,4 +1,4 @@
-// NIST ASD v5.12 (2024), neutral spectra I, atomic numbers 1–108, e. V.
+// NIST ASD v5.12 (2024), neutral spectra I, atomic numbers 1–108, eV.
 // Numeric strings and original source markers are preserved; no values inferred for 109–118.
 export const nistIonizationSource=Object.freeze({
  version:"5.12",year:2024,checked:"2026-12-11",
