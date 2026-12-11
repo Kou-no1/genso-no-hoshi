@@ -6,6 +6,7 @@ on:
       - review/master-v27-classroom-test-visual
     paths:
       - assets/specimen-candidates.json
+      - assets/specimen-replacement-candidates.json
       - scripts/prepare_specimen_candidates.py
       - scripts/test_specimen_orientation.py
       - .github/workflows/specimen-candidate-review.yml
@@ -31,5 +32,13 @@ jobs:
         with:
           name: specimen-candidate-review
           path: photo-candidate-review/
+          if-no-files-found: warn
+          retention-days: 14
+      - run: python scripts/prepare_specimen_candidates.py --replacement
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: specimen-replacement-review
+          path: photo-replacement-review/
           if-no-files-found: warn
           retention-days: 14

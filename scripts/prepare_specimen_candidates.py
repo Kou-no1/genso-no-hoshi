@@ -90,22 +90,34 @@ def prepare(c,out):
         thumb=im.copy();thumb.thumbnail((232,172))
     dst=out/f'{c["z"]:03}.webp';dst.write_bytes(data)
     return {**c,**credit,**orientation_meta,"originalURL":info["url"],"originalSHA1":digest,"stagedFile":dst.name,"renderedSize":size,"sha256":hashlib.sha256(data).hexdigest(),"bytes":len(data),"gitBlobSHA1":hashlib.sha1(b"blob "+str(len(data)).encode()+b"\x00"+data).hexdigest(),"status":"staged-pending-visual-review","changes":"EXIF orientation, resize, WebP; original license retained"},thumb
+def validate_replacement(c, accepted):
+    """Do not stage a stale, same-source or non-improving replacement."""
+    current=accepted.get(c["z"])
+    if current is None:raise ValueError("Replacement requires an accepted photo")
+    expected=c["expectedCurrent"]
+    if expected!={"sha256":current["sha256"],"sourcePage":current["page"],"renderedSize":current["renderedSize"]}:raise ValueError("Accepted photo changed; review again")
+    if c["page"]==current["page"]:raise ValueError("Replacement source is unchanged")
+    if min(c["originalSize"])<=min(current["renderedSize"]):raise ValueError("No resolution improvement")
+    return current
+
 def main():
-    parser=argparse.ArgumentParser();parser.add_argument("--output",default="photo-candidate-review");args=parser.parse_args()
-    out=(ROOT/args.output).resolve()
+    parser=argparse.ArgumentParser();parser.add_argument("--output");parser.add_argument("--replacement",action="store_true");args=parser.parse_args()
+    out=(ROOT/(args.output or ("photo-replacement-review" if args.replacement else "photo-candidate-review"))).resolve()
     if out==ROOT or out in (ROOT/"assets").parents or out==ROOT/"assets" or ROOT/"assets" in out.parents or ROOT/"src" in out.parents or out==ROOT/"src":raise ValueError("Review output must not be a runtime directory")
     out.mkdir(parents=True,exist_ok=True)
-    candidates=json.loads((ROOT/"assets/specimen-candidates.json").read_text(encoding="utf-8"))
-    accepted={p["z"] for p in json.loads((ROOT/"assets/specimens/manifest.json").read_text(encoding="utf-8"))}
+    catalog="specimen-replacement-candidates.json" if args.replacement else "specimen-candidates.json"
+    candidates=json.loads((ROOT/"assets"/catalog).read_text(encoding="utf-8"))
+    accepted={p["z"]:p for p in json.loads((ROOT/"assets/specimens/manifest.json").read_text(encoding="utf-8"))}
     records=[];failed=[];thumbs=[]
     for c in candidates:
-        if c["z"] in accepted or c["status"].startswith("held-"):continue
+        if c["status"].startswith("held-") or (not args.replacement and c["z"] in accepted):continue
         try:
+            if args.replacement:validate_replacement(c,accepted)
             r,im=prepare(c,out);records.append(r);thumbs.append((r,im));print("STAGED",c["z"],r["renderedSize"],r["bytes"],flush=True);print("STAGED_METADATA",json.dumps({k:r[k] for k in ("z","file","artist","license","licenseName","attribution","originalURL","originalSHA1","originalSize","rawSize","orientedSize","exifOrientation","renderedSize","sha256","gitBlobSHA1","bytes")},ensure_ascii=False),flush=True)
         except Exception as e:
             failed.append({"z":c["z"],"reason":str(e)});print("HELD",c["z"],str(e),flush=True)
         time.sleep(1)
-    (out/"report.json").write_text(json.dumps({"staged":records,"held":failed,"acceptedNew":0},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    (out/"report.json").write_text(json.dumps({"staged":records,"held":failed,"acceptedNew":0,"mode":"replacement" if args.replacement else "new","acceptedReplacements":0},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     if thumbs:
         sheet=Image.new("RGB",(768,((len(thumbs)+2)//3)*215),"#f2f4f6");draw=ImageDraw.Draw(sheet);font=ImageFont.load_default()
         for i,(r,im) in enumerate(thumbs):

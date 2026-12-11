@@ -1,7 +1,7 @@
 """Offline regression checks for image dimension and EXIF validation."""
 import unittest, io
 from PIL import Image
-from prepare_specimen_candidates import normalize_image
+from prepare_specimen_candidates import normalize_image, validate_replacement
 class OrientationTest(unittest.TestCase):
     def img(self,size=(800,600),orientation=1):
         im=Image.new("RGB",size)
@@ -31,4 +31,22 @@ class OrientationTest(unittest.TestCase):
     def test_reject_invalid_orientation(self):
         with self.assertRaisesRegex(ValueError,"Invalid EXIF"):
             normalize_image(self.img(orientation=9),[800,600])
+class ReplacementTest(unittest.TestCase):
+    def setUp(self):
+        self.current={"sha256":"a"*64,"page":"old","renderedSize":[600,700]}
+        self.accepted={25:self.current}
+        self.c={"z":25,"page":"new","originalSize":[3000,2500],"expectedCurrent":{"sha256":"a"*64,"sourcePage":"old","renderedSize":[600,700]}}
+    def test_valid(self):
+        self.assertEqual(validate_replacement(self.c,self.accepted),self.current)
+    def test_stale(self):
+        self.c["expectedCurrent"]["sha256"]="b"*64
+        with self.assertRaisesRegex(ValueError,"changed"):validate_replacement(self.c,self.accepted)
+    def test_missing(self):
+        with self.assertRaisesRegex(ValueError,"accepted photo"):validate_replacement(self.c,{})
+    def test_same_source(self):
+        self.c["page"]="old"
+        with self.assertRaisesRegex(ValueError,"unchanged"):validate_replacement(self.c,self.accepted)
+    def test_non_improving(self):
+        self.c["originalSize"]=[2000,600]
+        with self.assertRaisesRegex(ValueError,"improvement"):validate_replacement(self.c,self.accepted)
 if __name__=="__main__":unittest.main()

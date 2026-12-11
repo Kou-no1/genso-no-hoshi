@@ -1,0 +1,98 @@
+[
+  {
+    "z": 25,
+    "file": "Manganese (Element - 25) 1.jpg",
+    "credit": "James St. John",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "licenseName": "CC BY 2.0",
+    "caption": "マンガンの高精細展示写真候補",
+    "originalSize": [
+      3037,
+      2634
+    ],
+    "page": "https://commons.wikimedia.org/wiki/File:Manganese_(Element_-_25)_1.jpg",
+    "note": "原資料の元素名と標本の種類・展示ラベルを目視で照合する。ラベルの値や写真の色から純度・物性を断定しない。",
+    "checked": "2026-12-12",
+    "status": "source-checked-pending-image-review",
+    "expectedCurrent": {
+      "sha256": "d124178032c2db8a6e19e0b1ed276ef8b375051c7803bdb54531a2c3868f5e6e",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Manganese_element.jpg",
+      "renderedSize": [
+        667,
+        500
+      ]
+    }
+  },
+  {
+    "z": 56,
+    "file": "Barium (Element - 56) 1.jpg",
+    "credit": "James St. John",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "licenseName": "CC BY 2.0",
+    "caption": "バリウムの高精細展示写真候補",
+    "originalSize": [
+      3322,
+      2798
+    ],
+    "page": "https://commons.wikimedia.org/wiki/File:Barium_(Element_-_56)_1.jpg",
+    "note": "原資料の元素名と標本の種類・展示ラベルを目視で照合する。ラベルの値や写真の色から純度・物性を断定しない。 実物の取り扱いは行わない。",
+    "checked": "2026-12-12",
+    "status": "source-checked-pending-image-review",
+    "expectedCurrent": {
+      "sha256": "8b31f554d9b9f7eed2af7e2bca287321ca8bc4549d28843e34375028aad558d1",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Barium.jpg",
+      "renderedSize": [
+        600,
+        700
+      ]
+    }
+  },
+  {
+    "z": 57,
+    "file": "Lanthanum (Element - 57) 1.jpg",
+    "credit": "James St. John",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "licenseName": "CC BY 2.0",
+    "caption": "ランタンの高精細展示写真候補",
+    "originalSize": [
+      3282,
+      2711
+    ],
+    "page": "https://commons.wikimedia.org/wiki/File:Lanthanum_(Element_-_57)_1.jpg",
+    "note": "原資料の元素名と標本の種類・展示ラベルを目視で照合する。ラベルの値や写真の色から純度・物性を断定しない。",
+    "checked": "2026-12-12",
+    "status": "source-checked-pending-image-review",
+    "expectedCurrent": {
+      "sha256": "8c4d788f036851d226f15e49f6d0b379d955a8078b67b1d208e9b920d01e4e64",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Lanthanum.jpg",
+      "renderedSize": [
+        672,
+        672
+      ]
+    }
+  },
+  {
+    "z": 60,
+    "file": "Neodymium (Element - 60) 1.jpg",
+    "credit": "James St. John",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "licenseName": "CC BY 2.0",
+    "caption": "ネオジムの高精細展示写真候補",
+    "originalSize": [
+      2950,
+      2497
+    ],
+    "page": "https://commons.wikimedia.org/wiki/File:Neodymium_(Element_-_60)_1.jpg",
+    "note": "原資料の元素名と標本の種類・展示ラベルを目視で照合する。ラベルの値や写真の色から純度・物性を断定しない。 単体と磁石材料を区別する。",
+    "checked": "2026-12-12",
+    "status": "source-checked-pending-image-review",
+    "expectedCurrent": {
+      "sha256": "109696894fb7b18896042961e05ab28c6ee2397f05312b1a99d676279188f0ed",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Neodymium.jpg",
+      "renderedSize": [
+        500,
+        667
+      ]
+    }
+  }
+]
