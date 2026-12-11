@@ -104,15 +104,15 @@ export const specimenCandidates=Object.freeze([
     "credit": "Choij",
     "license": "https://creativecommons.org/publicdomain/mark/1.0/",
     "licenseName": "Public domain",
-    "caption": "ヒ素の単体の金属状標本（原資料ではインゴット）",
+    "caption": "容器と袋入りのヒ素標本（写真資料で観察する）",
     "originalSize": [
       1283,
       1622
     ],
     "page": "https://commons.wikimedia.org/wiki/File:Arsenic.jpg",
-    "note": "有害なため写真資料での観察のみ。純度は原資料の説明であり写真から判定しない。",
+    "note": "有害なため写真資料での観察のみ。純度は原資料の説明であり写真から判定しない。 容器と袋に入った標本の両方が写る。写真から純度は認定しない。 画像取得・寸法・SHA-256・目視審査済み。",
     "checked": "2026-12-11",
-    "status": "source-checked-pending-image-review"
+    "status": "accepted-visual"
   },
   {
     "z": 34,
@@ -126,9 +126,9 @@ export const specimenCandidates=Object.freeze([
       1657
     ],
     "page": "https://commons.wikimedia.org/wiki/File:Selenium_(powder_form).jpg",
-    "note": "粉末の見え方を全同素体の固有色とみなさない。原資料の純度表記を目視で認定しない。",
+    "note": "粉末の見え方を全同素体の固有色とみなさない。原資料の純度表記を目視で認定しない。 粉末状標本。色をセレンの全同素体に一般化しない。 画像取得・寸法・SHA-256・目視審査済み。",
     "checked": "2026-12-11",
-    "status": "source-checked-pending-image-review"
+    "status": "accepted-visual"
   },
   {
     "z": 35,
@@ -174,9 +174,9 @@ export const specimenCandidates=Object.freeze([
       1561
     ],
     "page": "https://commons.wikimedia.org/wiki/File:Rubidium.jpg",
-    "note": "撮影時の保護条件を示す。反応性が高いため実物の取り扱い・採集は行わない。",
+    "note": "撮影時の保護条件を示す。反応性が高いため実物の取り扱い・採集は行わない。 容器の占める面積が大きく、金属標本が小さく暗く見える。高視認性の代替資料を探す。 画像取得・寸法・SHA-256・目視審査済み。",
     "checked": "2026-12-11",
-    "status": "source-checked-pending-image-review"
+    "status": "held-visual-quality"
   },
   {
     "z": 38,
@@ -440,15 +440,15 @@ export const specimenCandidates=Object.freeze([
     "credit": "Dnn87",
     "license": "https://creativecommons.org/licenses/by-sa/3.0/",
     "licenseName": "CC BY-SA 3.0",
-    "caption": "セシウム金属の標本（原資料の説明）",
+    "caption": "密閉ガラス管中のセシウム金属標本",
     "originalSize": [
       4000,
       3000
     ],
     "page": "https://commons.wikimedia.org/wiki/File:Cesium.jpg",
-    "note": "写真だけで温度・相・保護気体を判定しない。実物の取り扱いを求めない。",
+    "note": "写真だけで温度・相・保護気体を判定しない。実物の取り扱いを求めない。 密閉管中の金属標本。温度・状態は写真だけでは断定しない。 画像取得・寸法・SHA-256・目視審査済み。",
     "checked": "2026-12-11",
-    "status": "source-checked-pending-image-review"
+    "status": "accepted-visual"
   },
   {
     "z": 56,
@@ -462,9 +462,9 @@ export const specimenCandidates=Object.freeze([
       700
     ],
     "page": "https://commons.wikimedia.org/wiki/File:Barium.jpg",
-    "note": "低解像度のため元寸法を明示。拡大生成はせず、高精細代替も探す。単体と硫酸バリウムなどの化合物を区別。",
+    "note": "低解像度のため元寸法を明示。拡大生成はせず、高精細代替も探す。単体と硫酸バリウムなどの化合物を区別。 保管容器越しに標本が見える。元画像600×700pxを明示し、拡大生成しない。 画像取得・寸法・SHA-256・目視審査済み。",
     "checked": "2026-12-11",
-    "status": "source-checked-pending-image-review"
+    "status": "accepted-visual"
   },
   {
     "z": 57,
@@ -504,15 +504,15 @@ export const specimenCandidates=Object.freeze([
     "credit": "Jurii",
     "license": "https://creativecommons.org/licenses/by/3.0/",
     "licenseName": "CC BY 3.0",
-    "caption": "アルゴン中のプラセオジム金属片",
+    "caption": "プラセオジムの金属片（原資料ではアルゴン中）",
     "originalSize": [
       848,
       848
     ],
     "page": "https://commons.wikimedia.org/wiki/File:Praseodymium.jpg",
-    "note": "原資料の保護気体の説明を保持。写真から純度・表面状態を断定しない。",
+    "note": "原資料の保護気体の説明を保持。写真から純度・表面状態を断定しない。 金属片の表面が見える。保護気体は原資料の説明であり目視判定しない。 画像取得・寸法・SHA-256・目視審査済み。",
     "checked": "2026-12-11",
-    "status": "source-checked-pending-image-review"
+    "status": "accepted-visual"
   },
   {
     "z": 60,
@@ -542,9 +542,9 @@ export const specimenCandidates=Object.freeze([
       1461
     ],
     "page": "https://commons.wikimedia.org/wiki/File:Samarium.jpg",
-    "note": "サマリウムを含む磁石材料と単体標本を区別する。",
+    "note": "サマリウムを含む磁石材料と単体標本を区別する。 着色容器越しに金属塊の形や表面が明瞭に見えない。代替資料を探す。 画像取得・寸法・SHA-256・目視審査済み。",
     "checked": "2026-12-11",
-    "status": "source-checked-pending-image-review"
+    "status": "held-visual-quality"
   },
   {
     "z": 72,
@@ -552,15 +552,15 @@ export const specimenCandidates=Object.freeze([
     "credit": "Choij",
     "license": "https://creativecommons.org/publicdomain/mark/1.0/",
     "licenseName": "Public domain",
-    "caption": "ハフニウム金属の標本",
+    "caption": "Hfと記された容器入りハフニウム標本",
     "originalSize": [
       768,
       1024
     ],
     "page": "https://commons.wikimedia.org/wiki/File:Hafnium.jpg",
-    "note": "原資料は金属標本と記載。表面の状態や純度は目視で判定しない。",
+    "note": "原資料は金属標本と記載。表面の状態や純度は目視で判定しない。 Hfと記された容器内に標本が見える。ラベルと写真の観察結果を区別する。 画像取得・寸法・SHA-256・目視審査済み。",
     "checked": "2026-12-11",
-    "status": "source-checked-pending-image-review"
+    "status": "accepted-visual"
   },
   {
     "z": 73,
@@ -600,15 +600,15 @@ export const specimenCandidates=Object.freeze([
     "credit": "Greenhorn1",
     "license": "https://creativecommons.org/publicdomain/mark/1.0/",
     "licenseName": "Public domain",
-    "caption": "イリジウムの円盤状金属標本（元画像728×697px）",
+    "caption": "円盤状のイリジウム標本（元画像728×697px）",
     "originalSize": [
       728,
       697
     ],
     "page": "https://commons.wikimedia.org/wiki/File:Iridium.jpg",
-    "note": "原資料は溶融して成形した標本。低解像度を明示し、形を単体固有の形とみなさない。",
+    "note": "原資料は溶融して成形した標本。低解像度を明示し、形を単体固有の形とみなさない。 円盤状の金属標本。元画像728×697pxを明示し、光沢や形を一般化しない。 画像取得・寸法・SHA-256・目視審査済み。",
     "checked": "2026-12-11",
-    "status": "source-checked-pending-image-review"
+    "status": "accepted-visual"
   },
   {
     "z": 78,

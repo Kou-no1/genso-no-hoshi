@@ -893,6 +893,86 @@
     "reviewStatus": "accepted-visual"
   },
   {
+    "z": 33,
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Arsenic.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Arsenic.jpg",
+    "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "credit": "Choij",
+    "sourceTitle": "Arsenic.jpg",
+    "caption": "容器と袋入りのヒ素標本（写真資料で観察する）",
+    "kind": "容器入り標本の写真",
+    "local": "./assets/specimens/033.webp",
+    "verifiedCredit": "Choij",
+    "verifiedLicense": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "verifiedLicenseName": "Public domain",
+    "verifiedAttribution": "",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Arsenic.jpg",
+    "originalSize": [
+      1283,
+      1622
+    ],
+    "rawSize": [
+      1283,
+      1622
+    ],
+    "orientedSize": [
+      1283,
+      1622
+    ],
+    "exifOrientation": 1,
+    "renderedSize": [
+      1283,
+      1622
+    ],
+    "sha256": "a207e39380319128e247be1b421611a7cdc67c27e814f1f796dae38e1fad7062",
+    "bytes": 178120,
+    "changes": "EXIF orientation, resize, WebP encoding; same license as original",
+    "originalSHA1": "a2caa9186cee4b0cab1714346efa8902d3f21147",
+    "reviewed": "2026-12-11",
+    "reviewArtifact": 16507703512,
+    "reviewStatus": "accepted-visual"
+  },
+  {
+    "z": 34,
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Selenium_%28powder_form%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Selenium_(powder_form).jpg",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "credit": "Leiem",
+    "sourceTitle": "Selenium (powder form).jpg",
+    "caption": "粉末状のセレン標本",
+    "kind": "標本写真",
+    "local": "./assets/specimens/034.webp",
+    "verifiedCredit": "Leiem",
+    "verifiedLicense": "https://creativecommons.org/licenses/by/4.0/",
+    "verifiedLicenseName": "CC BY 4.0",
+    "verifiedAttribution": "",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Selenium_(powder_form).jpg",
+    "originalSize": [
+      1830,
+      1657
+    ],
+    "rawSize": [
+      1830,
+      1657
+    ],
+    "orientedSize": [
+      1830,
+      1657
+    ],
+    "exifOrientation": 1,
+    "renderedSize": [
+      1800,
+      1630
+    ],
+    "sha256": "5eecc4563da5c33da654ae1f1b3e32037526c4eab45ba9d647703f9dd8c63815",
+    "bytes": 332656,
+    "changes": "EXIF orientation, resize, WebP encoding; same license as original",
+    "originalSHA1": "4688997cc8ec209a3f9b550bd4deb20dc3a2c314",
+    "reviewed": "2026-12-11",
+    "reviewArtifact": 16507703512,
+    "reviewStatus": "accepted-visual"
+  },
+  {
     "z": 35,
     "url": "https://upload.wikimedia.org/wikipedia/commons/8/87/Bromine-ampoule.jpg",
     "page": "https://commons.wikimedia.org/wiki/File:Bromine-ampoule.jpg",
@@ -1470,6 +1550,86 @@
     "reviewStatus": "accepted-visual"
   },
   {
+    "z": 55,
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Cesium.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Cesium.jpg",
+    "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "credit": "Dnn87",
+    "sourceTitle": "Cesium.jpg",
+    "caption": "密閉ガラス管中のセシウム金属標本",
+    "kind": "密閉標本の写真",
+    "local": "./assets/specimens/055.webp",
+    "verifiedCredit": "Dnn87",
+    "verifiedLicense": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "verifiedLicenseName": "CC BY-SA 3.0",
+    "verifiedAttribution": "",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Cesium.jpg",
+    "originalSize": [
+      4000,
+      3000
+    ],
+    "rawSize": [
+      4000,
+      3000
+    ],
+    "orientedSize": [
+      4000,
+      3000
+    ],
+    "exifOrientation": 1,
+    "renderedSize": [
+      1800,
+      1350
+    ],
+    "sha256": "d5cb2973003f5d2916024c3d1a365f196f625753b38cb589c34fff800fd440ba",
+    "bytes": 169190,
+    "changes": "EXIF orientation, resize, WebP encoding; same license as original",
+    "originalSHA1": "14f289d861039c1a19204a386c0fb786715ec412",
+    "reviewed": "2026-12-11",
+    "reviewArtifact": 16507703512,
+    "reviewStatus": "accepted-visual"
+  },
+  {
+    "z": 56,
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Barium.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Barium.jpg",
+    "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "credit": "Wilco Oelen",
+    "sourceTitle": "Barium.jpg",
+    "caption": "鉱油中のバリウム金属（元画像600×700px）",
+    "kind": "容器入り標本の写真",
+    "local": "./assets/specimens/056.webp",
+    "verifiedCredit": "Wilco Oelen",
+    "verifiedLicense": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "verifiedLicenseName": "CC BY-SA 3.0",
+    "verifiedAttribution": "",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Barium.jpg",
+    "originalSize": [
+      600,
+      700
+    ],
+    "rawSize": [
+      600,
+      700
+    ],
+    "orientedSize": [
+      600,
+      700
+    ],
+    "exifOrientation": 1,
+    "renderedSize": [
+      600,
+      700
+    ],
+    "sha256": "8b31f554d9b9f7eed2af7e2bca287321ca8bc4549d28843e34375028aad558d1",
+    "bytes": 43860,
+    "changes": "EXIF orientation, resize, WebP encoding; same license as original",
+    "originalSHA1": "2a9a855a8e087ceb92f73acf921c5b58e12f5a06",
+    "reviewed": "2026-12-11",
+    "reviewArtifact": 16507703512,
+    "reviewStatus": "accepted-visual"
+  },
+  {
     "z": 57,
     "url": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Lanthanum.jpg",
     "page": "https://commons.wikimedia.org/wiki/File:Lanthanum.jpg",
@@ -1550,6 +1710,46 @@
     "reviewStatus": "accepted-visual"
   },
   {
+    "z": 59,
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Praseodymium.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Praseodymium.jpg",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "credit": "Jurii",
+    "sourceTitle": "Praseodymium.jpg",
+    "caption": "プラセオジムの金属片（原資料ではアルゴン中）",
+    "kind": "標本写真",
+    "local": "./assets/specimens/059.webp",
+    "verifiedCredit": "Jurii",
+    "verifiedLicense": "https://creativecommons.org/licenses/by/3.0/",
+    "verifiedLicenseName": "CC BY 3.0",
+    "verifiedAttribution": "",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Praseodymium.jpg",
+    "originalSize": [
+      848,
+      848
+    ],
+    "rawSize": [
+      848,
+      848
+    ],
+    "orientedSize": [
+      848,
+      848
+    ],
+    "exifOrientation": 1,
+    "renderedSize": [
+      848,
+      848
+    ],
+    "sha256": "6815657aa36f5650dcbd89675fee54c3df71dd483d81744da8bcdb3789cd7b97",
+    "bytes": 82376,
+    "changes": "EXIF orientation, resize, WebP encoding; same license as original",
+    "originalSHA1": "1199c6fc5c2ea51443c8fc262dd3f7239ac19971",
+    "reviewed": "2026-12-11",
+    "reviewArtifact": 16507703512,
+    "reviewStatus": "accepted-visual"
+  },
+  {
     "z": 60,
     "url": "https://upload.wikimedia.org/wikipedia/commons/8/85/Neodymium.jpg",
     "page": "https://commons.wikimedia.org/wiki/File:Neodymium.jpg",
@@ -1587,6 +1787,46 @@
     "originalSHA1": "4378dd4638c1de0f851797678ea6a5ed92400798",
     "reviewed": "2026-12-11",
     "reviewArtifact": 16504294530,
+    "reviewStatus": "accepted-visual"
+  },
+  {
+    "z": 72,
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/19/Hafnium.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Hafnium.jpg",
+    "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "credit": "Choij",
+    "sourceTitle": "Hafnium.jpg",
+    "caption": "Hfと記された容器入りハフニウム標本",
+    "kind": "容器入り標本の写真",
+    "local": "./assets/specimens/072.webp",
+    "verifiedCredit": "Choij",
+    "verifiedLicense": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "verifiedLicenseName": "Public domain",
+    "verifiedAttribution": "",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Hafnium.jpg",
+    "originalSize": [
+      768,
+      1024
+    ],
+    "rawSize": [
+      768,
+      1024
+    ],
+    "orientedSize": [
+      768,
+      1024
+    ],
+    "exifOrientation": 1,
+    "renderedSize": [
+      768,
+      1024
+    ],
+    "sha256": "95bfd0f49a8dc249f3002a9f865fdc3072cd7eed2610993300c7fecd42d28be2",
+    "bytes": 33840,
+    "changes": "EXIF orientation, resize, WebP encoding; same license as original",
+    "originalSHA1": "705f5dab85cc40c3ac879f7cc0bbaba0c1586a6a",
+    "reviewed": "2026-12-11",
+    "reviewArtifact": 16507703512,
     "reviewStatus": "accepted-visual"
   },
   {
@@ -1649,6 +1889,46 @@
     "originalSHA1": "7387bfed312b744569aa17aa43d237fbb2e9c863",
     "reviewed": "2026-12-11",
     "reviewArtifact": 16498768441,
+    "reviewStatus": "accepted-visual"
+  },
+  {
+    "z": 77,
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Iridium.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Iridium.jpg",
+    "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "credit": "Greenhorn1",
+    "sourceTitle": "Iridium.jpg",
+    "caption": "円盤状のイリジウム標本（元画像728×697px）",
+    "kind": "標本写真",
+    "local": "./assets/specimens/077.webp",
+    "verifiedCredit": "Greenhorn1",
+    "verifiedLicense": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "verifiedLicenseName": "Public domain",
+    "verifiedAttribution": "",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Iridium.jpg",
+    "originalSize": [
+      728,
+      697
+    ],
+    "rawSize": [
+      728,
+      697
+    ],
+    "orientedSize": [
+      728,
+      697
+    ],
+    "exifOrientation": 1,
+    "renderedSize": [
+      728,
+      697
+    ],
+    "sha256": "7375ef99353e2a083353e37ee861a5ee8522ae54abd7c5283707f5f011305655",
+    "bytes": 125752,
+    "changes": "EXIF orientation, resize, WebP encoding; same license as original",
+    "originalSHA1": "be63734c4377edd091e6ba3d6b7057365b1ea4c5",
+    "reviewed": "2026-12-11",
+    "reviewArtifact": 16507703512,
     "reviewStatus": "accepted-visual"
   },
   {

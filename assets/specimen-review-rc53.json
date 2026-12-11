@@ -1,0 +1,315 @@
+{
+  "checked": "2026-12-11",
+  "sourceRun": 48758733207,
+  "sourceArtifact": 16507703512,
+  "sourceDigest": "sha256:878f2726265de0fea7a77cd29aa49039cd1a552e592dc808da79cd8ab32e1dd4",
+  "transferRun": 48778904097,
+  "decisions": [
+    {
+      "z": 33,
+      "bytes": 178120,
+      "sha256": "a207e39380319128e247be1b421611a7cdc67c27e814f1f796dae38e1fad7062",
+      "gitsha": "1d3fb5a5af37755fae7611849cba6a1a68c0a4ba",
+      "originalSHA1": "a2caa9186cee4b0cab1714346efa8902d3f21147",
+      "source": "https://commons.wikimedia.org/wiki/File:Arsenic.jpg",
+      "originalURL": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Arsenic.jpg",
+      "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "licenseName": "Public domain",
+      "credit": "Choij",
+      "artistMetadata": "Choij ( talk )",
+      "attribution": "",
+      "rawSize": [
+        1283,
+        1622
+      ],
+      "orientedSize": [
+        1283,
+        1622
+      ],
+      "exifOrientation": 1,
+      "originalSize": [
+        1283,
+        1622
+      ],
+      "renderedSize": [
+        1283,
+        1622
+      ],
+      "decision": "accepted-visual",
+      "reason": "容器と袋に入った標本の両方が写る。写真から純度は認定しない。",
+      "artifact": 16507703512
+    },
+    {
+      "z": 34,
+      "bytes": 332656,
+      "sha256": "5eecc4563da5c33da654ae1f1b3e32037526c4eab45ba9d647703f9dd8c63815",
+      "gitsha": "1c9051e452ac93cda6a92192336aec453c0a7f0c",
+      "originalSHA1": "4688997cc8ec209a3f9b550bd4deb20dc3a2c314",
+      "source": "https://commons.wikimedia.org/wiki/File:Selenium_(powder_form).jpg",
+      "originalURL": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Selenium_%28powder_form%29.jpg",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "licenseName": "CC BY 4.0",
+      "credit": "Leiem",
+      "artistMetadata": "Leiem",
+      "attribution": "",
+      "rawSize": [
+        1830,
+        1657
+      ],
+      "orientedSize": [
+        1830,
+        1657
+      ],
+      "exifOrientation": 1,
+      "originalSize": [
+        1830,
+        1657
+      ],
+      "renderedSize": [
+        1800,
+        1630
+      ],
+      "decision": "accepted-visual",
+      "reason": "粉末状標本。色をセレンの全同素体に一般化しない。",
+      "artifact": 16507703512
+    },
+    {
+      "z": 37,
+      "bytes": 120858,
+      "sha256": "b877bb4245d89f8d1a4b53c749f134352d2b94f55b973ae81d035fe87c5734f6",
+      "gitsha": "866c898de4795cda7e0ffca6978d39d10432c974",
+      "originalSHA1": "ae7be777017e20c4dcb12d1fa1eb9aff87ba7424",
+      "source": "https://commons.wikimedia.org/wiki/File:Rubidium.jpg",
+      "originalURL": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Rubidium.jpg",
+      "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "licenseName": "Public domain",
+      "credit": "Choij",
+      "artistMetadata": "Choij ( talk )",
+      "attribution": "",
+      "rawSize": [
+        1419,
+        1561
+      ],
+      "orientedSize": [
+        1419,
+        1561
+      ],
+      "exifOrientation": 1,
+      "originalSize": [
+        1419,
+        1561
+      ],
+      "renderedSize": [
+        1419,
+        1561
+      ],
+      "decision": "held-visual-quality",
+      "reason": "容器の占める面積が大きく、金属標本が小さく暗く見える。高視認性の代替資料を探す。",
+      "artifact": 16507703512
+    },
+    {
+      "z": 55,
+      "bytes": 169190,
+      "sha256": "d5cb2973003f5d2916024c3d1a365f196f625753b38cb589c34fff800fd440ba",
+      "gitsha": "adfaf7e20cb72cc04a7fcea715b4a81596ae14f2",
+      "originalSHA1": "14f289d861039c1a19204a386c0fb786715ec412",
+      "source": "https://commons.wikimedia.org/wiki/File:Cesium.jpg",
+      "originalURL": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Cesium.jpg",
+      "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "licenseName": "CC BY-SA 3.0",
+      "credit": "Dnn87",
+      "artistMetadata": "Dnn87 Contact email: Dnn87 yahoo.dk",
+      "attribution": "",
+      "rawSize": [
+        4000,
+        3000
+      ],
+      "orientedSize": [
+        4000,
+        3000
+      ],
+      "exifOrientation": 1,
+      "originalSize": [
+        4000,
+        3000
+      ],
+      "renderedSize": [
+        1800,
+        1350
+      ],
+      "decision": "accepted-visual",
+      "reason": "密閉管中の金属標本。温度・状態は写真だけでは断定しない。",
+      "artifact": 16507703512
+    },
+    {
+      "z": 56,
+      "bytes": 43860,
+      "sha256": "8b31f554d9b9f7eed2af7e2bca287321ca8bc4549d28843e34375028aad558d1",
+      "gitsha": "7435dab933e55e6318bdcbcbc5d4851d291ad859",
+      "originalSHA1": "2a9a855a8e087ceb92f73acf921c5b58e12f5a06",
+      "source": "https://commons.wikimedia.org/wiki/File:Barium.jpg",
+      "originalURL": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Barium.jpg",
+      "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "licenseName": "CC BY-SA 3.0",
+      "credit": "Wilco Oelen",
+      "artistMetadata": "Wilco Oelen",
+      "attribution": "",
+      "rawSize": [
+        600,
+        700
+      ],
+      "orientedSize": [
+        600,
+        700
+      ],
+      "exifOrientation": 1,
+      "originalSize": [
+        600,
+        700
+      ],
+      "renderedSize": [
+        600,
+        700
+      ],
+      "decision": "accepted-visual",
+      "reason": "保管容器越しに標本が見える。元画像600×700pxを明示し、拡大生成しない。",
+      "artifact": 16507703512
+    },
+    {
+      "z": 59,
+      "bytes": 82376,
+      "sha256": "6815657aa36f5650dcbd89675fee54c3df71dd483d81744da8bcdb3789cd7b97",
+      "gitsha": "e5dd0566aa901af2b73308b1402558ae2579c147",
+      "originalSHA1": "1199c6fc5c2ea51443c8fc262dd3f7239ac19971",
+      "source": "https://commons.wikimedia.org/wiki/File:Praseodymium.jpg",
+      "originalURL": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Praseodymium.jpg",
+      "license": "https://creativecommons.org/licenses/by/3.0/",
+      "licenseName": "CC BY 3.0",
+      "credit": "Jurii",
+      "artistMetadata": "Jurii",
+      "attribution": "",
+      "rawSize": [
+        848,
+        848
+      ],
+      "orientedSize": [
+        848,
+        848
+      ],
+      "exifOrientation": 1,
+      "originalSize": [
+        848,
+        848
+      ],
+      "renderedSize": [
+        848,
+        848
+      ],
+      "decision": "accepted-visual",
+      "reason": "金属片の表面が見える。保護気体は原資料の説明であり目視判定しない。",
+      "artifact": 16507703512
+    },
+    {
+      "z": 62,
+      "bytes": 130732,
+      "sha256": "e57068f881c7d22f83100580eec188cc707b29a19daa61567666ec2b585a1e94",
+      "gitsha": "6ff5be3708882578176aab1a8acdd8b2e33a000c",
+      "originalSHA1": "42212cc4cfd24dbbfe4298b2d3df05e12fdc5502",
+      "source": "https://commons.wikimedia.org/wiki/File:Samarium.jpg",
+      "originalURL": "https://upload.wikimedia.org/wikipedia/commons/5/51/Samarium.jpg",
+      "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "licenseName": "Public domain",
+      "credit": "Choij",
+      "artistMetadata": "Choij ( talk )",
+      "attribution": "",
+      "rawSize": [
+        1178,
+        1461
+      ],
+      "orientedSize": [
+        1178,
+        1461
+      ],
+      "exifOrientation": 1,
+      "originalSize": [
+        1178,
+        1461
+      ],
+      "renderedSize": [
+        1178,
+        1461
+      ],
+      "decision": "held-visual-quality",
+      "reason": "着色容器越しに金属塊の形や表面が明瞭に見えない。代替資料を探す。",
+      "artifact": 16507703512
+    },
+    {
+      "z": 72,
+      "bytes": 33840,
+      "sha256": "95bfd0f49a8dc249f3002a9f865fdc3072cd7eed2610993300c7fecd42d28be2",
+      "gitsha": "2c6a0156ae49f386f5d66b5414c49cd5765d4239",
+      "originalSHA1": "705f5dab85cc40c3ac879f7cc0bbaba0c1586a6a",
+      "source": "https://commons.wikimedia.org/wiki/File:Hafnium.jpg",
+      "originalURL": "https://upload.wikimedia.org/wikipedia/commons/1/19/Hafnium.jpg",
+      "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "licenseName": "Public domain",
+      "credit": "Choij",
+      "artistMetadata": "Choij ( talk )",
+      "attribution": "",
+      "rawSize": [
+        768,
+        1024
+      ],
+      "orientedSize": [
+        768,
+        1024
+      ],
+      "exifOrientation": 1,
+      "originalSize": [
+        768,
+        1024
+      ],
+      "renderedSize": [
+        768,
+        1024
+      ],
+      "decision": "accepted-visual",
+      "reason": "Hfと記された容器内に標本が見える。ラベルと写真の観察結果を区別する。",
+      "artifact": 16507703512
+    },
+    {
+      "z": 77,
+      "bytes": 125752,
+      "sha256": "7375ef99353e2a083353e37ee861a5ee8522ae54abd7c5283707f5f011305655",
+      "gitsha": "dedb63bb9706d286eb206e9b2fe422b07c07d765",
+      "originalSHA1": "be63734c4377edd091e6ba3d6b7057365b1ea4c5",
+      "source": "https://commons.wikimedia.org/wiki/File:Iridium.jpg",
+      "originalURL": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Iridium.jpg",
+      "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "licenseName": "Public domain",
+      "credit": "Greenhorn1",
+      "artistMetadata": "Greenhorn1",
+      "attribution": "",
+      "rawSize": [
+        728,
+        697
+      ],
+      "orientedSize": [
+        728,
+        697
+      ],
+      "exifOrientation": 1,
+      "originalSize": [
+        728,
+        697
+      ],
+      "renderedSize": [
+        728,
+        697
+      ],
+      "decision": "accepted-visual",
+      "reason": "円盤状の金属標本。元画像728×697pxを明示し、光沢や形を一般化しない。",
+      "artifact": 16507703512
+    }
+  ]
+}
