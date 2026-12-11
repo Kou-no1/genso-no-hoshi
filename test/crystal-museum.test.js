@@ -36,6 +36,8 @@ test("orthographic rotation preserves 3D distances; all sites stay inside view a
   assert.ok(p.sites.every(q=>q.sx>=25&&q.sx<=295&&q.sy>=13&&q.sy<=257));
   assert.ok(p.sites.every(q=>Number.isFinite(q.z)));
   assert.deepEqual(p.bonds,m.bonds);
+  const initial=crystalProjection(m,0,0,1.15);
+  assert.ok(Math.abs(dist(p.sites[0],p.sites.at(-1))-dist(initial.sites[0],initial.sites.at(-1)))<1e-8);
  }
  assert.equal(crystalModel("invalid",1),null);assert.equal(crystalModel("salt",3),null);
 });
@@ -48,3 +50,5 @@ test("controls reset view and quiz correctly; all pages distinguish scientific m
   s=crystalAct(s,"quiz",c.answer);assert.match(crystalMuseumPage(s),/正解！/);
  }
 });
+
+test("ionic signs are visible on every site and legend",()=>{const h=crystalMuseumPage(crystalAct(crystalState(),"choose","salt"));assert.equal((h.match(/class="cm-site-sign"/g)||[]).length,27);assert.match(h,/cm-legend-dot cm-sodium[^>]*>\+<\/i>Na⁺/);assert.match(h,/cm-legend-dot cm-chloride[^>]*>−<\/i>Cl⁻/);});
