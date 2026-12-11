@@ -216,9 +216,9 @@ main.addEventListener("click",e=>{
   return;
  }
  const b=e.target.closest("button");if(!b)return;const d=b.dataset;
- if(d.trMetric!==undefined||d.trScope!==undefined||d.trElement!==undefined||d.trMission!==undefined){
+ if(d.trMetric!==undefined||d.trScope!==undefined||d.trElement!==undefined||d.trMission!==undefined||d.trPin!==undefined||d.trClear!==undefined){
   if(location.hash.split("/").slice(0,2).join("/")!=="#gallery/trends")return;
-  const [action,value]=d.trMetric!==undefined?["metric",d.trMetric]:d.trScope!==undefined?["scope",d.trScope]:d.trMission!==undefined?["mission",d.trMission]:["element",Number(d.trElement)];
+  const [action,value]=d.trPin!==undefined?["pin",null]:d.trClear!==undefined?["clear-reference",null]:d.trMetric!==undefined?["metric",d.trMetric]:d.trScope!==undefined?["scope",d.trScope]:d.trMission!==undefined?["mission",d.trMission]:["element",Number(d.trElement)];
   const y=window.scrollY,oldScroll=main.querySelector(".tr-table-scroll")?.scrollLeft||0,detailsOpen=main.querySelector(".tr-values")?.open;
   const wasData=b.classList.contains("tr-data-button");
   periodicTrend=trendAct(periodicTrend,action,value);render(false);
@@ -226,7 +226,7 @@ main.addEventListener("click",e=>{
   const details=main.querySelector(".tr-values");if(details)details.open=!!detailsOpen;
   const selector=action==="metric"?"[data-tr-metric]":action==="scope"?"[data-tr-scope]":action==="mission"?"[data-tr-mission]":wasData?".tr-data-button[data-tr-element]":".tr-cell[data-tr-element]";
   const attr=action==="metric"?"trMetric":action==="scope"?"trScope":action==="mission"?"trMission":"trElement";
-  [...main.querySelectorAll(selector)].find(x=>x.dataset[attr]===String(value))?.focus({preventScroll:true});window.scrollTo({top:y,behavior:"auto"});return;
+  const target=action==="pin"||action==="clear-reference"?main.querySelector("[data-tr-pin]"):[...main.querySelectorAll(selector)].find(x=>x.dataset[attr]===String(value));target?.focus({preventScroll:true});window.scrollTo({top:y,behavior:"auto"});return;
  }
  if(d.predictionChoice!==undefined||d.predictionCheck!==undefined||d.predictionReset!==undefined){
   if(location.hash.split("/").slice(0,2).join("/")!=="#gallery/prediction")return;
