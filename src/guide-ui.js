@@ -5,6 +5,7 @@ export const guideSteps=[
  {id:"research",title:"研究してカードを育てよう",description:"集めたカードの研究クイズに答えると、レベルが1から5まで上がる。間違えても何度でも挑戦できるよ。",route:"collection",action:"カードをひらく",icon:"lab",image:"./assets/fields/museum.webp",kind:"科学博物館の概念イラスト"}
 ];
 const guideModes=[
+ ["gallery/everyday/mission","身近な元素 発見ミッション","写真と記号を選び、身近な15の部位に関係する元素を見つける。","ミッションへ","./assets/specimens/026.webp","電解鉄の標本写真"],
  ["quest","元素の大冒険","7つの世界で2つの資料を観察し、手がかりから元素を推理する。","探検に出る","./assets/fields/mine.webp","概念イラスト"],
  ["lab","バーチャル研究所","原子・分子・温度・密度・光・結晶のモデルを操作して比べる。","研究所へ","./assets/fields/museum.webp","概念イラスト"],
  ["tower","元素研究者の塔","1階ずつクイズを解く。10階ごとの試験で称号を獲得する。","塔に挑戦","./assets/fields/future.webp","概念イラスト"]
