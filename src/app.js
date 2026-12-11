@@ -192,6 +192,11 @@ function filterButtons(){for(const b of main.querySelectorAll("button[data-famil
 main.addEventListener("change",async e=>{if(e.target.id!=="backup-file")return;const file=e.target.files?.[0],readId=++backupReadId;backupPending=null;if(!file){render(false);return}try{if(file.size>backupMaxBytes)throw Error("2MB以下のバックアップファイルを選んでください。");const result=parseBackup(await file.text());if(location.hash==="#settings"&&readId===backupReadId){backupPending=result;render(false)}}catch(error){if(location.hash==="#settings"&&readId===backupReadId){render(false);toast(error.message||"バックアップを読み込めませんでした。")}}});
 main.addEventListener("input",e=>{if(e.target.id==="class-search"){classQuery=e.target.value;const out=document.querySelector("#class-custom-results");if(out)out.innerHTML=classCustomResults(classroomState,searchElements(classQuery));return}if(e.target.dataset?.labSlider){const action=e.target.dataset.labSlider;labState=applyLabAction(labState,action,e.target.value);const id=location.hash.slice(1).split("/")[1],out=document.querySelector("#lab-result"),label=document.querySelector("#"+e.target.id+"-value");if(out&&labIds.includes(id)){out.innerHTML=labResult(id,labState);const live=document.querySelector("#lab-live");if(live)live.innerHTML=labLiveResult(id,labState)}if(label)label.textContent=Number(e.target.value).toLocaleString("ja-JP",{maximumFractionDigits:2})+(action==="temperature"?" ℃":action==="volume"?" cm³":"");if(action==="atom"||action==="volume")for(const b of main.querySelectorAll("[data-lab-action="+action+"]"))b.setAttribute("aria-pressed",String(Number(b.dataset.labValue)===Number(e.target.value)));return}if(e.target.id==="search"){query=e.target.value;drawResults()}if(e.target.id==="compare-search"){compareQuery=e.target.value;drawCompare()}if(e.target.id==="collection-search"){collectionQuery=e.target.value;drawCollection()}});
 main.addEventListener("error",e=>{const img=e.target;if(img.tagName!=="IMG"||!img.dataset.photo)return;img.hidden=true;const fallback=img.parentElement.querySelector(".photo-fallback");if(fallback)fallback.hidden=false;img.closest(".specimen-figure")?.classList.add("photo-unavailable")},true);
+main.addEventListener("toggle",e=>{
+ const panel=e.target;if(!panel.matches?.("details[data-everyday-part]"))return;
+ const marker=[...main.querySelectorAll("[data-everyday-hotspot]")].find(x=>x.dataset.everydayHotspot===panel.dataset.everydayPart);
+ marker?.setAttribute("aria-expanded",String(panel.open));
+},true);
 main.addEventListener("click",e=>{
  const courseLink=e.target.closest("a[data-course-grade]");
  if(courseLink&&!e.defaultPrevented&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey&&e.button===0){
@@ -202,6 +207,21 @@ main.addEventListener("click",e=>{
   return;
  }
  const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+ if(d.everydayHotspot!==undefined||d.everydayReturn!==undefined){
+  const [page,mode]=location.hash.slice(1).split("/");
+  if(page!=="gallery"||mode!=="everyday")return;
+  const id=d.everydayHotspot??d.everydayReturn;
+  const panel=[...main.querySelectorAll("details[data-everyday-part]")].find(x=>x.dataset.everydayPart===id);
+  const marker=[...main.querySelectorAll("[data-everyday-hotspot]")].find(x=>x.dataset.everydayHotspot===id);
+  if(!panel||!marker)return;
+  if(d.everydayHotspot!==undefined){
+   panel.open=true;marker.setAttribute("aria-expanded","true");
+   const target=panel.querySelector("summary");target?.focus({preventScroll:true});target?.scrollIntoView({block:"start",behavior:"auto"});
+  }else{
+   marker.focus({preventScroll:true});marker.scrollIntoView({block:"center",behavior:"auto"});
+  }
+  return;
+ }
  if(d.specimenPick!==undefined||d.specimenClear!==undefined){
   const [page,mode,key]=location.hash.slice(1).split("/");
   if(page!=="gallery"||mode!=="compare")return;

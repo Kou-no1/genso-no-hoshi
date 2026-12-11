@@ -65,14 +65,30 @@ try{
   await p.waitForFunction(id=>document.querySelector('.em-room[aria-current="page"]')?.getAttribute('href')==='#gallery/everyday/'+id,id);
   assert.equal(await p.locator('.em-part').count(),3);
   assert.equal(await p.locator('.em-part[open]').count(),0);
-  await p.locator('.em-part summary').first().click();assert.equal(await p.locator('.em-part[open]').count(),1);
+  assert.equal(await p.locator('.em-hotspot').count(),3);
+  for(const marker of await p.locator('.em-hotspot').all()){
+   const part=await marker.getAttribute('data-everyday-hotspot');
+   const panel=p.locator('[data-everyday-part="'+part+'"]');
+   assert.equal(await marker.getAttribute('aria-expanded'),'false');
+   await marker.click();assert.equal(await panel.evaluate(e=>e.open),true);
+   assert.equal(await marker.getAttribute('aria-expanded'),'true');
+   assert.equal(await panel.locator('summary').evaluate(e=>document.activeElement===e),true);
+   await panel.locator('[data-everyday-return]').click();assert.equal(await marker.evaluate(e=>document.activeElement===e),true);
+   await panel.locator('summary').click();assert.equal(await panel.evaluate(e=>e.open),false);
+   await p.waitForFunction(id=>[...document.querySelectorAll('[data-everyday-hotspot]')].find(e=>e.dataset.everydayHotspot===id)?.getAttribute('aria-expanded')==='false',part);
+  }
+  await p.locator('.em-hotspot').first().focus();await p.keyboard.press('Enter');assert.equal(await p.locator('.em-part[open]').count(),1);
   assert.ok(await p.locator('.em-part[open] .em-element').count()>0);
   await p.locator('.em-reflect summary').click();assert.equal(await p.locator('.em-reflect[open]').count(),1);
   await overflow(p,'everyday/'+id,390);
+  await p.setViewportSize({width:320,height:844});
+  const markerFit=await p.locator('.em-blueprint').evaluate(e=>{const box=e.getBoundingClientRect(),rs=[...e.querySelectorAll('.em-hotspot')].map(x=>x.getBoundingClientRect());return rs.every((r,i)=>r.width>=44&&r.height>=44&&r.left>=box.left&&r.right<=box.right&&r.top>=box.top&&r.bottom<=box.bottom&&rs.every((s,j)=>i===j||r.right<=s.left||s.right<=r.left||r.bottom<=s.top||s.bottom<=r.top))});
+  assert.ok(markerFit,id+' marker fit at 320px');
+  await overflow(p,'everyday/hotspots/'+id,320);await p.setViewportSize({width:390,height:844});
  }
  await p.screenshot({path:out+'/390-everyday-building.png',fullPage:true,animations:'disabled'});
  assert.equal(await p.evaluate(()=>localStorage.getItem('manabitane.genso.v1')),galleryBefore);
- report.interactions.push('everyday exhibits, parts, reflection, unchanged save');
+ report.interactions.push('everyday exhibits, all 15 hotspot jumps, keyboard, 320px marker fit, reflection, unchanged save');
  await go(p,'quest');assert.equal(await p.locator('.field-card').count(),7);assert.equal(await p.locator('.field-card img[data-art-kind="generated"]').count(),7);
  for(const id of ['space','volcano','mine','ocean','life','future','unknown']){await go(p,'field/'+id);await p.waitForFunction(()=>document.querySelector('.field-map .field-art')?.naturalWidth>0);assert.equal(await p.locator('.field-point').count(),5);const src=await p.locator('.field-map .field-art').getAttribute('src');assert.ok(src.endsWith('.webp'));await p.locator('.field-point').first().click();await p.locator('.investigation').waitFor();assert.equal(await p.locator('[data-field-scan]').count(),2)}
  report.interactions.push('seven generated backgrounds, seven field maps and all survey entry links');
@@ -125,6 +141,6 @@ try{
  await p.evaluate(()=>navigator.serviceWorker.ready);await p.waitForFunction(()=>!!navigator.serviceWorker.controller,null,{timeout:20000});await context.setOffline(true);await p.reload();await p.locator('.projection-shell').waitFor();
  for(const route of ['home','map','element/118','quest','field/space','lab/atom','tower','classroom']){await go(p,route);report.offline.push(route)}
  for(const id of ['space','volcano','mine','ocean','life','future','unknown']){await go(p,'field/'+id);await p.waitForFunction(()=>document.querySelector('.field-map .field-art')?.naturalWidth>0);report.offline.push('field/'+id+' generated artwork')}
- await go(p,'guide');await p.locator('.guide-hero').waitFor();report.offline.push('in-app guide');await p.goto(base+'guide/');await p.locator('.feature-grid').waitFor();report.offline.push('public guide');await p.locator('.hero .button.gold').click();await p.locator('.home-hero').waitFor();await go(p,'lab');await p.waitForFunction(()=>document.querySelector('.lab-scene-art')?.naturalWidth>0);report.offline.push('museum scene');await go(p,'tower');await p.waitForFunction(()=>document.querySelector('.tower-scene-art')?.naturalWidth>0);report.offline.push('tower scene');for(const z of [6,26,29]){await go(p,'element/'+z);await p.waitForFunction(()=>document.querySelector('.specimen-figure img')?.naturalWidth>0);report.offline.push('element/'+z+' photograph')}await go(p,'gallery/glow');await p.locator('.gallery-exhibit').first().waitFor();assert.equal(await p.locator('.gallery-exhibit').count(),5);await p.waitForFunction(()=>document.querySelector('.gallery-exhibit img')?.naturalWidth>0);report.offline.push('gallery/glow photographs');await go(p,'gallery/compare/26-29-79');await p.locator('.sc-plate').first().waitFor();assert.equal(await p.locator('.sc-plate').count(),3);await p.waitForFunction(()=>[...document.querySelectorAll('.sc-plate img')].every(e=>e.naturalWidth>0));report.offline.push('specimen comparison');await go(p,'gallery/everyday/body');await p.locator('.em-part summary').first().click();await p.waitForFunction(()=>document.querySelector('.em-part[open] img')?.naturalWidth>0);report.offline.push('everyday museum');await context.close();assert.deepEqual(report.pageErrors,[]);assert.equal(report.overflows.length,0,JSON.stringify(report.overflows));
+ await go(p,'guide');await p.locator('.guide-hero').waitFor();report.offline.push('in-app guide');await p.goto(base+'guide/');await p.locator('.feature-grid').waitFor();report.offline.push('public guide');await p.locator('.hero .button.gold').click();await p.locator('.home-hero').waitFor();await go(p,'lab');await p.waitForFunction(()=>document.querySelector('.lab-scene-art')?.naturalWidth>0);report.offline.push('museum scene');await go(p,'tower');await p.waitForFunction(()=>document.querySelector('.tower-scene-art')?.naturalWidth>0);report.offline.push('tower scene');for(const z of [6,26,29]){await go(p,'element/'+z);await p.waitForFunction(()=>document.querySelector('.specimen-figure img')?.naturalWidth>0);report.offline.push('element/'+z+' photograph')}await go(p,'gallery/glow');await p.locator('.gallery-exhibit').first().waitFor();assert.equal(await p.locator('.gallery-exhibit').count(),5);await p.waitForFunction(()=>document.querySelector('.gallery-exhibit img')?.naturalWidth>0);report.offline.push('gallery/glow photographs');await go(p,'gallery/compare/26-29-79');await p.locator('.sc-plate').first().waitFor();assert.equal(await p.locator('.sc-plate').count(),3);await p.waitForFunction(()=>[...document.querySelectorAll('.sc-plate img')].every(e=>e.naturalWidth>0));report.offline.push('specimen comparison');await go(p,'gallery/everyday/body');await p.locator('.em-hotspot').first().click();await p.waitForFunction(()=>document.querySelector('.em-part[open] img')?.naturalWidth>0);report.offline.push('everyday museum');await context.close();assert.deepEqual(report.pageErrors,[]);assert.equal(report.overflows.length,0,JSON.stringify(report.overflows));
  console.log(JSON.stringify({viewportChecks:report.viewportChecks.length,interactions:report.interactions,print:report.print,offline:report.offline},null,2));
 }finally{await writeFile(out+'/report.json',JSON.stringify(report,null,2));await browser?.close();server.kill()}
