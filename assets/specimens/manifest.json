@@ -1044,6 +1044,46 @@
     "reviewStatus": "accepted-visual"
   },
   {
+    "z": 37,
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Rb5.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Rb5.JPG",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "credit": "Dnn87",
+    "sourceTitle": "Rb5.JPG",
+    "caption": "密閉ガラス管中のルビジウム（原資料では液体状態）",
+    "kind": "密閉標本の写真",
+    "local": "./assets/specimens/037.webp",
+    "verifiedCredit": "Dnn87",
+    "verifiedLicense": "https://creativecommons.org/licenses/by/3.0/",
+    "verifiedLicenseName": "CC BY 3.0",
+    "verifiedAttribution": "",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Rb5.JPG",
+    "originalSize": [
+      4000,
+      3000
+    ],
+    "rawSize": [
+      4000,
+      3000
+    ],
+    "orientedSize": [
+      4000,
+      3000
+    ],
+    "exifOrientation": 1,
+    "renderedSize": [
+      1800,
+      1350
+    ],
+    "sha256": "06fe3b17993b1ea7352b6554350a1d549a5e8d31013ffc0cb925e2190273c898",
+    "bytes": 237600,
+    "changes": "EXIF orientation, resize, WebP encoding; same license as original",
+    "originalSHA1": "a57d3c6542781b6254e74dc648b4270fb62ce76d",
+    "reviewed": "2026-12-12",
+    "reviewArtifact": 16520829604,
+    "reviewStatus": "accepted-visual"
+  },
+  {
     "z": 38,
     "url": "https://upload.wikimedia.org/wikipedia/commons/8/84/Strontium-1.jpg",
     "page": "https://commons.wikimedia.org/wiki/File:Strontium-1.jpg",
@@ -1790,6 +1830,246 @@
     "reviewStatus": "accepted-visual"
   },
   {
+    "z": 62,
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/58/Samarium.%E1%83%95%E1%83%99.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Samarium.%E1%83%95%E1%83%99.jpg",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "credit": "Vano3333",
+    "sourceTitle": "Samarium.ვკ.jpg",
+    "caption": "サマリウムの金属片",
+    "kind": "標本写真",
+    "local": "./assets/specimens/062.webp",
+    "verifiedCredit": "Vano3333",
+    "verifiedLicense": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "verifiedLicenseName": "CC BY-SA 4.0",
+    "verifiedAttribution": "",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Samarium.%E1%83%95%E1%83%99.jpg",
+    "originalSize": [
+      960,
+      960
+    ],
+    "rawSize": [
+      960,
+      960
+    ],
+    "orientedSize": [
+      960,
+      960
+    ],
+    "exifOrientation": 1,
+    "renderedSize": [
+      960,
+      960
+    ],
+    "sha256": "95a733850144cc163d7f126a670d108736d0cf75aa482d95d10c017020470a74",
+    "bytes": 139768,
+    "changes": "EXIF orientation, resize, WebP encoding; same license as original",
+    "originalSHA1": "70af54b3b806b1654e570ff21e5933415198363f",
+    "reviewed": "2026-12-12",
+    "reviewArtifact": 16520829604,
+    "reviewStatus": "accepted-visual"
+  },
+  {
+    "z": 64,
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Gadolinium-2.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Gadolinium-2.jpg",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "credit": "Jurii",
+    "sourceTitle": "Gadolinium-2.jpg",
+    "caption": "ガドリニウムの金属塊（原資料ではアクリル樹脂に封入）",
+    "kind": "標本写真",
+    "local": "./assets/specimens/064.webp",
+    "verifiedCredit": "Jurii",
+    "verifiedLicense": "https://creativecommons.org/licenses/by/3.0/",
+    "verifiedLicenseName": "CC BY 3.0",
+    "verifiedAttribution": "",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Gadolinium-2.jpg",
+    "originalSize": [
+      1144,
+      858
+    ],
+    "rawSize": [
+      1144,
+      858
+    ],
+    "orientedSize": [
+      1144,
+      858
+    ],
+    "exifOrientation": 1,
+    "renderedSize": [
+      1144,
+      858
+    ],
+    "sha256": "678fae7c20d764e8856375738fa459f8f60f38f19c747df31a4621f02c7824dd",
+    "bytes": 171218,
+    "changes": "EXIF orientation, resize, WebP encoding; same license as original",
+    "originalSHA1": "bccc3ebb1364a0cd67bc2b30e22ae88f9734f503",
+    "reviewed": "2026-12-12",
+    "reviewArtifact": 16520829604,
+    "reviewStatus": "accepted-visual"
+  },
+  {
+    "z": 66,
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/61/Dysprosium_%28Element_-_66%29_1.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Dysprosium_(Element_-_66)_1.jpg",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "credit": "James St. John",
+    "sourceTitle": "Dysprosium (Element - 66) 1.jpg",
+    "caption": "容器入りのジスプロシウム標本と展示ラベル",
+    "kind": "容器入り標本の写真",
+    "local": "./assets/specimens/066.webp",
+    "verifiedCredit": "James St. John",
+    "verifiedLicense": "https://creativecommons.org/licenses/by/2.0/",
+    "verifiedLicenseName": "CC BY 2.0",
+    "verifiedAttribution": "",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Dysprosium_(Element_-_66)_1.jpg",
+    "originalSize": [
+      2783,
+      2425
+    ],
+    "rawSize": [
+      2783,
+      2425
+    ],
+    "orientedSize": [
+      2783,
+      2425
+    ],
+    "exifOrientation": 1,
+    "renderedSize": [
+      1800,
+      1568
+    ],
+    "sha256": "60924b01c61081eea2bb2ca142b4e9e9087b258f9a70fe1e244dcde287ae2acb",
+    "bytes": 717950,
+    "changes": "EXIF orientation, resize, WebP encoding; same license as original",
+    "originalSHA1": "c13425cb212b857dcae0b80e48b606a78e5b1874",
+    "reviewed": "2026-12-12",
+    "reviewArtifact": 16520829604,
+    "reviewStatus": "accepted-visual"
+  },
+  {
+    "z": 67,
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Holmium_%281%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Holmium_(1).jpg",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "credit": "Jurii . Lanthanum-138 at en.wikipedia",
+    "sourceTitle": "Holmium (1).jpg",
+    "caption": "波状のホルミウム金属片",
+    "kind": "標本写真",
+    "local": "./assets/specimens/067.webp",
+    "verifiedCredit": "Jurii . Lanthanum-138 at en.wikipedia",
+    "verifiedLicense": "https://creativecommons.org/licenses/by/3.0/",
+    "verifiedLicenseName": "CC BY 3.0",
+    "verifiedAttribution": "",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Holmium_(1).jpg",
+    "originalSize": [
+      992,
+      992
+    ],
+    "rawSize": [
+      992,
+      992
+    ],
+    "orientedSize": [
+      992,
+      992
+    ],
+    "exifOrientation": 1,
+    "renderedSize": [
+      992,
+      992
+    ],
+    "sha256": "ce91690584a988bff044cbdb1eb298a745304f0f396b50a61d0865327df9a990",
+    "bytes": 219696,
+    "changes": "EXIF orientation, resize, WebP encoding; same license as original",
+    "originalSHA1": "f02a9176d58cd93d5942d04cdee4b8bb5c019035",
+    "reviewed": "2026-12-12",
+    "reviewArtifact": 16520829604,
+    "reviewStatus": "accepted-visual"
+  },
+  {
+    "z": 68,
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/63/Erbium_metal.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Erbium_metal.jpg",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "credit": "Keresluna",
+    "sourceTitle": "Erbium metal.jpg",
+    "caption": "表面に変色があるエルビウム金属片",
+    "kind": "標本写真",
+    "local": "./assets/specimens/068.webp",
+    "verifiedCredit": "Keresluna",
+    "verifiedLicense": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "verifiedLicenseName": "CC BY-SA 4.0",
+    "verifiedAttribution": "",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Erbium_metal.jpg",
+    "originalSize": [
+      1219,
+      828
+    ],
+    "rawSize": [
+      1219,
+      828
+    ],
+    "orientedSize": [
+      1219,
+      828
+    ],
+    "exifOrientation": 1,
+    "renderedSize": [
+      1219,
+      828
+    ],
+    "sha256": "7a6dcda2cb400c4cb16769f190abe72d42ed3a83dc7fb3a8cc68b460a20e068d",
+    "bytes": 244698,
+    "changes": "EXIF orientation, resize, WebP encoding; same license as original",
+    "originalSHA1": "0c8c5d4a40e111ccd2097b6a1b6df9890c72f60e",
+    "reviewed": "2026-12-12",
+    "reviewArtifact": 16520829604,
+    "reviewStatus": "accepted-visual"
+  },
+  {
+    "z": 71,
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Lutetium.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Lutetium.jpg",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "credit": "Jurii",
+    "sourceTitle": "Lutetium.jpg",
+    "caption": "ルテチウムの金属塊（元画像788×788px）",
+    "kind": "標本写真",
+    "local": "./assets/specimens/071.webp",
+    "verifiedCredit": "Jurii",
+    "verifiedLicense": "https://creativecommons.org/licenses/by/3.0/",
+    "verifiedLicenseName": "CC BY 3.0",
+    "verifiedAttribution": "",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Lutetium.jpg",
+    "originalSize": [
+      788,
+      788
+    ],
+    "rawSize": [
+      788,
+      788
+    ],
+    "orientedSize": [
+      788,
+      788
+    ],
+    "exifOrientation": 1,
+    "renderedSize": [
+      788,
+      788
+    ],
+    "sha256": "f4c452edd180a5ef6ea9f5c25ec299307a2636c9b6ba5b575f97a6460b91c58b",
+    "bytes": 86338,
+    "changes": "EXIF orientation, resize, WebP encoding; same license as original",
+    "originalSHA1": "53ed024ed69e6e815a6fff30645b0b546f46bd37",
+    "reviewed": "2026-12-12",
+    "reviewArtifact": 16520829604,
+    "reviewStatus": "accepted-visual"
+  },
+  {
     "z": 72,
     "url": "https://upload.wikimedia.org/wikipedia/commons/1/19/Hafnium.jpg",
     "page": "https://commons.wikimedia.org/wiki/File:Hafnium.jpg",
@@ -1889,6 +2169,46 @@
     "originalSHA1": "7387bfed312b744569aa17aa43d237fbb2e9c863",
     "reviewed": "2026-12-11",
     "reviewArtifact": 16498768441,
+    "reviewStatus": "accepted-visual"
+  },
+  {
+    "z": 75,
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Rhenium_%28Element_-_75%29_1.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Rhenium_(Element_-_75)_1.jpg",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "credit": "James St. John",
+    "sourceTitle": "Rhenium (Element - 75) 1.jpg",
+    "caption": "容器入りのレニウム標本と展示ラベル",
+    "kind": "容器入り標本の写真",
+    "local": "./assets/specimens/075.webp",
+    "verifiedCredit": "James St. John",
+    "verifiedLicense": "https://creativecommons.org/licenses/by/2.0/",
+    "verifiedLicenseName": "CC BY 2.0",
+    "verifiedAttribution": "",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Rhenium_(Element_-_75)_1.jpg",
+    "originalSize": [
+      3025,
+      2790
+    ],
+    "rawSize": [
+      3025,
+      2790
+    ],
+    "orientedSize": [
+      3025,
+      2790
+    ],
+    "exifOrientation": 1,
+    "renderedSize": [
+      1800,
+      1660
+    ],
+    "sha256": "8c5ade2ba57c27b60d6aee89b8f69d457150fc5d5dc540ea4c7b47b857138627",
+    "bytes": 646530,
+    "changes": "EXIF orientation, resize, WebP encoding; same license as original",
+    "originalSHA1": "e43831d7c54e820a58293fa3a21e89cd90b69e20",
+    "reviewed": "2026-12-12",
+    "reviewArtifact": 16520829604,
     "reviewStatus": "accepted-visual"
   },
   {

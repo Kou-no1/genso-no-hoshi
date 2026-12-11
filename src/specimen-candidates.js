@@ -168,15 +168,15 @@ export const specimenCandidates=Object.freeze([
     "credit": "Dnn87",
     "license": "https://creativecommons.org/licenses/by/3.0/",
     "licenseName": "CC BY 3.0",
-    "caption": "ガラス管に封入された液体ルビジウムの写真候補",
+    "caption": "密閉ガラス管中のルビジウム（原資料では液体状態）",
     "originalSize": [
       4000,
       3000
     ],
     "page": "https://commons.wikimedia.org/wiki/File:Rb5.JPG",
-    "note": "原資料は液体状態と説明。管内の着色は酸化物等の影響もあるため、単体の固有色と断定しない。以前の保留候補より標本が見やすいか要目視確認。危険物の取り扱いは求めない。",
-    "checked": "2026-12-11",
-    "status": "source-checked-pending-image-review",
+    "note": "原資料は液体状態と説明。管内の着色は酸化物等の影響もあるため、単体の固有色と断定しない。以前の保留候補より標本が見やすいか要目視確認。危険物の取り扱いは求めない。 密閉ガラス管内の金属の光沢が明瞭。反射・ガラス・金属の見え方を区別する。状態は原資料の説明に基づく。旧保留写真は置換せず審査履歴に保存。 画像取得・寸法・SHA-256・目視審査済み。",
+    "checked": "2026-12-12",
+    "status": "accepted-visual",
     "previousCandidate": {
       "z": 37,
       "file": "Rubidium.jpg",
@@ -552,15 +552,15 @@ export const specimenCandidates=Object.freeze([
     "credit": "Vano3333",
     "license": "https://creativecommons.org/licenses/by-sa/4.0/",
     "licenseName": "CC BY-SA 4.0",
-    "caption": "サマリウム金属の標本写真候補",
+    "caption": "サマリウムの金属片",
     "originalSize": [
       960,
       960
     ],
     "page": "https://commons.wikimedia.org/wiki/File:Samarium.%E1%83%95%E1%83%99.jpg",
-    "note": "以前の保留理由を保持。単体標本か、容器・反射・背景を含めて目視審査する。磁石材料や化合物の写真とは区別する。",
-    "checked": "2026-12-11",
-    "status": "source-checked-pending-image-review",
+    "note": "以前の保留理由を保持。単体標本か、容器・反射・背景を含めて目視審査する。磁石材料や化合物の写真とは区別する。 複数の金属片の形と表面が観察しやすい。色や表面状態から純度を認定しない。旧保留記録を保持。 画像取得・寸法・SHA-256・目視審査済み。",
+    "checked": "2026-12-12",
+    "status": "accepted-visual",
     "previousCandidate": {
       "z": 62,
       "file": "Samarium.jpg",
@@ -584,15 +584,15 @@ export const specimenCandidates=Object.freeze([
     "credit": "Jurii",
     "license": "https://creativecommons.org/licenses/by/3.0/",
     "licenseName": "CC BY 3.0",
-    "caption": "アクリル樹脂に封入されたガドリニウム標本",
+    "caption": "ガドリニウムの金属塊（原資料ではアクリル樹脂に封入）",
     "originalSize": [
       1144,
       858
     ],
     "page": "https://commons.wikimedia.org/wiki/File:Gadolinium-2.jpg",
-    "note": "原資料の保護条件を記載。公開原画像には以前の版からの編集履歴がある。MRI用化合物と金属単体を区別する。",
-    "checked": "2026-12-11",
-    "status": "source-checked-pending-image-review"
+    "note": "原資料の保護条件を記載。公開原画像には以前の版からの編集履歴がある。MRI用化合物と金属単体を区別する。 金属塊の凹凸が明瞭。アクリル封入は原資料の説明であり、画像だけで判断しない。 画像取得・寸法・SHA-256・目視審査済み。",
+    "checked": "2026-12-12",
+    "status": "accepted-visual"
   },
   {
     "z": 66,
@@ -600,31 +600,31 @@ export const specimenCandidates=Object.freeze([
     "credit": "James St. John",
     "license": "https://creativecommons.org/licenses/by/2.0/",
     "licenseName": "CC BY 2.0",
-    "caption": "ジスプロシウムの元素資料写真候補",
+    "caption": "容器入りのジスプロシウム標本と展示ラベル",
     "originalSize": [
       2783,
       2425
     ],
     "page": "https://commons.wikimedia.org/wiki/File:Dysprosium_(Element_-_66)_1.jpg",
-    "note": "CommonsのFlickrライセンス確認記録あり。写真が元素標本を示すか目視し、展示ラベルや化合物の写真を混同しない。",
-    "checked": "2026-12-11",
-    "status": "source-checked-pending-image-review"
+    "note": "CommonsのFlickrライセンス確認記録あり。写真が元素標本を示すか目視し、展示ラベルや化合物の写真を混同しない。 容器中の複数の標本片が確認できる。元素記号付きの展示ラベルも写る。ラベルの数値は図鑑の標準原子量と混同しない。 画像取得・寸法・SHA-256・目視審査済み。",
+    "checked": "2026-12-12",
+    "status": "accepted-visual"
   },
   {
     "z": 67,
     "file": "Holmium (1).jpg",
-    "credit": "Jurii",
+    "credit": "Jurii . Lanthanum-138 at en.wikipedia",
     "license": "https://creativecommons.org/licenses/by/3.0/",
     "licenseName": "CC BY 3.0",
-    "caption": "ホルミウム金属の標本写真候補",
+    "caption": "波状のホルミウム金属片",
     "originalSize": [
       992,
       992
     ],
     "page": "https://commons.wikimedia.org/wiki/File:Holmium_(1).jpg",
-    "note": "原資料にはLanthanum-138による転載情報がある。APIの著作者と帰属を確認・保存する。純度は見た目から断定しない。",
-    "checked": "2026-12-11",
-    "status": "source-checked-pending-image-review"
+    "note": "原資料にはLanthanum-138による転載情報がある。APIの著作者と帰属を確認・保存する。純度は見た目から断定しない。 波状の金属片が明瞭。原資料の著作者表記と転載情報を保持。 画像取得・寸法・SHA-256・目視審査済み。",
+    "checked": "2026-12-12",
+    "status": "accepted-visual"
   },
   {
     "z": 68,
@@ -632,15 +632,15 @@ export const specimenCandidates=Object.freeze([
     "credit": "Keresluna",
     "license": "https://creativecommons.org/licenses/by-sa/4.0/",
     "licenseName": "CC BY-SA 4.0",
-    "caption": "表面に変色があるエルビウム金属標本",
+    "caption": "表面に変色があるエルビウム金属片",
     "originalSize": [
       1219,
       828
     ],
     "page": "https://commons.wikimedia.org/wiki/File:Erbium_metal.jpg",
-    "note": "原資料の表面状態を反映する。全標本の色を代表するとみなさない。光ファイバーなどの用途では化合物や添加材料との違いを示す。",
-    "checked": "2026-12-11",
-    "status": "source-checked-pending-image-review"
+    "note": "原資料の表面状態を反映する。全標本の色を代表するとみなさない。光ファイバーなどの用途では化合物や添加材料との違いを示す。 金属片の表面の変色と凹凸が観察できる。撮影状態を全ての標本の色と一般化しない。 画像取得・寸法・SHA-256・目視審査済み。",
+    "checked": "2026-12-12",
+    "status": "accepted-visual"
   },
   {
     "z": 71,
@@ -648,15 +648,15 @@ export const specimenCandidates=Object.freeze([
     "credit": "Jurii",
     "license": "https://creativecommons.org/licenses/by/3.0/",
     "licenseName": "CC BY 3.0",
-    "caption": "ルテチウムの金属片（元画像788×788px）",
+    "caption": "ルテチウムの金属塊（元画像788×788px）",
     "originalSize": [
       788,
       788
     ],
     "page": "https://commons.wikimedia.org/wiki/File:Lutetium.jpg",
-    "note": "元画像寸法を表示する。より高精細な代替候補も継続検討。単体標本と医療等で用いる化合物を区別する。",
-    "checked": "2026-12-11",
-    "status": "source-checked-pending-image-review"
+    "note": "元画像寸法を表示する。より高精細な代替候補も継続検討。単体標本と医療等で用いる化合物を区別する。 金属塊の表面が明瞭。元画像788×788pxを明示し拡大生成しない。 画像取得・寸法・SHA-256・目視審査済み。",
+    "checked": "2026-12-12",
+    "status": "accepted-visual"
   },
   {
     "z": 72,
@@ -712,15 +712,15 @@ export const specimenCandidates=Object.freeze([
     "credit": "James St. John",
     "license": "https://creativecommons.org/licenses/by/2.0/",
     "licenseName": "CC BY 2.0",
-    "caption": "レニウムの元素資料写真候補",
+    "caption": "容器入りのレニウム標本と展示ラベル",
     "originalSize": [
       3025,
       2790
     ],
     "page": "https://commons.wikimedia.org/wiki/File:Rhenium_(Element_-_75)_1.jpg",
-    "note": "CommonsのFlickrライセンス確認記録あり。標本・展示ラベル・化合物の区別を目視審査する。",
-    "checked": "2026-12-11",
-    "status": "source-checked-pending-image-review"
+    "note": "CommonsのFlickrライセンス確認記録あり。標本・展示ラベル・化合物の区別を目視審査する。 容器入りの金属標本と展示用の記号ラベルが観察できる。ラベルの数値は図鑑の標準原子量と混同しない。 画像取得・寸法・SHA-256・目視審査済み。",
+    "checked": "2026-12-12",
+    "status": "accepted-visual"
   },
   {
     "z": 76,
@@ -734,9 +734,9 @@ export const specimenCandidates=Object.freeze([
       3456
     ],
     "page": "https://commons.wikimedia.org/wiki/File:1.17_grams_of_osmium.jpg",
-    "note": "原資料はインゴット由来と説明。帰属はScientific Alan 2 at English Wikipediaを維持。写真だけで純度や密度は測定できない。危険物の取り扱いは行わない。",
-    "checked": "2026-12-11",
-    "status": "source-checked-pending-image-review"
+    "note": "原資料はインゴット由来と説明。帰属はScientific Alan 2 at English Wikipediaを維持。写真だけで純度や密度は測定できない。危険物の取り扱いは行わない。 標本が画面中央に極端に小さく写り、余白が多く細部を観察しにくい。高解像度でも有効な標本画素数が不足するため保留。近接写真を探す。 画像取得・寸法・SHA-256・目視審査済み。",
+    "checked": "2026-12-12",
+    "status": "held-visual-quality"
   },
   {
     "z": 77,
@@ -794,4 +794,4 @@ const pendingLabel=c=>c.status.startsWith("held-")?"画像未登録・採用保�
 function info(c){return '<p>'+esc(c.caption)+'</p><small>原資料：'+esc(c.credit)+' ／ '+esc(c.licenseName)+' ／ '+c.originalSize.join(" × ")+' px</small><p class="spc-note">'+esc(c.note)+'</p>'+(c.previousCandidate?'<details><summary>以前の候補と保留理由</summary><p>'+esc(c.previousCandidate.note)+'</p><a href="'+esc(c.previousCandidate.page)+'" target="_blank" rel="noopener noreferrer">以前の原資料 ›</a></details>':"")+'<a class="btn" href="'+esc(c.page)+'" target="_blank" rel="noopener noreferrer">Commonsの原資料を見る ›</a>';}
 export function specimenCandidateDetail(z){const c=specimenCandidate(z);return c?'<aside class="spc-detail" data-spc-z="'+z+'"><strong>外部の標本資料候補（図鑑未登録）</strong>'+info(c)+'<p class="spc-note">図鑑に未登録の資料候補です。画像の取得・照合・目視確認が完了するまでは採用しません。</p></aside>':"";}
 export function specimenCandidateEntry(){const n=pendingSpecimenCandidates().length;return '<section class="panel spc-entry"><div><small>SPECIMEN SOURCE INDEX</small><h2>未収録元素の標本資料を探す</h2><p>外部資料候補 '+n+'元素。採用済みの図鑑写真とは別に表示します。</p></div><a class="btn" href="#gallery/specimen-candidates">原資料候補一覧へ ›</a></section>';}
-export function specimenCandidatePage(){const rows=pendingSpecimenCandidates();return '<section class="spc-shell"><header class="gallery-museum-head"><div class="eyebrow">SPECIMEN SOURCE INDEX</div><h1>標本写真の原資料候補</h1><p>未登録の候補について、取得・審査状況と保留理由を確認できます。外部リンクはオンラインで開きます。</p><a class="btn back" href="#atlas">元素図鑑へ ›</a> <a class="btn back" href="#gallery">採用済み写真の展示へ ›</a></header>'+(rows.length?"":'<p class="panel spc-empty" role="status">今回の候補はすべて審査済みです。写真未収録の元素は引き続き資料を探します。</p>')+'<div class="spc-grid">'+rows.map(c=>'<article class="panel spc-card" data-spc-z="'+c.z+'"><div class="spc-head"><span aria-hidden="true">'+esc(byZ[c.z].symbol)+'</span><div><small>原子番号 '+c.z+'</small><h2>'+esc(byZ[c.z].name)+'</h2></div></div>'+info(c)+'<p class="spc-note">'+esc(pendingLabel(c))+'</p><a href="#element/'+c.z+'">元素図鑑へ ›</a></article>').join("")+'</div><p class="spc-note">写真の原資料説明は撮影時の状態を示します。画像・キャプションを科学的に精査してから正式採用します。実物の採集や実験を求めません。確認日 2026-12-11。</p></section>';}
+export function specimenCandidatePage(){const rows=pendingSpecimenCandidates();return '<section class="spc-shell"><header class="gallery-museum-head"><div class="eyebrow">SPECIMEN SOURCE INDEX</div><h1>標本写真の原資料候補</h1><p>未登録の候補について、取得・審査状況と保留理由を確認できます。外部リンクはオンラインで開きます。</p><a class="btn back" href="#atlas">元素図鑑へ ›</a> <a class="btn back" href="#gallery">採用済み写真の展示へ ›</a></header>'+(rows.length?"":'<p class="panel spc-empty" role="status">今回の候補はすべて審査済みです。写真未収録の元素は引き続き資料を探します。</p>')+'<div class="spc-grid">'+rows.map(c=>'<article class="panel spc-card" data-spc-z="'+c.z+'"><div class="spc-head"><span aria-hidden="true">'+esc(byZ[c.z].symbol)+'</span><div><small>原子番号 '+c.z+'</small><h2>'+esc(byZ[c.z].name)+'</h2></div></div>'+info(c)+'<p class="spc-note">'+esc(pendingLabel(c))+'</p><a href="#element/'+c.z+'">元素図鑑へ ›</a></article>').join("")+'</div><p class="spc-note">写真の原資料説明は撮影時の状態を示します。画像・キャプションを科学的に精査してから正式採用します。実物の採集や実験を求めません。最終審査日 2026-12-12。</p></section>';}
