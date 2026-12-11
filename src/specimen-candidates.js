@@ -46,9 +46,9 @@ export const specimenCandidates=Object.freeze([
       1160
     ],
     "page": "https://commons.wikimedia.org/wiki/File:Cobalt-cathode.jpg",
-    "note": "前回の合焦合成写真とは別の原資料。電池の正極材などに使う化合物と金属コバルトを区別する。",
+    "note": "前回の合焦合成写真とは別の原資料。電池の正極材などに使う化合物と金属コバルトを区別する。 画像取得・寸法・SHA-256・目視確認済み。",
     "checked": "2026-12-11",
-    "status": "source-checked-pending-image-review",
+    "status": "accepted-visual",
     "previousCandidate": {
       "z": 27,
       "file": "Cobalt Sample.jpg",
@@ -72,15 +72,15 @@ export const specimenCandidates=Object.freeze([
     "credit": "Jurii",
     "license": "https://creativecommons.org/licenses/by/3.0/",
     "licenseName": "CC BY 3.0",
-    "caption": "多結晶ゲルマニウム",
+    "caption": "多結晶ゲルマニウムの標本",
     "originalSize": [
       1056,
       1056
     ],
     "page": "https://commons.wikimedia.org/wiki/File:Polycrystalline-germanium.jpg",
-    "note": "半導体材料。写真のみで純度・結晶方位は判断しない。",
+    "note": "半導体材料。写真のみで純度・結晶方位は判断しない。 画像取得・寸法・SHA-256・目視確認済み。",
     "checked": "2026-12-11",
-    "status": "source-checked-pending-image-review"
+    "status": "accepted-visual"
   },
   {
     "z": 35,
@@ -88,15 +88,15 @@ export const specimenCandidates=Object.freeze([
     "credit": "Jurii",
     "license": "https://creativecommons.org/licenses/by/3.0/",
     "licenseName": "CC BY 3.0",
-    "caption": "アクリルで保護されたガラスアンプル内の液体臭素",
+    "caption": "保護されたガラスアンプル内の液体臭素（原資料の説明）",
     "originalSize": [
       1384,
       1384
     ],
     "page": "https://commons.wikimedia.org/wiki/File:Bromine-ampoule.jpg",
-    "note": "液体の見た目は光路長・照明などで異なる。有害なため写真での観察に限定。",
+    "note": "液体の見た目は光路長・照明などで異なる。有害なため写真での観察に限定。 画像取得・寸法・SHA-256・目視確認済み。",
     "checked": "2026-12-11",
-    "status": "source-checked-pending-image-review"
+    "status": "accepted-visual"
   },
   {
     "z": 38,
@@ -110,9 +110,9 @@ export const specimenCandidates=Object.freeze([
       1044
     ],
     "page": "https://commons.wikimedia.org/wiki/File:Strontium-1.jpg",
-    "note": "原資料の保管条件を説明。赤い発光は化合物の利用例であり金属固有色ではない。",
+    "note": "原資料の保管条件を説明。赤い発光は化合物の利用例であり金属固有色ではない。 画像取得・寸法・SHA-256・目視確認済み。",
     "checked": "2026-12-11",
-    "status": "source-checked-pending-image-review"
+    "status": "accepted-visual"
   },
   {
     "z": 39,
@@ -120,15 +120,15 @@ export const specimenCandidates=Object.freeze([
     "credit": "Jurii",
     "license": "https://creativecommons.org/licenses/by/3.0/",
     "licenseName": "CC BY 3.0",
-    "caption": "アクリル中に封入されたイットリウムの樹枝状結晶",
+    "caption": "樹枝状のイットリウム結晶（原資料ではアクリル封入）",
     "originalSize": [
       1216,
       1216
     ],
     "page": "https://commons.wikimedia.org/wiki/File:Yttrium.jpg",
-    "note": "原資料に基づく標本の説明。蛍光体などは主に化合物の用途。",
+    "note": "原資料に基づく標本の説明。蛍光体などは主に化合物の用途。 画像取得・寸法・SHA-256・目視確認済み。",
     "checked": "2026-12-11",
-    "status": "source-checked-pending-image-review"
+    "status": "accepted-visual"
   },
   {
     "z": 40,
@@ -190,9 +190,9 @@ export const specimenCandidates=Object.freeze([
       3264
     ],
     "page": "https://commons.wikimedia.org/wiki/File:Indium_sample_5g.jpg",
-    "note": "透明導電膜の酸化物と金属単体を区別。元写真の回転情報は変換時に保持して向きを補正。",
+    "note": "透明導電膜の酸化物と金属単体を区別。元写真の回転情報は変換時に保持して向きを補正。 取得時の画像寸法と原資料の寸法照合に失敗したため保留。EXIF回転との関係を別途確認する。",
     "checked": "2026-12-11",
-    "status": "source-checked-pending-image-review"
+    "status": "held-dimension-mismatch"
   },
   {
     "z": 50,
@@ -206,9 +206,9 @@ export const specimenCandidates=Object.freeze([
       1144
     ],
     "page": "https://commons.wikimedia.org/wiki/File:Tin-2.jpg",
-    "note": "前回のCC0候補とは別のCC BY 3.0原資料。はんだは合金の場合がある。",
+    "note": "前回のCC0候補とは別のCC BY 3.0原資料。はんだは合金の場合がある。 画像取得・寸法・SHA-256・目視確認済み。",
     "checked": "2026-12-11",
-    "status": "source-checked-pending-image-review",
+    "status": "accepted-visual",
     "previousCandidate": {
       "z": 50,
       "file": "Tin sample.jpg",
@@ -238,9 +238,9 @@ export const specimenCandidates=Object.freeze([
       1074
     ],
     "page": "https://commons.wikimedia.org/wiki/File:Antimony-piece.jpg",
-    "note": "金属状の単体と難燃材料などの化合物用途を区別。有害性に配慮。",
+    "note": "金属状の単体と難燃材料などの化合物用途を区別。有害性に配慮。 画像取得・寸法・SHA-256・目視確認済み。",
     "checked": "2026-12-11",
-    "status": "source-checked-pending-image-review"
+    "status": "accepted-visual"
   },
   {
     "z": 52,
@@ -248,15 +248,15 @@ export const specimenCandidates=Object.freeze([
     "credit": "Hi-Res Images of Chemical Elements",
     "license": "https://creativecommons.org/licenses/by/3.0/",
     "licenseName": "CC BY 3.0",
-    "caption": "テルルの結晶",
+    "caption": "テルル結晶の表面",
     "originalSize": [
       968,
       968
     ],
     "page": "https://commons.wikimedia.org/wiki/File:Tellurium_crystals.jpg",
-    "note": "太陽電池・熱電材料の一部ではテルル化物が使われる。写真から化学組成を独自に認定しない。",
+    "note": "太陽電池・熱電材料の一部ではテルル化物が使われる。写真から化学組成を独自に認定しない。 画像取得・寸法・SHA-256・目視確認済み。",
     "checked": "2026-12-11",
-    "status": "source-checked-pending-image-review"
+    "status": "accepted-visual"
   },
   {
     "z": 53,
@@ -270,9 +270,9 @@ export const specimenCandidates=Object.freeze([
       1024
     ],
     "page": "https://commons.wikimedia.org/wiki/File:Iodine_crystals.jpg",
-    "note": "原資料にはLanthanum-138の転載情報もあるため、APIの著作者・帰属表記を採用時に確認。ヨウ素を含む化合物の用途とは区別。",
+    "note": "原資料にはLanthanum-138の転載情報もあるため、APIの著作者・帰属表記を採用時に確認。ヨウ素を含む化合物の用途とは区別。 画像取得・寸法・SHA-256・目視確認済み。",
     "checked": "2026-12-11",
-    "status": "source-checked-pending-image-review"
+    "status": "accepted-visual"
   },
   {
     "z": 73,
@@ -280,15 +280,15 @@ export const specimenCandidates=Object.freeze([
     "credit": "Jurii",
     "license": "https://creativecommons.org/licenses/by/3.0/",
     "licenseName": "CC BY 3.0",
-    "caption": "タンタルの金属片",
+    "caption": "タンタルの金属片（元画像739×739px）",
     "originalSize": [
       739,
       739
     ],
     "page": "https://commons.wikimedia.org/wiki/File:Tantalum.jpg",
-    "note": "電子部品との関連。元画像の解像度を明示。",
+    "note": "電子部品との関連。元画像の解像度を明示。 画像取得・寸法・SHA-256・目視確認済み。",
     "checked": "2026-12-11",
-    "status": "source-checked-pending-image-review"
+    "status": "accepted-visual"
   },
   {
     "z": 74,
@@ -312,15 +312,15 @@ export const specimenCandidates=Object.freeze([
     "credit": "Periodictableru",
     "license": "https://creativecommons.org/licenses/by/3.0/",
     "licenseName": "CC BY 3.0",
-    "caption": "白金の結晶",
+    "caption": "白金の結晶（原資料では気相輸送で成長）",
     "originalSize": [
       2084,
       1460
     ],
     "page": "https://commons.wikimedia.org/wiki/File:Platinum_crystals.jpg",
-    "note": "触媒や装飾に関係する金属。撮影時の結晶の形を全ての標本に一般化しない。",
+    "note": "触媒や装飾に関係する金属。撮影時の結晶の形を全ての標本に一般化しない。 画像取得・寸法・SHA-256・目視確認済み。",
     "checked": "2026-12-11",
-    "status": "source-checked-pending-image-review"
+    "status": "accepted-visual"
   },
   {
     "z": 82,
@@ -346,4 +346,4 @@ const pendingLabel=c=>c.status.startsWith("held-")?"画像未登録・採用保�
 function info(c){return '<p>'+esc(c.caption)+'</p><small>原資料：'+esc(c.credit)+' ／ '+esc(c.licenseName)+' ／ '+c.originalSize.join(" × ")+' px</small><p class="spc-note">'+esc(c.note)+'</p>'+(c.previousCandidate?'<details><summary>以前の候補と保留理由</summary><p>'+esc(c.previousCandidate.note)+'</p><a href="'+esc(c.previousCandidate.page)+'" target="_blank" rel="noopener noreferrer">以前の原資料 ›</a></details>':"")+'<a class="btn" href="'+esc(c.page)+'" target="_blank" rel="noopener noreferrer">Commonsの原資料を見る ›</a>';}
 export function specimenCandidateDetail(z){const c=specimenCandidate(z);return c?'<aside class="spc-detail" data-spc-z="'+z+'"><strong>外部の標本資料候補（図鑑未登録）</strong>'+info(c)+'<p class="spc-note">図鑑に未登録の資料候補です。画像の取得・照合・目視確認が完了するまでは採用しません。</p></aside>':"";}
 export function specimenCandidateEntry(){const n=pendingSpecimenCandidates().length;return '<section class="panel spc-entry"><div><small>SPECIMEN SOURCE INDEX</small><h2>未収録元素の標本資料を探す</h2><p>外部資料候補 '+n+'元素。採用済みの図鑑写真とは別に表示します。</p></div><a class="btn" href="#gallery/specimen-candidates">原資料候補一覧へ ›</a></section>';}
-export function specimenCandidatePage(){const rows=pendingSpecimenCandidates();return '<section class="spc-shell"><header class="gallery-museum-head"><div class="eyebrow">SPECIMEN SOURCE INDEX</div><h1>標本写真の原資料候補</h1><p>画像の取得・審査待ちの候補です。以前の候補の保留理由も確認できます。外部リンクはオンラインで開きます。</p><a class="btn back" href="#atlas">元素図鑑へ ›</a> <a class="btn back" href="#gallery">採用済み写真の展示へ ›</a></header><div class="spc-grid">'+rows.map(c=>'<article class="panel spc-card" data-spc-z="'+c.z+'"><div class="spc-head"><span aria-hidden="true">'+esc(byZ[c.z].symbol)+'</span><div><small>原子番号 '+c.z+'</small><h2>'+esc(byZ[c.z].name)+'</h2></div></div>'+info(c)+'<p class="spc-note">'+esc(pendingLabel(c))+'</p><a href="#element/'+c.z+'">元素図鑑へ ›</a></article>').join("")+'</div><p class="spc-note">写真の原資料説明は撮影時の状態を示します。画像・キャプションを科学的に精査してから正式採用します。実物の採集や実験を求めません。確認日 2026-12-11。</p></section>';}
+export function specimenCandidatePage(){const rows=pendingSpecimenCandidates();return '<section class="spc-shell"><header class="gallery-museum-head"><div class="eyebrow">SPECIMEN SOURCE INDEX</div><h1>標本写真の原資料候補</h1><p>未登録の候補について、取得・審査状況と保留理由を確認できます。外部リンクはオンラインで開きます。</p><a class="btn back" href="#atlas">元素図鑑へ ›</a> <a class="btn back" href="#gallery">採用済み写真の展示へ ›</a></header><div class="spc-grid">'+rows.map(c=>'<article class="panel spc-card" data-spc-z="'+c.z+'"><div class="spc-head"><span aria-hidden="true">'+esc(byZ[c.z].symbol)+'</span><div><small>原子番号 '+c.z+'</small><h2>'+esc(byZ[c.z].name)+'</h2></div></div>'+info(c)+'<p class="spc-note">'+esc(pendingLabel(c))+'</p><a href="#element/'+c.z+'">元素図鑑へ ›</a></article>').join("")+'</div><p class="spc-note">写真の原資料説明は撮影時の状態を示します。画像・キャプションを科学的に精査してから正式採用します。実物の採集や実験を求めません。確認日 2026-12-11。</p></section>';}

@@ -3,6 +3,8 @@ import {byZ} from "./elements.js";
 import {verifiedPhotos} from "./verified-photos.js";
 import {formatMetric,propertyReference} from "./compare.js";
 export const specimenRooms=[
+ {id:"technology",title:"電子・光・触媒を支える元素",subtitle:"半導体や機能材料につながる標本",ids:[27,32,39,50,51,52,73,78],cover:78,prompt:"金属状の光沢、結晶、凹凸を見つけよう。用途の説明を読み、単体と化合物・合金の違いも考えよう。",note:"写真は撮影時の標本。電子部品には化合物や合金も使われる。色・光沢だけでは組成や純度は判断できない。",lab:"lab/crystal",labLabel:"粒子の配列を学ぶ"},
+ {id:"stored-samples",title:"液体・結晶・保管条件",subtitle:"臭素・ストロンチウム・ヨウ素",ids:[35,38,53],cover:35,prompt:"写真の状態と容器、キャプションを比較しよう。単体の状態は温度や圧力によって変わる。",note:"液体臭素、油中のストロンチウム、ヨウ素結晶の写真。実物の採集・開封・加熱・取り扱いは行わない。",lab:"lab/temperature",labLabel:"温度と状態変化を調べる"},
  {id:"metal-surfaces",title:"金属標本の形と表面",subtitle:"容器・結晶・酸化した表面を観察する",ids:[23,25,40,41,42,74,82],cover:42,prompt:"金属片、容器入り標本、棒の形や表面を比べよう。",note:"写真の表面には酸化や撮影条件の影響がある。マンガンは元画像が小さめ。写真から純度や硬さを断定しない。鉛などを実際に採集・扱わない。",lab:"lab/density",labLabel:"資料値で重さを比べる"},
  {id:"glow",title:"光る放電管",subtitle:"光の色の違いを見つける",ids:[1,2,7,10,18],cover:10,prompt:"放電管の写真を見比べよう。光の色や明るい部分にどんな違いが見える？",note:"放電中の光の写真。通常の気体の色や定量的なスペクトルを示すものではない。撮影条件も異なる。",lab:"lab/spectrum",labLabel:"発光スペクトルを調べる"},
  {id:"conditions",title:"特別な条件の標本",subtitle:"温度や容器に注目する",ids:[3,8,9,17],cover:8,prompt:"写真の説明を読んで、どんな条件で観察されているか比べよう。",note:"極低温の液体、アルゴン中の金属、密閉標本を含む。常温の状態と写真の状態は同じとは限らない。実物を扱わない。",lab:"lab/temperature",labLabel:"温度と状態変化を調べる"},
@@ -28,7 +30,9 @@ export const specimenPresets=[
  {id:"glow",label:"放電管の光",ids:[2,10,18],prompt:"発光色の違いを観察しよう。通常の気体の色や定量的なスペクトルとは区別しよう。"},
  {id:"conditions",label:"液体・密閉標本",ids:[8,9,17],prompt:"極低温や密閉など、キャプションにある観察条件に注目しよう。"},
  {id:"diversity",label:"色と表面の違い",ids:[6,16,83],prompt:"色や形を比べ、同素体や酸化膜などの影響について調べよう。"},
- {id:"surface",label:"表面と形の違い",ids:[25,42,74],prompt:"金属片・結晶・棒の形と光沢を比べよう。酸化した表面と金属固有の色は区別する。"}
+ {id:"surface",label:"表面と形の違い",ids:[25,42,74],prompt:"金属片・結晶・棒の形と光沢を比べよう。酸化した表面と金属固有の色は区別する。"},
+ {id:"technology",label:"機能材料につながる標本",ids:[32,52,78],prompt:"光沢や結晶の形を観察し、単体と利用される材料の違いを考えよう。"},
+ {id:"stored",label:"液体と保管条件",ids:[35,38,53],prompt:"容器・状態・撮影条件を区別しよう。実物を扱わない。"}
 ];
 const validPhoto=z=>Number.isInteger(z)&&Object.hasOwn(verifiedPhotos,z);
 export const normalizeSpecimenSelection=ids=>[...new Set(Array.isArray(ids)?ids.filter(validPhoto):[])].slice(0,3);
