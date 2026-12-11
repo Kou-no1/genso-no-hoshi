@@ -108,3 +108,6 @@ rc.27 CI全4工程合格（48688133281）。5テーマそれぞれにHTML/CSSに
 
 ## rc.29 展示概念画の登録・表示基盤
 rc.28 CI全4工程合格（48690096628）。既存の科学博物館概念画を身の回りミュージアムの入口に追加。5テーマ用の独立した概念画表示を実装し、模式図や元素写真とは分離。素材台帳、WebP寸法・SHA256検査、PWAキャッシュ登録、画像欠落時のフォールバック、レビューCSVを追加。新規スマートフォン原画は生成済みだが、画像バイナリをGitHubへ転送できていないため台帳は空のまま。別途提供するWebPとメタデータを、目視確認の上、node scripts/register-everyday-art.mjs metadata.json phone.webp --approve-concept でローカル登録できる。CI・実機確認・本番反映は未完了。
+
+## rc.30 展示素材の一括登録とCI安定化
+rc.29は単体テスト・Chromiumの画面/印刷QA・WebKit互換性は合格、Chromium互換性ジョブがUbuntu 26.04のフォント依存パッケージ不足で失敗。Ubuntu 24.04に固定し、apt再試行を設定。素材登録を複数の候補の事前検証・原本SHA検査・dry-run・版番号一括更新・通常I/Oエラー時の復元に対応。素材パックの manifest.json を node scripts/register-everyday-art.mjs --batch manifest.json --approve-concept --dry-run で確認後、--dry-runなしで登録する。スマートフォン・充電池の原画は別配布、登録済み扱いにしない。人体の文字入りポスターは不採用、他3テーマの単独原画は未完成。科学監修、実機、本番反映は未実施。
