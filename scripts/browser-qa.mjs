@@ -59,6 +59,7 @@ try{
  assert.equal(await p.evaluate(()=>localStorage.getItem('manabitane.genso.v1')),galleryBefore);
  report.interactions.push('specimen comparison selection, limit, clear, presets, focus, unchanged save');
  await go(p,'gallery');await p.locator('.em-entry').click();await p.locator('.em-nav').waitFor();
+ await p.waitForFunction(()=>document.querySelector('.em-museum-scene img')?.naturalWidth>0);
  assert.equal(await p.locator('.em-room').count(),5);
  for(const id of ['phone','battery','body','car','building']){
   await p.locator('.em-room[href="#gallery/everyday/'+id+'"]').click();

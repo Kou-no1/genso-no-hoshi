@@ -317,3 +317,6 @@ main:focus,main:focus-visible{outline:none!important}.element-intro{margin:15px 
 @media(max-width:520px){.em-diagram-panel{padding:10px}.em-blueprint{height:245px}.em-hotspot{width:46px;height:46px;font-size:19px}.em-diagram-legend{grid-template-columns:1fr;gap:5px}}
 
 .em-shape.car-light{left:36%;top:41%;width:25%;height:16%;border:2px solid #d7e5ed;border-radius:5px;background:repeating-linear-gradient(135deg,#8aa6b8 0 7px,#597e95 7px 9px)}
+
+/* rc.29: artwork remains a separate visual experience from the accurate hotspot map. */
+.em-concept-figure,.em-museum-scene{margin:0 0 18px;border-radius:14px;overflow:hidden;border:1px solid #8ca9bc;background:#142e44;color:#f4f8fb;min-width:0}.em-concept-figure img,.em-museum-scene img{display:block;width:100%;height:auto;max-height:650px;object-fit:contain}.em-concept-figure img[hidden],.em-concept-fallback[hidden]{display:none}.em-concept-fallback{padding:24px;line-height:1.6}.em-concept-figure figcaption,.em-museum-scene figcaption{display:grid;gap:5px;padding:10px 14px;color:#e2eff6;font-size:12px;line-height:1.6}.em-concept-figure figcaption strong{font-size:14px;color:#fff}.em-museum-scene img{aspect-ratio:835/470}
