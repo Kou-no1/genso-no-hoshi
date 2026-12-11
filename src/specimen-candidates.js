@@ -302,9 +302,9 @@ export const specimenCandidates=Object.freeze([
       2536
     ],
     "page": "https://commons.wikimedia.org/wiki/File:Rhodium_(Element_-_45)_1.jpg",
-    "note": "原資料の元素名と標本の種類・展示ラベルを目視で照合する。ラベルの値や写真の色から純度・物性を断定しない。",
+    "note": "原資料の元素名と標本の種類・展示ラベルを目視で照合する。ラベルの値や写真の色から純度・物性を断定しない。 標本が小さく、展示ラベルと容器の占有面積が大きい。実物の表面を観察しにくいため保留。 画像取得・寸法・SHA-256・目視審査済み。",
     "checked": "2026-12-12",
-    "status": "source-checked-pending-image-review"
+    "status": "held-visual-quality"
   },
   {
     "z": 46,
@@ -600,15 +600,15 @@ export const specimenCandidates=Object.freeze([
     "credit": "Hi-Res Images of Chemical Elements",
     "license": "https://creativecommons.org/licenses/by/3.0/",
     "licenseName": "CC BY 3.0",
-    "caption": "表面が弱く酸化したユウロピウム金属標本",
+    "caption": "ガラス管中のユウロピウム金属片（原資料では弱い表面酸化）",
     "originalSize": [
       1084,
       1084
     ],
     "page": "https://commons.wikimedia.org/wiki/File:Weakly_oxidized_europium%2C_hence_slightly_yellowish%2C_1.5_grams.jpg",
-    "note": "原資料にある表面酸化を明示。発光材料の化合物と金属単体を区別する。",
+    "note": "原資料にある表面酸化を明示。発光材料の化合物と金属単体を区別する。 封入管の中の金属片の形が明瞭。表面酸化は原資料の記述に基づく。 画像取得・寸法・SHA-256・目視審査済み。",
     "checked": "2026-12-12",
-    "status": "source-checked-pending-image-review"
+    "status": "accepted-visual"
   },
   {
     "z": 64,
@@ -632,15 +632,15 @@ export const specimenCandidates=Object.freeze([
     "credit": "James St. John",
     "license": "https://creativecommons.org/licenses/by/2.0/",
     "licenseName": "CC BY 2.0",
-    "caption": "テルビウムの元素展示写真候補",
+    "caption": "容器入りテルビウム標本と展示ラベル",
     "originalSize": [
       3289,
       2936
     ],
     "page": "https://commons.wikimedia.org/wiki/File:Terbium_(Element_-_65)_1.jpg",
-    "note": "原資料の元素名と標本の種類・展示ラベルを目視で照合する。ラベルの値や写真の色から純度・物性を断定しない。",
+    "note": "原資料の元素名と標本の種類・展示ラベルを目視で照合する。ラベルの値や写真の色から純度・物性を断定しない。 容器入り金属片の形状が明瞭。展示ラベルの数値は図鑑の標準原子量と区別する。 画像取得・寸法・SHA-256・目視審査済み。",
     "checked": "2026-12-12",
-    "status": "source-checked-pending-image-review"
+    "status": "accepted-visual"
   },
   {
     "z": 66,
@@ -696,15 +696,15 @@ export const specimenCandidates=Object.freeze([
     "credit": "James St. John",
     "license": "https://creativecommons.org/licenses/by/2.0/",
     "licenseName": "CC BY 2.0",
-    "caption": "ツリウムの元素展示写真候補",
+    "caption": "ガラス管中のツリウム標本と展示ラベル",
     "originalSize": [
       3409,
       2648
     ],
     "page": "https://commons.wikimedia.org/wiki/File:Thulium_(Element_-_69)_1.jpg",
-    "note": "原資料の元素名と標本の種類・展示ラベルを目視で照合する。ラベルの値や写真の色から純度・物性を断定しない。",
+    "note": "原資料の元素名と標本の種類・展示ラベルを目視で照合する。ラベルの値や写真の色から純度・物性を断定しない。 ガラス管の中に金属片が確認できる。ラベルや容器の反射と標本を区別する。 画像取得・寸法・SHA-256・目視審査済み。",
     "checked": "2026-12-12",
-    "status": "source-checked-pending-image-review"
+    "status": "accepted-visual"
   },
   {
     "z": 70,
@@ -712,15 +712,15 @@ export const specimenCandidates=Object.freeze([
     "credit": "James St. John",
     "license": "https://creativecommons.org/licenses/by/2.0/",
     "licenseName": "CC BY 2.0",
-    "caption": "イッテルビウムの元素展示写真候補",
+    "caption": "複数の容器に入ったイッテルビウム標本",
     "originalSize": [
       2875,
       2618
     ],
     "page": "https://commons.wikimedia.org/wiki/File:Ytterbium_(Element_-_70)_1.jpg",
-    "note": "原資料の元素名と標本の種類・展示ラベルを目視で照合する。ラベルの値や写真の色から純度・物性を断定しない。",
+    "note": "原資料の元素名と標本の種類・展示ラベルを目視で照合する。ラベルの値や写真の色から純度・物性を断定しない。 複数の容器に入った金属標本の形が明瞭。色や純度を写真だけで断定しない。 画像取得・寸法・SHA-256・目視審査済み。",
     "checked": "2026-12-12",
-    "status": "source-checked-pending-image-review"
+    "status": "accepted-visual"
   },
   {
     "z": 71,
@@ -814,9 +814,9 @@ export const specimenCandidates=Object.freeze([
       2836
     ],
     "page": "https://commons.wikimedia.org/wiki/File:Osmium_(Element_-_76)_1.jpg",
-    "note": "原資料の元素名と標本の種類・展示ラベルを目視で照合する。ラベルの値や写真の色から純度・物性を断定しない。 旧候補は標本が小さすぎたため、占有面積と細部を比較する。",
+    "note": "原資料の元素名と標本の種類・展示ラベルを目視で照合する。ラベルの値や写真の色から純度・物性を断定しない。 旧候補は標本が小さすぎたため、占有面積と細部を比較する。 標本が極めて小さく、展示ラベルや包装が中心となる。以前の保留理由も維持し、近接写真を探索する。 画像取得・寸法・SHA-256・目視審査済み。",
     "checked": "2026-12-12",
-    "status": "source-checked-pending-image-review",
+    "status": "held-visual-quality",
     "previousCandidate": {
       "z": 76,
       "file": "1.17 grams of osmium.jpg",
@@ -872,15 +872,15 @@ export const specimenCandidates=Object.freeze([
     "credit": "James St. John",
     "license": "https://creativecommons.org/licenses/by/2.0/",
     "licenseName": "CC BY 2.0",
-    "caption": "水銀の元素展示写真候補",
+    "caption": "密閉容器中の水銀標本と展示ラベル（写真資料で観察）",
     "originalSize": [
       3100,
       2747
     ],
     "page": "https://commons.wikimedia.org/wiki/File:Mercury_(Element_-_80)_1.jpg",
-    "note": "原資料の元素名と標本の種類・展示ラベルを目視で照合する。ラベルの値や写真の色から純度・物性を断定しない。 有害なため画像のみで学び、取り扱いを求めない。",
+    "note": "原資料の元素名と標本の種類・展示ラベルを目視で照合する。ラベルの値や写真の色から純度・物性を断定しない。 有害なため画像のみで学び、取り扱いを求めない。 密閉容器内の液状標本が明瞭。写真資料のみで観察し、実物の操作を求めない。 画像取得・寸法・SHA-256・目視審査済み。",
     "checked": "2026-12-12",
-    "status": "source-checked-pending-image-review"
+    "status": "accepted-visual"
   },
   {
     "z": 81,
@@ -888,15 +888,15 @@ export const specimenCandidates=Object.freeze([
     "credit": "2x910",
     "license": "https://creativecommons.org/licenses/by-sa/4.0/",
     "licenseName": "CC BY-SA 4.0",
-    "caption": "密閉容器入りのタリウム標本写真候補",
+    "caption": "密閉ガラス管中のタリウム標本（写真資料で観察）",
     "originalSize": [
       3264,
       2448
     ],
     "page": "https://commons.wikimedia.org/wiki/File:Thallium_sample.jpg",
-    "note": "有害なため写真資料のみ。容器の開封、採集、実験は行わない。純度は写真で判定しない。",
+    "note": "有害なため写真資料のみ。容器の開封、採集、実験は行わない。純度は写真で判定しない。 密閉ガラス管中の標本が確認できる。写真のみで観察し、純度は断定しない。 画像取得・寸法・SHA-256・目視審査済み。",
     "checked": "2026-12-12",
-    "status": "source-checked-pending-image-review"
+    "status": "accepted-visual"
   },
   {
     "z": 82,

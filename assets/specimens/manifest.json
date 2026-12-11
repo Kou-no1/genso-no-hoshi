@@ -1870,6 +1870,46 @@
     "reviewStatus": "accepted-visual"
   },
   {
+    "z": 63,
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Weakly_oxidized_europium%2C_hence_slightly_yellowish%2C_1.5_grams.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Weakly_oxidized_europium%2C_hence_slightly_yellowish%2C_1.5_grams.jpg",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "credit": "Hi-Res Images of Chemical Elements",
+    "sourceTitle": "Weakly oxidized europium, hence slightly yellowish, 1.5 grams.jpg",
+    "caption": "ガラス管中のユウロピウム金属片（原資料では弱い表面酸化）",
+    "kind": "容器入り標本の写真",
+    "local": "./assets/specimens/063.webp",
+    "verifiedCredit": "Hi-Res Images of Chemical Elements",
+    "verifiedLicense": "https://creativecommons.org/licenses/by/3.0/",
+    "verifiedLicenseName": "CC BY 3.0",
+    "verifiedAttribution": "",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Weakly_oxidized_europium%2C_hence_slightly_yellowish%2C_1.5_grams.jpg",
+    "originalSize": [
+      1084,
+      1084
+    ],
+    "rawSize": [
+      1084,
+      1084
+    ],
+    "orientedSize": [
+      1084,
+      1084
+    ],
+    "exifOrientation": 1,
+    "renderedSize": [
+      1084,
+      1084
+    ],
+    "sha256": "8dfc5826c9110ee66836db0d50a98159fe3c7ea9dd20fdfa106766d2bf3c9535",
+    "bytes": 79098,
+    "changes": "EXIF orientation, resize, WebP encoding; same license as original",
+    "originalSHA1": "51296f21911c730abf830142d9521d0e7b02a4ac",
+    "reviewed": "2026-12-12",
+    "reviewArtifact": 16542911080,
+    "reviewStatus": "accepted-visual"
+  },
+  {
     "z": 64,
     "url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Gadolinium-2.jpg",
     "page": "https://commons.wikimedia.org/wiki/File:Gadolinium-2.jpg",
@@ -1907,6 +1947,46 @@
     "originalSHA1": "bccc3ebb1364a0cd67bc2b30e22ae88f9734f503",
     "reviewed": "2026-12-12",
     "reviewArtifact": 16520829604,
+    "reviewStatus": "accepted-visual"
+  },
+  {
+    "z": 65,
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Terbium_%28Element_-_65%29_1.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Terbium_(Element_-_65)_1.jpg",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "credit": "James St. John",
+    "sourceTitle": "Terbium (Element - 65) 1.jpg",
+    "caption": "容器入りテルビウム標本と展示ラベル",
+    "kind": "容器入り標本の写真",
+    "local": "./assets/specimens/065.webp",
+    "verifiedCredit": "James St. John",
+    "verifiedLicense": "https://creativecommons.org/licenses/by/2.0/",
+    "verifiedLicenseName": "CC BY 2.0",
+    "verifiedAttribution": "",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Terbium_(Element_-_65)_1.jpg",
+    "originalSize": [
+      3289,
+      2936
+    ],
+    "rawSize": [
+      3289,
+      2936
+    ],
+    "orientedSize": [
+      3289,
+      2936
+    ],
+    "exifOrientation": 1,
+    "renderedSize": [
+      1800,
+      1607
+    ],
+    "sha256": "1988e0b59b1dcaf91aa7aa5226d69544f567316b9dec11939f32c33af23a6805",
+    "bytes": 690848,
+    "changes": "EXIF orientation, resize, WebP encoding; same license as original",
+    "originalSHA1": "d18c1e416c2f9d3aa91d173c60954f3892145e84",
+    "reviewed": "2026-12-12",
+    "reviewArtifact": 16542911080,
     "reviewStatus": "accepted-visual"
   },
   {
@@ -2027,6 +2107,86 @@
     "originalSHA1": "0c8c5d4a40e111ccd2097b6a1b6df9890c72f60e",
     "reviewed": "2026-12-12",
     "reviewArtifact": 16520829604,
+    "reviewStatus": "accepted-visual"
+  },
+  {
+    "z": 69,
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Thulium_%28Element_-_69%29_1.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Thulium_(Element_-_69)_1.jpg",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "credit": "James St. John",
+    "sourceTitle": "Thulium (Element - 69) 1.jpg",
+    "caption": "ガラス管中のツリウム標本と展示ラベル",
+    "kind": "容器入り標本の写真",
+    "local": "./assets/specimens/069.webp",
+    "verifiedCredit": "James St. John",
+    "verifiedLicense": "https://creativecommons.org/licenses/by/2.0/",
+    "verifiedLicenseName": "CC BY 2.0",
+    "verifiedAttribution": "",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Thulium_(Element_-_69)_1.jpg",
+    "originalSize": [
+      3409,
+      2648
+    ],
+    "rawSize": [
+      3409,
+      2648
+    ],
+    "orientedSize": [
+      3409,
+      2648
+    ],
+    "exifOrientation": 1,
+    "renderedSize": [
+      1800,
+      1398
+    ],
+    "sha256": "8fb5ed5c4329850166098b1a4d04471fe685deafa405d88014540b6e8606a4f5",
+    "bytes": 570008,
+    "changes": "EXIF orientation, resize, WebP encoding; same license as original",
+    "originalSHA1": "e04996e2cac24b81220a0e23ad21f32b3222a195",
+    "reviewed": "2026-12-12",
+    "reviewArtifact": 16542911080,
+    "reviewStatus": "accepted-visual"
+  },
+  {
+    "z": 70,
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Ytterbium_%28Element_-_70%29_1.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Ytterbium_(Element_-_70)_1.jpg",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "credit": "James St. John",
+    "sourceTitle": "Ytterbium (Element - 70) 1.jpg",
+    "caption": "複数の容器に入ったイッテルビウム標本",
+    "kind": "容器入り標本の写真",
+    "local": "./assets/specimens/070.webp",
+    "verifiedCredit": "James St. John",
+    "verifiedLicense": "https://creativecommons.org/licenses/by/2.0/",
+    "verifiedLicenseName": "CC BY 2.0",
+    "verifiedAttribution": "",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Ytterbium_(Element_-_70)_1.jpg",
+    "originalSize": [
+      2875,
+      2618
+    ],
+    "rawSize": [
+      2875,
+      2618
+    ],
+    "orientedSize": [
+      2875,
+      2618
+    ],
+    "exifOrientation": 1,
+    "renderedSize": [
+      1800,
+      1639
+    ],
+    "sha256": "d90e7d3f63b7a4e96640ba013a7eb65726dfcc70c76e9ba81abc5e6892a06ad8",
+    "bytes": 743124,
+    "changes": "EXIF orientation, resize, WebP encoding; same license as original",
+    "originalSHA1": "dfe9dfc196c85eeee15373a44efdaf5cca3e493b",
+    "reviewed": "2026-12-12",
+    "reviewArtifact": 16542911080,
     "reviewStatus": "accepted-visual"
   },
   {
@@ -2308,6 +2468,86 @@
     "sha256": "90c7977f74735b0cd27fdfee71a584c059cf30f05c5bdb51e2c717ddcc32c28b",
     "bytes": 75908,
     "changes": "EXIF orientation, resize, WebP encoding; same license as original"
+  },
+  {
+    "z": 80,
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Mercury_%28Element_-_80%29_1.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Mercury_(Element_-_80)_1.jpg",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "credit": "James St. John",
+    "sourceTitle": "Mercury (Element - 80) 1.jpg",
+    "caption": "密閉容器中の水銀標本と展示ラベル（写真資料で観察）",
+    "kind": "容器入り標本の写真",
+    "local": "./assets/specimens/080.webp",
+    "verifiedCredit": "James St. John",
+    "verifiedLicense": "https://creativecommons.org/licenses/by/2.0/",
+    "verifiedLicenseName": "CC BY 2.0",
+    "verifiedAttribution": "",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Mercury_(Element_-_80)_1.jpg",
+    "originalSize": [
+      3100,
+      2747
+    ],
+    "rawSize": [
+      3100,
+      2747
+    ],
+    "orientedSize": [
+      3100,
+      2747
+    ],
+    "exifOrientation": 1,
+    "renderedSize": [
+      1800,
+      1595
+    ],
+    "sha256": "8d8a85abe9a65f399cb8324f983177dbb341cc55e73160fb805f35e3e7eb9bb2",
+    "bytes": 569314,
+    "changes": "EXIF orientation, resize, WebP encoding; same license as original",
+    "originalSHA1": "b983fc62f7b27fdda9ef7201e58f11c44be3c276",
+    "reviewed": "2026-12-12",
+    "reviewArtifact": 16542911080,
+    "reviewStatus": "accepted-visual"
+  },
+  {
+    "z": 81,
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/56/Thallium_sample.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Thallium_sample.jpg",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "credit": "2x910",
+    "sourceTitle": "Thallium sample.jpg",
+    "caption": "密閉ガラス管中のタリウム標本（写真資料で観察）",
+    "kind": "容器入り標本の写真",
+    "local": "./assets/specimens/081.webp",
+    "verifiedCredit": "2x910",
+    "verifiedLicense": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "verifiedLicenseName": "CC BY-SA 4.0",
+    "verifiedAttribution": "",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Thallium_sample.jpg",
+    "originalSize": [
+      3264,
+      2448
+    ],
+    "rawSize": [
+      3264,
+      2448
+    ],
+    "orientedSize": [
+      3264,
+      2448
+    ],
+    "exifOrientation": 1,
+    "renderedSize": [
+      1800,
+      1350
+    ],
+    "sha256": "9f98a6248c2111243f992a55e65153c36228d0ab68252319aa8dce68914a4402",
+    "bytes": 88652,
+    "changes": "EXIF orientation, resize, WebP encoding; same license as original",
+    "originalSHA1": "a53551b58110aa3c2545a2bb93fdd57bd8007a07",
+    "reviewed": "2026-12-12",
+    "reviewArtifact": 16542911080,
+    "reviewStatus": "accepted-visual"
   },
   {
     "z": 82,

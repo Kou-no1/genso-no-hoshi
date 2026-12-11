@@ -11,9 +11,9 @@
       2634
     ],
     "page": "https://commons.wikimedia.org/wiki/File:Manganese_(Element_-_25)_1.jpg",
-    "note": "原資料の元素名と標本の種類・展示ラベルを目視で照合する。ラベルの値や写真の色から純度・物性を断定しない。",
+    "note": "原資料の元素名と標本の種類・展示ラベルを目視で照合する。ラベルの値や写真の色から純度・物性を断定しない。 既存写真は標本の占有面積が大きく金属面の凹凸を観察しやすい。新候補はガラス管とラベルが目立つため主写真の置換を保留。",
     "checked": "2026-12-12",
-    "status": "source-checked-pending-image-review",
+    "status": "held-primary-quality",
     "expectedCurrent": {
       "sha256": "d124178032c2db8a6e19e0b1ed276ef8b375051c7803bdb54531a2c3868f5e6e",
       "sourcePage": "https://commons.wikimedia.org/wiki/File:Manganese_element.jpg",
@@ -35,9 +35,9 @@
       2798
     ],
     "page": "https://commons.wikimedia.org/wiki/File:Barium_(Element_-_56)_1.jpg",
-    "note": "原資料の元素名と標本の種類・展示ラベルを目視で照合する。ラベルの値や写真の色から純度・物性を断定しない。 実物の取り扱いは行わない。",
+    "note": "原資料の元素名と標本の種類・展示ラベルを目視で照合する。ラベルの値や写真の色から純度・物性を断定しない。 実物の取り扱いは行わない。 既存は大きな塊、候補は容器中の複数の金属片が見える。形・保管の違いを比較できるため別カットとして追加し、既存を維持。",
     "checked": "2026-12-12",
-    "status": "source-checked-pending-image-review",
+    "status": "accepted-supplemental",
     "expectedCurrent": {
       "sha256": "8b31f554d9b9f7eed2af7e2bca287321ca8bc4549d28843e34375028aad558d1",
       "sourcePage": "https://commons.wikimedia.org/wiki/File:Barium.jpg",
@@ -59,9 +59,9 @@
       2711
     ],
     "page": "https://commons.wikimedia.org/wiki/File:Lanthanum_(Element_-_57)_1.jpg",
-    "note": "原資料の元素名と標本の種類・展示ラベルを目視で照合する。ラベルの値や写真の色から純度・物性を断定しない。",
+    "note": "原資料の元素名と標本の種類・展示ラベルを目視で照合する。ラベルの値や写真の色から純度・物性を断定しない。 既存は金属片の接写、新候補は容器内の複数の標本が明瞭。異なる形状を比較できるため別カットとして追加し、既存を維持。",
     "checked": "2026-12-12",
-    "status": "source-checked-pending-image-review",
+    "status": "accepted-supplemental",
     "expectedCurrent": {
       "sha256": "8c4d788f036851d226f15e49f6d0b379d955a8078b67b1d208e9b920d01e4e64",
       "sourcePage": "https://commons.wikimedia.org/wiki/File:Lanthanum.jpg",
@@ -83,9 +83,9 @@
       2497
     ],
     "page": "https://commons.wikimedia.org/wiki/File:Neodymium_(Element_-_60)_1.jpg",
-    "note": "原資料の元素名と標本の種類・展示ラベルを目視で照合する。ラベルの値や写真の色から純度・物性を断定しない。 単体と磁石材料を区別する。",
+    "note": "原資料の元素名と標本の種類・展示ラベルを目視で照合する。ラベルの値や写真の色から純度・物性を断定しない。 単体と磁石材料を区別する。 既存の金属塊と粒状標本が観察しやすく、新候補は標本が小さくガラス管とラベルが目立つため置換を保留。",
     "checked": "2026-12-12",
-    "status": "source-checked-pending-image-review",
+    "status": "held-primary-quality",
     "expectedCurrent": {
       "sha256": "109696894fb7b18896042961e05ab28c6ee2397f05312b1a99d676279188f0ed",
       "sourcePage": "https://commons.wikimedia.org/wiki/File:Neodymium.jpg",

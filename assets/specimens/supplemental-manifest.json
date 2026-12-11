@@ -1,0 +1,84 @@
+[
+  {
+    "z": 56,
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/33/Barium_%28Element_-_56%29_1.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Barium_(Element_-_56)_1.jpg",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "credit": "James St. John",
+    "sourceTitle": "Barium (Element - 56) 1.jpg",
+    "caption": "容器入りバリウムの別標本と展示ラベル",
+    "kind": "別標本の写真",
+    "local": "./assets/specimens/056-detail.webp",
+    "verifiedCredit": "James St. John",
+    "verifiedLicense": "https://creativecommons.org/licenses/by/2.0/",
+    "verifiedLicenseName": "CC BY 2.0",
+    "verifiedAttribution": "",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Barium_(Element_-_56)_1.jpg",
+    "originalSize": [
+      3322,
+      2798
+    ],
+    "rawSize": [
+      3322,
+      2798
+    ],
+    "orientedSize": [
+      3322,
+      2798
+    ],
+    "exifOrientation": 1,
+    "renderedSize": [
+      1800,
+      1516
+    ],
+    "sha256": "47ca972aeb98a2622df70323756d938bb814b7facd26c97c84c77e76bd824aab",
+    "bytes": 659174,
+    "changes": "EXIF orientation, resize, WebP encoding; same license as original",
+    "originalSHA1": "8ed0a53cb298fe40463978addd67e80014d194af",
+    "reviewed": "2026-12-12",
+    "reviewArtifact": 16542816067,
+    "reviewStatus": "accepted-supplemental",
+    "primarySHA256": "8b31f554d9b9f7eed2af7e2bca287321ca8bc4549d28843e34375028aad558d1"
+  },
+  {
+    "z": 57,
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Lanthanum_%28Element_-_57%29_1.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Lanthanum_(Element_-_57)_1.jpg",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "credit": "James St. John",
+    "sourceTitle": "Lanthanum (Element - 57) 1.jpg",
+    "caption": "容器入りランタンの別標本と展示ラベル",
+    "kind": "別標本の写真",
+    "local": "./assets/specimens/057-detail.webp",
+    "verifiedCredit": "James St. John",
+    "verifiedLicense": "https://creativecommons.org/licenses/by/2.0/",
+    "verifiedLicenseName": "CC BY 2.0",
+    "verifiedAttribution": "",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Lanthanum_(Element_-_57)_1.jpg",
+    "originalSize": [
+      3282,
+      2711
+    ],
+    "rawSize": [
+      3282,
+      2711
+    ],
+    "orientedSize": [
+      3282,
+      2711
+    ],
+    "exifOrientation": 1,
+    "renderedSize": [
+      1800,
+      1487
+    ],
+    "sha256": "4d3f06938ff30b860664ebe81376dc232201f5909f0038611516c879ddb02f6b",
+    "bytes": 512406,
+    "changes": "EXIF orientation, resize, WebP encoding; same license as original",
+    "originalSHA1": "a90a1d669db28a0568d2d99795affc734529f5df",
+    "reviewed": "2026-12-12",
+    "reviewArtifact": 16542816067,
+    "reviewStatus": "accepted-supplemental",
+    "primarySHA256": "8c4d788f036851d226f15e49f6d0b379d955a8078b67b1d208e9b920d01e4e64"
+  }
+]

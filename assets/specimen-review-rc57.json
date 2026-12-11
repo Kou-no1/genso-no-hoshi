@@ -1,0 +1,457 @@
+{
+  "checked": "2026-12-12",
+  "sourceRun": 48821200817,
+  "sourceArtifacts": [
+    {
+      "artifact": 16542911080,
+      "digest": "sha256:2c0369d86f30cd773642ad11cfe872201b50125eef525b6ae7639118a14a23bf"
+    },
+    {
+      "artifact": 16542816067,
+      "digest": "sha256:2765aa62108237a17228ebbcc12ac9b5be41eb76f692c74e591f638dda371676"
+    }
+  ],
+  "transferRun": 48830225007,
+  "decisions": [
+    {
+      "z": 45,
+      "bytes": 577308,
+      "sha256": "8d5a70e739859d168bece61dbc3523fc44b64bb5a49d413a82784d030fca18d1",
+      "gitsha": "c94be4880b8aca6cf529d831aca56e7f2546ca91",
+      "originalSHA1": "ff1b2d895f1b0ab8c766db63232c2f9de3695412",
+      "source": "https://commons.wikimedia.org/wiki/File:Rhodium_(Element_-_45)_1.jpg",
+      "originalURL": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Rhodium_%28Element_-_45%29_1.jpg",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "licenseName": "CC BY 2.0",
+      "credit": "James St. John",
+      "artistMetadata": "James St. John",
+      "attribution": "",
+      "rawSize": [
+        3386,
+        2536
+      ],
+      "orientedSize": [
+        3386,
+        2536
+      ],
+      "exifOrientation": 1,
+      "originalSize": [
+        3386,
+        2536
+      ],
+      "renderedSize": [
+        1800,
+        1348
+      ],
+      "decision": "held-visual-quality",
+      "reason": "標本が小さく、展示ラベルと容器の占有面積が大きい。実物の表面を観察しにくいため保留。",
+      "artifact": 16542911080
+    },
+    {
+      "z": 63,
+      "bytes": 79098,
+      "sha256": "8dfc5826c9110ee66836db0d50a98159fe3c7ea9dd20fdfa106766d2bf3c9535",
+      "gitsha": "da80de795a23f3c2a542e25359ca537b5026ee3b",
+      "originalSHA1": "51296f21911c730abf830142d9521d0e7b02a4ac",
+      "source": "https://commons.wikimedia.org/wiki/File:Weakly_oxidized_europium%2C_hence_slightly_yellowish%2C_1.5_grams.jpg",
+      "originalURL": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Weakly_oxidized_europium%2C_hence_slightly_yellowish%2C_1.5_grams.jpg",
+      "license": "https://creativecommons.org/licenses/by/3.0/",
+      "licenseName": "CC BY 3.0",
+      "credit": "Hi-Res Images of Chemical Elements",
+      "artistMetadata": "Hi-Res Images of Chemical Elements",
+      "attribution": "",
+      "rawSize": [
+        1084,
+        1084
+      ],
+      "orientedSize": [
+        1084,
+        1084
+      ],
+      "exifOrientation": 1,
+      "originalSize": [
+        1084,
+        1084
+      ],
+      "renderedSize": [
+        1084,
+        1084
+      ],
+      "decision": "accepted-visual",
+      "reason": "封入管の中の金属片の形が明瞭。表面酸化は原資料の記述に基づく。",
+      "artifact": 16542911080
+    },
+    {
+      "z": 65,
+      "bytes": 690848,
+      "sha256": "1988e0b59b1dcaf91aa7aa5226d69544f567316b9dec11939f32c33af23a6805",
+      "gitsha": "b7a38140febd83a8b5fd797906119cf0ec4678d0",
+      "originalSHA1": "d18c1e416c2f9d3aa91d173c60954f3892145e84",
+      "source": "https://commons.wikimedia.org/wiki/File:Terbium_(Element_-_65)_1.jpg",
+      "originalURL": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Terbium_%28Element_-_65%29_1.jpg",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "licenseName": "CC BY 2.0",
+      "credit": "James St. John",
+      "artistMetadata": "James St. John",
+      "attribution": "",
+      "rawSize": [
+        3289,
+        2936
+      ],
+      "orientedSize": [
+        3289,
+        2936
+      ],
+      "exifOrientation": 1,
+      "originalSize": [
+        3289,
+        2936
+      ],
+      "renderedSize": [
+        1800,
+        1607
+      ],
+      "decision": "accepted-visual",
+      "reason": "容器入り金属片の形状が明瞭。展示ラベルの数値は図鑑の標準原子量と区別する。",
+      "artifact": 16542911080
+    },
+    {
+      "z": 69,
+      "bytes": 570008,
+      "sha256": "8fb5ed5c4329850166098b1a4d04471fe685deafa405d88014540b6e8606a4f5",
+      "gitsha": "d53762c5fd0bf139a397715dbb52cbb01d293abf",
+      "originalSHA1": "e04996e2cac24b81220a0e23ad21f32b3222a195",
+      "source": "https://commons.wikimedia.org/wiki/File:Thulium_(Element_-_69)_1.jpg",
+      "originalURL": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Thulium_%28Element_-_69%29_1.jpg",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "licenseName": "CC BY 2.0",
+      "credit": "James St. John",
+      "artistMetadata": "James St. John",
+      "attribution": "",
+      "rawSize": [
+        3409,
+        2648
+      ],
+      "orientedSize": [
+        3409,
+        2648
+      ],
+      "exifOrientation": 1,
+      "originalSize": [
+        3409,
+        2648
+      ],
+      "renderedSize": [
+        1800,
+        1398
+      ],
+      "decision": "accepted-visual",
+      "reason": "ガラス管の中に金属片が確認できる。ラベルや容器の反射と標本を区別する。",
+      "artifact": 16542911080
+    },
+    {
+      "z": 70,
+      "bytes": 743124,
+      "sha256": "d90e7d3f63b7a4e96640ba013a7eb65726dfcc70c76e9ba81abc5e6892a06ad8",
+      "gitsha": "173c96e87d49c49225697f4df7b54b4b6ecdb324",
+      "originalSHA1": "dfe9dfc196c85eeee15373a44efdaf5cca3e493b",
+      "source": "https://commons.wikimedia.org/wiki/File:Ytterbium_(Element_-_70)_1.jpg",
+      "originalURL": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Ytterbium_%28Element_-_70%29_1.jpg",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "licenseName": "CC BY 2.0",
+      "credit": "James St. John",
+      "artistMetadata": "James St. John",
+      "attribution": "",
+      "rawSize": [
+        2875,
+        2618
+      ],
+      "orientedSize": [
+        2875,
+        2618
+      ],
+      "exifOrientation": 1,
+      "originalSize": [
+        2875,
+        2618
+      ],
+      "renderedSize": [
+        1800,
+        1639
+      ],
+      "decision": "accepted-visual",
+      "reason": "複数の容器に入った金属標本の形が明瞭。色や純度を写真だけで断定しない。",
+      "artifact": 16542911080
+    },
+    {
+      "z": 76,
+      "bytes": 579662,
+      "sha256": "91c13908d8fdee032febb3502c1c59200bb8708bef1c7ac4686749f705781c52",
+      "gitsha": "8bb9246704bf4c2adf85246fd1bd71493b931956",
+      "originalSHA1": "67e6d93b90fc9ebe5fd7b7e8ba61d498193bbe36",
+      "source": "https://commons.wikimedia.org/wiki/File:Osmium_(Element_-_76)_1.jpg",
+      "originalURL": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Osmium_%28Element_-_76%29_1.jpg",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "licenseName": "CC BY 2.0",
+      "credit": "James St. John",
+      "artistMetadata": "James St. John",
+      "attribution": "",
+      "rawSize": [
+        3133,
+        2836
+      ],
+      "orientedSize": [
+        3133,
+        2836
+      ],
+      "exifOrientation": 1,
+      "originalSize": [
+        3133,
+        2836
+      ],
+      "renderedSize": [
+        1800,
+        1629
+      ],
+      "decision": "held-visual-quality",
+      "reason": "標本が極めて小さく、展示ラベルや包装が中心となる。以前の保留理由も維持し、近接写真を探索する。",
+      "artifact": 16542911080
+    },
+    {
+      "z": 80,
+      "bytes": 569314,
+      "sha256": "8d8a85abe9a65f399cb8324f983177dbb341cc55e73160fb805f35e3e7eb9bb2",
+      "gitsha": "75f03d3211812174b5d2b9167a69147b70cadfe4",
+      "originalSHA1": "b983fc62f7b27fdda9ef7201e58f11c44be3c276",
+      "source": "https://commons.wikimedia.org/wiki/File:Mercury_(Element_-_80)_1.jpg",
+      "originalURL": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Mercury_%28Element_-_80%29_1.jpg",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "licenseName": "CC BY 2.0",
+      "credit": "James St. John",
+      "artistMetadata": "James St. John",
+      "attribution": "",
+      "rawSize": [
+        3100,
+        2747
+      ],
+      "orientedSize": [
+        3100,
+        2747
+      ],
+      "exifOrientation": 1,
+      "originalSize": [
+        3100,
+        2747
+      ],
+      "renderedSize": [
+        1800,
+        1595
+      ],
+      "decision": "accepted-visual",
+      "reason": "密閉容器内の液状標本が明瞭。写真資料のみで観察し、実物の操作を求めない。",
+      "artifact": 16542911080
+    },
+    {
+      "z": 81,
+      "bytes": 88652,
+      "sha256": "9f98a6248c2111243f992a55e65153c36228d0ab68252319aa8dce68914a4402",
+      "gitsha": "133aed78e3baece5cf58a99f2c26ffc1be6e3bdd",
+      "originalSHA1": "a53551b58110aa3c2545a2bb93fdd57bd8007a07",
+      "source": "https://commons.wikimedia.org/wiki/File:Thallium_sample.jpg",
+      "originalURL": "https://upload.wikimedia.org/wikipedia/commons/5/56/Thallium_sample.jpg",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "licenseName": "CC BY-SA 4.0",
+      "credit": "2x910",
+      "artistMetadata": "2x910",
+      "attribution": "",
+      "rawSize": [
+        3264,
+        2448
+      ],
+      "orientedSize": [
+        3264,
+        2448
+      ],
+      "exifOrientation": 1,
+      "originalSize": [
+        3264,
+        2448
+      ],
+      "renderedSize": [
+        1800,
+        1350
+      ],
+      "decision": "accepted-visual",
+      "reason": "密閉ガラス管中の標本が確認できる。写真のみで観察し、純度は断定しない。",
+      "artifact": 16542911080
+    },
+    {
+      "z": 25,
+      "bytes": 752928,
+      "sha256": "931a01b29da427dba54ebeee4bd258a90bbf2bd645b5192d9cf28a130240a546",
+      "gitsha": "d1339b95e4121a564315b00d3c9fbae6a288ef88",
+      "originalSHA1": "f96d4d4d87d80626e0355854da637dd2768d22ab",
+      "source": "https://commons.wikimedia.org/wiki/File:Manganese_(Element_-_25)_1.jpg",
+      "originalURL": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Manganese_%28Element_-_25%29_1.jpg",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "licenseName": "CC BY 2.0",
+      "credit": "James St. John",
+      "artistMetadata": "James St. John",
+      "attribution": "",
+      "rawSize": [
+        3037,
+        2634
+      ],
+      "orientedSize": [
+        3037,
+        2634
+      ],
+      "exifOrientation": 1,
+      "originalSize": [
+        3037,
+        2634
+      ],
+      "renderedSize": [
+        1800,
+        1561
+      ],
+      "decision": "held-primary-quality",
+      "reason": "既存写真は標本の占有面積が大きく金属面の凹凸を観察しやすい。新候補はガラス管とラベルが目立つため主写真の置換を保留。",
+      "artifact": 16542816067,
+      "expectedCurrent": {
+        "sha256": "d124178032c2db8a6e19e0b1ed276ef8b375051c7803bdb54531a2c3868f5e6e",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Manganese_element.jpg",
+        "renderedSize": [
+          667,
+          500
+        ]
+      }
+    },
+    {
+      "z": 56,
+      "bytes": 659174,
+      "sha256": "47ca972aeb98a2622df70323756d938bb814b7facd26c97c84c77e76bd824aab",
+      "gitsha": "ca8ac6230cb8c7081a3760238d91b9f9a867391a",
+      "originalSHA1": "8ed0a53cb298fe40463978addd67e80014d194af",
+      "source": "https://commons.wikimedia.org/wiki/File:Barium_(Element_-_56)_1.jpg",
+      "originalURL": "https://upload.wikimedia.org/wikipedia/commons/3/33/Barium_%28Element_-_56%29_1.jpg",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "licenseName": "CC BY 2.0",
+      "credit": "James St. John",
+      "artistMetadata": "James St. John",
+      "attribution": "",
+      "rawSize": [
+        3322,
+        2798
+      ],
+      "orientedSize": [
+        3322,
+        2798
+      ],
+      "exifOrientation": 1,
+      "originalSize": [
+        3322,
+        2798
+      ],
+      "renderedSize": [
+        1800,
+        1516
+      ],
+      "decision": "accepted-supplemental",
+      "reason": "既存は大きな塊、候補は容器中の複数の金属片が見える。形・保管の違いを比較できるため別カットとして追加し、既存を維持。",
+      "artifact": 16542816067,
+      "expectedCurrent": {
+        "sha256": "8b31f554d9b9f7eed2af7e2bca287321ca8bc4549d28843e34375028aad558d1",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Barium.jpg",
+        "renderedSize": [
+          600,
+          700
+        ]
+      }
+    },
+    {
+      "z": 57,
+      "bytes": 512406,
+      "sha256": "4d3f06938ff30b860664ebe81376dc232201f5909f0038611516c879ddb02f6b",
+      "gitsha": "d812149248a37d220e352fb0f6dd12bd4bfb094e",
+      "originalSHA1": "a90a1d669db28a0568d2d99795affc734529f5df",
+      "source": "https://commons.wikimedia.org/wiki/File:Lanthanum_(Element_-_57)_1.jpg",
+      "originalURL": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Lanthanum_%28Element_-_57%29_1.jpg",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "licenseName": "CC BY 2.0",
+      "credit": "James St. John",
+      "artistMetadata": "James St. John",
+      "attribution": "",
+      "rawSize": [
+        3282,
+        2711
+      ],
+      "orientedSize": [
+        3282,
+        2711
+      ],
+      "exifOrientation": 1,
+      "originalSize": [
+        3282,
+        2711
+      ],
+      "renderedSize": [
+        1800,
+        1487
+      ],
+      "decision": "accepted-supplemental",
+      "reason": "既存は金属片の接写、新候補は容器内の複数の標本が明瞭。異なる形状を比較できるため別カットとして追加し、既存を維持。",
+      "artifact": 16542816067,
+      "expectedCurrent": {
+        "sha256": "8c4d788f036851d226f15e49f6d0b379d955a8078b67b1d208e9b920d01e4e64",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Lanthanum.jpg",
+        "renderedSize": [
+          672,
+          672
+        ]
+      }
+    },
+    {
+      "z": 60,
+      "bytes": 713054,
+      "sha256": "fa825c2d50e70f21a977ff6a7a7dad950b5b13ef6dce945b8783e63da900f960",
+      "gitsha": "685399fa48d0841af7aa99059f83c167e00fa56a",
+      "originalSHA1": "cfb1dab82a20bfe1120973077b89ecae4cbd3edf",
+      "source": "https://commons.wikimedia.org/wiki/File:Neodymium_(Element_-_60)_1.jpg",
+      "originalURL": "https://upload.wikimedia.org/wikipedia/commons/6/68/Neodymium_%28Element_-_60%29_1.jpg",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "licenseName": "CC BY 2.0",
+      "credit": "James St. John",
+      "artistMetadata": "James St. John",
+      "attribution": "",
+      "rawSize": [
+        2950,
+        2497
+      ],
+      "orientedSize": [
+        2950,
+        2497
+      ],
+      "exifOrientation": 1,
+      "originalSize": [
+        2950,
+        2497
+      ],
+      "renderedSize": [
+        1800,
+        1524
+      ],
+      "decision": "held-primary-quality",
+      "reason": "既存の金属塊と粒状標本が観察しやすく、新候補は標本が小さくガラス管とラベルが目立つため置換を保留。",
+      "artifact": 16542816067,
+      "expectedCurrent": {
+        "sha256": "109696894fb7b18896042961e05ab28c6ee2397f05312b1a99d676279188f0ed",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Neodymium.jpg",
+        "renderedSize": [
+          500,
+          667
+        ]
+      }
+    }
+  ]
+}
