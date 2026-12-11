@@ -1,0 +1,44 @@
+# Temporary transfer of reviewed files, creates content-addressed blobs only.
+name: Reviewed specimen blob transfer
+on:
+  push:
+    branches:
+      - review/master-v27-classroom-test-visual
+    paths:
+      - .github/workflows/specimen-reviewed-transfer.yml
+permissions:
+  actions: read
+  contents: write
+jobs:
+  blobs:
+    if: github.repository == 'Kou-no1/genso-no-hoshi' && github.ref == 'refs/heads/review/master-v27-classroom-test-visual'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: specimen-candidate-review
+          run-id: 48758733207
+          repository: Kou-no1/genso-no-hoshi
+          github-token: ${{ github.token }}
+          path: reviewed-specimens
+      - name: Verify reviewed bytes and create immutable blobs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import hashlib, pathlib, json, base64, subprocess
+          approved = [[33,178120,"a207e39380319128e247be1b421611a7cdc67c27e814f1f796dae38e1fad7062","1d3fb5a5af37755fae7611849cba6a1a68c0a4ba"],[34,332656,"5eecc4563da5c33da654ae1f1b3e32037526c4eab45ba9d647703f9dd8c63815","1c9051e452ac93cda6a92192336aec453c0a7f0c"],[55,169190,"d5cb2973003f5d2916024c3d1a365f196f625753b38cb589c34fff800fd440ba","adfaf7e20cb72cc04a7fcea715b4a81596ae14f2"],[56,43860,"8b31f554d9b9f7eed2af7e2bca287321ca8bc4549d28843e34375028aad558d1","7435dab933e55e6318bdcbcbc5d4851d291ad859"],[59,82376,"6815657aa36f5650dcbd89675fee54c3df71dd483d81744da8bcdb3789cd7b97","e5dd0566aa901af2b73308b1402558ae2579c147"],[72,33840,"95bfd0f49a8dc249f3002a9f865fdc3072cd7eed2610993300c7fecd42d28be2","2c6a0156ae49f386f5d66b5414c49cd5765d4239"],[77,125752,"7375ef99353e2a083353e37ee861a5ee8522ae54abd7c5283707f5f011305655","dedb63bb9706d286eb206e9b2fe422b07c07d765"]]
+          root=pathlib.Path('reviewed-specimens')
+          staged={r['z']:r for r in json.loads((root/'report.json').read_text())['staged']}
+          for z,size,digest,gitsha in approved:
+              data=(root/f'{z:03}.webp').read_bytes()
+              assert len(data)==size and hashlib.sha256(data).hexdigest()==digest
+              assert data[:4]==b'RIFF' and data[8:12]==b'WEBP'
+              assert staged[z]['sha256']==digest and staged[z]['gitBlobSHA1']==gitsha
+              assert hashlib.sha1(b'blob '+str(size).encode()+b'\0'+data).hexdigest()==gitsha
+              body=json.dumps({'content':base64.b64encode(data).decode(),'encoding':'base64'})
+              result=subprocess.run(['gh','api','--method','POST','repos/Kou-no1/genso-no-hoshi/git/blobs','--input','-'],input=body,text=True,check=True,capture_output=True)
+              assert json.loads(result.stdout)['sha']==gitsha
+              print('VERIFIED_BLOB',z,gitsha,flush=True)
+          PY
