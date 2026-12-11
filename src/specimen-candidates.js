@@ -164,19 +164,35 @@ export const specimenCandidates=Object.freeze([
   },
   {
     "z": 37,
-    "file": "Rubidium.jpg",
-    "credit": "Choij",
-    "license": "https://creativecommons.org/publicdomain/mark/1.0/",
-    "licenseName": "Public domain",
-    "caption": "アルゴンで保護されたルビジウム金属",
+    "file": "Rb5.JPG",
+    "credit": "Dnn87",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "licenseName": "CC BY 3.0",
+    "caption": "ガラス管に封入された液体ルビジウムの写真候補",
     "originalSize": [
-      1419,
-      1561
+      4000,
+      3000
     ],
-    "page": "https://commons.wikimedia.org/wiki/File:Rubidium.jpg",
-    "note": "撮影時の保護条件を示す。反応性が高いため実物の取り扱い・採集は行わない。 容器の占める面積が大きく、金属標本が小さく暗く見える。高視認性の代替資料を探す。 画像取得・寸法・SHA-256・目視審査済み。",
+    "page": "https://commons.wikimedia.org/wiki/File:Rb5.JPG",
+    "note": "原資料は液体状態と説明。管内の着色は酸化物等の影響もあるため、単体の固有色と断定しない。以前の保留候補より標本が見やすいか要目視確認。危険物の取り扱いは求めない。",
     "checked": "2026-12-11",
-    "status": "held-visual-quality"
+    "status": "source-checked-pending-image-review",
+    "previousCandidate": {
+      "z": 37,
+      "file": "Rubidium.jpg",
+      "credit": "Choij",
+      "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "licenseName": "Public domain",
+      "caption": "アルゴンで保護されたルビジウム金属",
+      "originalSize": [
+        1419,
+        1561
+      ],
+      "page": "https://commons.wikimedia.org/wiki/File:Rubidium.jpg",
+      "note": "撮影時の保護条件を示す。反応性が高いため実物の取り扱い・採集は行わない。 容器の占める面積が大きく、金属標本が小さく暗く見える。高視認性の代替資料を探す。 画像取得・寸法・SHA-256・目視審査済み。",
+      "checked": "2026-12-11",
+      "status": "held-visual-quality"
+    }
   },
   {
     "z": 38,
@@ -532,19 +548,115 @@ export const specimenCandidates=Object.freeze([
   },
   {
     "z": 62,
-    "file": "Samarium.jpg",
-    "credit": "Choij",
-    "license": "https://creativecommons.org/publicdomain/mark/1.0/",
-    "licenseName": "Public domain",
-    "caption": "アルゴンで保護されたサマリウム金属塊",
+    "file": "Samarium.ვკ.jpg",
+    "credit": "Vano3333",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "licenseName": "CC BY-SA 4.0",
+    "caption": "サマリウム金属の標本写真候補",
     "originalSize": [
-      1178,
-      1461
+      960,
+      960
     ],
-    "page": "https://commons.wikimedia.org/wiki/File:Samarium.jpg",
-    "note": "サマリウムを含む磁石材料と単体標本を区別する。 着色容器越しに金属塊の形や表面が明瞭に見えない。代替資料を探す。 画像取得・寸法・SHA-256・目視審査済み。",
+    "page": "https://commons.wikimedia.org/wiki/File:Samarium.%E1%83%95%E1%83%99.jpg",
+    "note": "以前の保留理由を保持。単体標本か、容器・反射・背景を含めて目視審査する。磁石材料や化合物の写真とは区別する。",
     "checked": "2026-12-11",
-    "status": "held-visual-quality"
+    "status": "source-checked-pending-image-review",
+    "previousCandidate": {
+      "z": 62,
+      "file": "Samarium.jpg",
+      "credit": "Choij",
+      "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "licenseName": "Public domain",
+      "caption": "アルゴンで保護されたサマリウム金属塊",
+      "originalSize": [
+        1178,
+        1461
+      ],
+      "page": "https://commons.wikimedia.org/wiki/File:Samarium.jpg",
+      "note": "サマリウムを含む磁石材料と単体標本を区別する。 着色容器越しに金属塊の形や表面が明瞭に見えない。代替資料を探す。 画像取得・寸法・SHA-256・目視審査済み。",
+      "checked": "2026-12-11",
+      "status": "held-visual-quality"
+    }
+  },
+  {
+    "z": 64,
+    "file": "Gadolinium-2.jpg",
+    "credit": "Jurii",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "licenseName": "CC BY 3.0",
+    "caption": "アクリル樹脂に封入されたガドリニウム標本",
+    "originalSize": [
+      1144,
+      858
+    ],
+    "page": "https://commons.wikimedia.org/wiki/File:Gadolinium-2.jpg",
+    "note": "原資料の保護条件を記載。公開原画像には以前の版からの編集履歴がある。MRI用化合物と金属単体を区別する。",
+    "checked": "2026-12-11",
+    "status": "source-checked-pending-image-review"
+  },
+  {
+    "z": 66,
+    "file": "Dysprosium (Element - 66) 1.jpg",
+    "credit": "James St. John",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "licenseName": "CC BY 2.0",
+    "caption": "ジスプロシウムの元素資料写真候補",
+    "originalSize": [
+      2783,
+      2425
+    ],
+    "page": "https://commons.wikimedia.org/wiki/File:Dysprosium_(Element_-_66)_1.jpg",
+    "note": "CommonsのFlickrライセンス確認記録あり。写真が元素標本を示すか目視し、展示ラベルや化合物の写真を混同しない。",
+    "checked": "2026-12-11",
+    "status": "source-checked-pending-image-review"
+  },
+  {
+    "z": 67,
+    "file": "Holmium (1).jpg",
+    "credit": "Jurii",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "licenseName": "CC BY 3.0",
+    "caption": "ホルミウム金属の標本写真候補",
+    "originalSize": [
+      992,
+      992
+    ],
+    "page": "https://commons.wikimedia.org/wiki/File:Holmium_(1).jpg",
+    "note": "原資料にはLanthanum-138による転載情報がある。APIの著作者と帰属を確認・保存する。純度は見た目から断定しない。",
+    "checked": "2026-12-11",
+    "status": "source-checked-pending-image-review"
+  },
+  {
+    "z": 68,
+    "file": "Erbium metal.jpg",
+    "credit": "Keresluna",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "licenseName": "CC BY-SA 4.0",
+    "caption": "表面に変色があるエルビウム金属標本",
+    "originalSize": [
+      1219,
+      828
+    ],
+    "page": "https://commons.wikimedia.org/wiki/File:Erbium_metal.jpg",
+    "note": "原資料の表面状態を反映する。全標本の色を代表するとみなさない。光ファイバーなどの用途では化合物や添加材料との違いを示す。",
+    "checked": "2026-12-11",
+    "status": "source-checked-pending-image-review"
+  },
+  {
+    "z": 71,
+    "file": "Lutetium.jpg",
+    "credit": "Jurii",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "licenseName": "CC BY 3.0",
+    "caption": "ルテチウムの金属片（元画像788×788px）",
+    "originalSize": [
+      788,
+      788
+    ],
+    "page": "https://commons.wikimedia.org/wiki/File:Lutetium.jpg",
+    "note": "元画像寸法を表示する。より高精細な代替候補も継続検討。単体標本と医療等で用いる化合物を区別する。",
+    "checked": "2026-12-11",
+    "status": "source-checked-pending-image-review"
   },
   {
     "z": 72,
@@ -593,6 +705,38 @@ export const specimenCandidates=Object.freeze([
     "note": "表面酸化を明示し、無処理の金属の色と混同しない。 画像バイト・寸法・SHA-256・目視確認済み。",
     "checked": "2026-12-11",
     "status": "accepted-visual"
+  },
+  {
+    "z": 75,
+    "file": "Rhenium (Element - 75) 1.jpg",
+    "credit": "James St. John",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "licenseName": "CC BY 2.0",
+    "caption": "レニウムの元素資料写真候補",
+    "originalSize": [
+      3025,
+      2790
+    ],
+    "page": "https://commons.wikimedia.org/wiki/File:Rhenium_(Element_-_75)_1.jpg",
+    "note": "CommonsのFlickrライセンス確認記録あり。標本・展示ラベル・化合物の区別を目視審査する。",
+    "checked": "2026-12-11",
+    "status": "source-checked-pending-image-review"
+  },
+  {
+    "z": 76,
+    "file": "1.17 grams of osmium.jpg",
+    "credit": "Scientific Alan 2",
+    "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "licenseName": "CC BY-SA 3.0",
+    "caption": "オスミウム金属片の標本写真候補",
+    "originalSize": [
+      4608,
+      3456
+    ],
+    "page": "https://commons.wikimedia.org/wiki/File:1.17_grams_of_osmium.jpg",
+    "note": "原資料はインゴット由来と説明。帰属はScientific Alan 2 at English Wikipediaを維持。写真だけで純度や密度は測定できない。危険物の取り扱いは行わない。",
+    "checked": "2026-12-11",
+    "status": "source-checked-pending-image-review"
   },
   {
     "z": 77,
