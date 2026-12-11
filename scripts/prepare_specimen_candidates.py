@@ -110,7 +110,7 @@ def main():
     accepted={p["z"]:p for p in json.loads((ROOT/"assets/specimens/manifest.json").read_text(encoding="utf-8"))}
     records=[];failed=[];thumbs=[]
     for c in candidates:
-        if c["status"].startswith("held-") or (not args.replacement and c["z"] in accepted):continue
+        if c["status"].startswith("held-") or c["status"]=="accepted-supplemental" or (not args.replacement and c["z"] in accepted):continue
         try:
             if args.replacement:validate_replacement(c,accepted)
             r,im=prepare(c,out);records.append(r);thumbs.append((r,im));print("STAGED",c["z"],r["renderedSize"],r["bytes"],flush=True);print("STAGED_METADATA",json.dumps({k:r[k] for k in ("z","file","artist","license","licenseName","attribution","originalURL","originalSHA1","originalSize","rawSize","orientedSize","exifOrientation","renderedSize","sha256","gitBlobSHA1","bytes")},ensure_ascii=False),flush=True)
