@@ -1,0 +1,146 @@
+[
+  {
+    "z": 23,
+    "file": "Vanadium.jpg",
+    "credit": "Choij",
+    "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "licenseName": "パブリックドメイン",
+    "caption": "バナジウムの金属標本（原資料の純度表記99.7%）",
+    "originalSize": [
+      768,
+      923
+    ],
+    "page": "https://commons.wikimedia.org/wiki/File:Vanadium.jpg",
+    "note": "純金属の色・光沢を観察する。",
+    "checked": "2026-12-11",
+    "status": "source-checked-pending-image-review"
+  },
+  {
+    "z": 25,
+    "file": "Manganese element.jpg",
+    "credit": "W. Oelen",
+    "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "licenseName": "CC BY-SA 3.0",
+    "caption": "マンガン金属の2片",
+    "originalSize": [
+      667,
+      500
+    ],
+    "page": "https://commons.wikimedia.org/wiki/File:Manganese_element.jpg",
+    "note": "元画像の解像度が比較的小さいため代替高精細資料も探す。",
+    "checked": "2026-12-11",
+    "status": "source-checked-pending-image-review"
+  },
+  {
+    "z": 27,
+    "file": "Cobalt Sample.jpg",
+    "credit": "Tim Denholm",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "licenseName": "CC BY 4.0",
+    "caption": "コバルトの金属標本（約1cm幅、フォーカススタッキング合成）",
+    "originalSize": [
+      1400,
+      896
+    ],
+    "page": "https://commons.wikimedia.org/wiki/File:Cobalt_Sample.jpg",
+    "note": "合焦範囲を広げた写真であり生成画像ではない。",
+    "checked": "2026-12-11",
+    "status": "source-checked-pending-image-review"
+  },
+  {
+    "z": 40,
+    "file": "Zirconium.jpg",
+    "credit": "Choij",
+    "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "licenseName": "パブリックドメイン",
+    "caption": "ジルコニウム金属",
+    "originalSize": [
+      909,
+      1430
+    ],
+    "page": "https://commons.wikimedia.org/wiki/File:Zirconium.jpg",
+    "note": "ジルコン鉱物やジルコニアと区別。",
+    "checked": "2026-12-11",
+    "status": "source-checked-pending-image-review"
+  },
+  {
+    "z": 41,
+    "file": "Niobium.jpg",
+    "credit": "Choij",
+    "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "licenseName": "パブリックドメイン",
+    "caption": "ニオブの標本",
+    "originalSize": [
+      1191,
+      1465
+    ],
+    "page": "https://commons.wikimedia.org/wiki/File:Niobium.jpg",
+    "note": "原資料の説明は元素名のみ。目視審査で標本種を確認。",
+    "checked": "2026-12-11",
+    "status": "source-checked-pending-image-review"
+  },
+  {
+    "z": 42,
+    "file": "Molybdenum.jpg",
+    "credit": "Jurii",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "licenseName": "CC BY 3.0",
+    "caption": "モリブデン結晶（表面の陽極酸化による着色あり）",
+    "originalSize": [
+      1180,
+      1180
+    ],
+    "page": "https://commons.wikimedia.org/wiki/File:Molybdenum.jpg",
+    "note": "色を純金属の固有色と断定しない。",
+    "checked": "2026-12-11",
+    "status": "source-checked-pending-image-review"
+  },
+  {
+    "z": 50,
+    "file": "Tin sample.jpg",
+    "credit": "Nefronus",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "licenseName": "CC0 1.0",
+    "caption": "時計皿の上のスズの粒",
+    "originalSize": [
+      2556,
+      2556
+    ],
+    "page": "https://commons.wikimedia.org/wiki/File:Tin_sample.jpg",
+    "note": "粒の形や光沢を観察する。",
+    "checked": "2026-12-11",
+    "status": "source-checked-pending-image-review"
+  },
+  {
+    "z": 74,
+    "file": "Tungsten rod with oxidized surface, 80 grams. Original size in cm - 1.3 x 3.jpg",
+    "credit": "Hi-Res Images of Chemical Elements",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "licenseName": "CC BY 3.0",
+    "caption": "表面が酸化したタングステン棒",
+    "originalSize": [
+      1160,
+      1160
+    ],
+    "page": "https://commons.wikimedia.org/wiki/File:Tungsten_rod_with_oxidized_surface%2C_80_grams._Original_size_in_cm_-_1.3_x_3.jpg",
+    "note": "表面酸化を明示し、無処理の金属の色と混同しない。",
+    "checked": "2026-12-11",
+    "status": "source-checked-pending-image-review"
+  },
+  {
+    "z": 82,
+    "file": "Lead.jpg",
+    "credit": "Jurii",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "licenseName": "CC BY 3.0",
+    "caption": "鉛の金属粒",
+    "originalSize": [
+      1076,
+      1076
+    ],
+    "page": "https://commons.wikimedia.org/wiki/File:Lead.jpg",
+    "note": "有害性があるため写真資料の観察に限定。",
+    "checked": "2026-12-11",
+    "status": "source-checked-pending-image-review"
+  }
+]

@@ -1,0 +1,33 @@
+name: Specimen candidate staging
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - review/master-v27-classroom-test-visual
+    paths:
+      - assets/specimen-candidates.json
+      - scripts/prepare_specimen_candidates.py
+      - .github/workflows/specimen-candidate-review.yml
+permissions:
+  contents: read
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/review/master-v27-classroom-test-visual'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==11.3.0
+      - run: python scripts/prepare_specimen_candidates.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: specimen-candidate-review
+          path: photo-candidate-review/
+          if-no-files-found: warn
+          retention-days: 14
