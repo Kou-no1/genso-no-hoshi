@@ -28,12 +28,12 @@ test("plots omit missing observations; table keeps 118 selectable IDs and access
  }
 });
 
-test("first ionization data matches checked values and all 36 source rows; blanks remain missing",()=>{
- assert.equal(Object.keys(firstIonization).length,36);
- assert.equal(trendValue(1,"ion"),13.598);assert.equal(trendValue(2,"ion"),24.587);
+test("NIST first ionization data preserves source values and all 108 rows",()=>{
+ assert.equal(Object.keys(firstIonization).length,108);
+ assert.equal(trendValue(1,"ion"),13.598434599702);assert.equal(trendValue(2,"ion"),24.587389011);
  assert.equal(trendText(11,"ion"),"5.139 eV");assert.equal(trendText(36,"ion"),"14.000 eV");
  assert.ok(trendValue(7,"ion")>trendValue(8,"ion"));assert.ok(trendValue(4,"ion")>trendValue(5,"ion"));
- assert.equal(trendValue(37,"ion"),null);assert.equal(trendValue(118,"ion"),null);assert.equal(trendBand(118,"ion"),-1);
+ assert.equal(trendValue(37,"ion"),4.1771281);assert.equal(trendValue(109,"ion"),null);assert.equal(trendValue(118,"ion"),null);assert.equal(trendBand(118,"ion"),-1);
 });
 test("shell counts are valid and comparisons can pin, switch, clear, and preserve selection",()=>{
  for(let z=1;z<=36;z++){const a=trendShells(z);assert.ok(a,z);assert.equal(a.reduce((s,v)=>s+v,0),z);assert.equal(a.length,byZ[z].period);}
@@ -48,6 +48,6 @@ test("shell counts are valid and comparisons can pin, switch, clear, and preserv
 test("expanded source values retain explicit gaps and fixed chart bounds",()=>{
  const checks=[[37,210,.82],[54,131,2.6],[55,232,.79],[61,173,null],[71,162,1.27],[79,124,2.54],[83,151,2.02]];
  for(const [z,r,en] of checks){assert.equal(trendValue(z,"radius"),r);assert.equal(trendValue(z,"en"),en);}
- assert.equal(trendMetrics.radius.max,250);assert.equal(trendStatus(84,"radius"),"今回の収録範囲外");assert.equal(trendStatus(37,"ion"),"今回の収録範囲外");assert.equal(trendIds("first83").length,83);assert.equal(trendIds("period5").length,18);assert.equal(trendIds("period6").length,32);
+ assert.equal(trendMetrics.radius.max,250);assert.equal(trendStatus(84,"radius"),"今回の収録範囲外");assert.equal(trendStatus(37,"ion"),"NIST評価資料値（無印）");assert.equal(trendStatus(109,"ion"),"今回のNIST一覧に値なし");assert.equal(trendIds("first83").length,83);assert.equal(trendIds("period5").length,18);assert.equal(trendIds("period6").length,32);
  const s=trendState(79);assert.equal(s.z,79);assert.equal(s.scope,"all");assert.match(trendPage(s),/124 pm/);assert.equal(trendState(119).z,11);
 });
