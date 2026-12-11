@@ -14,9 +14,9 @@ export const specimenCandidates=Object.freeze([
       1950
     ],
     "page": "https://commons.wikimedia.org/wiki/File:Crystals_of_scandium.jpg",
-    "note": "写真の容器と標本を区別する。",
+    "note": "写真の容器と標本を区別する。 画像取得・寸法・SHA-256・目視確認済み。",
     "checked": "2026-12-11",
-    "status": "source-checked-pending-image-review"
+    "status": "accepted-visual"
   },
   {
     "z": 23,
@@ -126,9 +126,9 @@ export const specimenCandidates=Object.freeze([
       1016
     ],
     "page": "https://commons.wikimedia.org/wiki/File:Krypton-glow.jpg",
-    "note": "放電中の光であり通常の気体の色ではない。",
+    "note": "放電中の光であり通常の気体の色ではない。 画像取得・寸法・SHA-256・目視確認済み。",
     "checked": "2026-12-11",
-    "status": "source-checked-pending-image-review"
+    "status": "accepted-visual"
   },
   {
     "z": 38,
@@ -216,15 +216,15 @@ export const specimenCandidates=Object.freeze([
     "credit": "Jurii",
     "license": "https://creativecommons.org/licenses/by/3.0/",
     "licenseName": "CC BY 3.0",
-    "caption": "表面をエッチングしたルテニウム標本",
+    "caption": "エッチングされたルテニウム標本",
     "originalSize": [
       852,
       852
     ],
     "page": "https://commons.wikimedia.org/wiki/File:Ruthenium.jpg",
-    "note": "表面処理を記載し、固有の色や形と断定しない。",
+    "note": "表面処理を記載し、固有の色や形と断定しない。 画像取得・寸法・SHA-256・目視確認済み。",
     "checked": "2026-12-11",
-    "status": "source-checked-pending-image-review"
+    "status": "accepted-visual"
   },
   {
     "z": 46,
@@ -232,15 +232,15 @@ export const specimenCandidates=Object.freeze([
     "credit": "Hi-Res Images of Chemical Elements",
     "license": "https://creativecommons.org/licenses/by/3.0/",
     "licenseName": "CC BY 3.0",
-    "caption": "パラジウムの小さな結晶",
+    "caption": "小さなパラジウム結晶の集合",
     "originalSize": [
       1004,
       1004
     ],
     "page": "https://commons.wikimedia.org/wiki/File:Palladium_crystals.jpg",
-    "note": "撮影倍率は比較写真間で異なる。",
+    "note": "撮影倍率は比較写真間で異なる。 画像取得・寸法・SHA-256・目視確認済み。",
     "checked": "2026-12-11",
-    "status": "source-checked-pending-image-review"
+    "status": "accepted-visual"
   },
   {
     "z": 48,
@@ -248,15 +248,15 @@ export const specimenCandidates=Object.freeze([
     "credit": "Choij",
     "license": "https://creativecommons.org/publicdomain/mark/1.0/",
     "licenseName": "Public domain",
-    "caption": "カドミウム標本（原資料の純度表記99.999%）",
+    "caption": "容器入りカドミウム標本（写真資料で観察する）",
     "originalSize": [
       826,
       1087
     ],
     "page": "https://commons.wikimedia.org/wiki/File:Cadmium.jpg",
-    "note": "有害なため写真資料で観察する。純度は原資料の説明であって目視判定ではない。",
+    "note": "有害なため写真資料で観察する。純度は原資料の説明であって目視判定ではない。 画像取得・寸法・SHA-256・目視確認済み。",
     "checked": "2026-12-11",
-    "status": "source-checked-pending-image-review"
+    "status": "accepted-visual"
   },
   {
     "z": 49,
@@ -264,15 +264,15 @@ export const specimenCandidates=Object.freeze([
     "credit": "Leiem",
     "license": "https://creativecommons.org/licenses/by-sa/4.0/",
     "licenseName": "CC BY-SA 4.0",
-    "caption": "インジウムの金属標本（原資料は5gと説明）",
+    "caption": "容器に入ったインジウム金属片（原資料の説明）",
     "originalSize": [
       2448,
       3264
     ],
     "page": "https://commons.wikimedia.org/wiki/File:Indium_sample_5g.jpg",
-    "note": "CommonsのEXIFは90度時計回り。原本SHA1と回転前・後の寸法を照合して再審査する。透明導電膜の酸化物と金属単体は区別する。",
+    "note": "CommonsのEXIFは90度時計回り。原本SHA1と回転前・後の寸法を照合して再審査する。透明導電膜の酸化物と金属単体は区別する。 画像取得・寸法・SHA-256・目視確認済み。 取得報告のEXIFタグは8、回転前3264×2448、回転後2448×3264。原資料ページの回転方向表記との違いは残るため、実ファイルの検証記録を保持。表示画像の向きは目視確認済み。",
     "checked": "2026-12-11",
-    "status": "source-checked-pending-image-review",
+    "status": "accepted-visual",
     "previousCandidate": {
       "z": 49,
       "file": "Indium sample 5g.jpg",
@@ -382,9 +382,9 @@ export const specimenCandidates=Object.freeze([
       1140
     ],
     "page": "https://commons.wikimedia.org/wiki/File:Xenon-glow.jpg",
-    "note": "放電中の光を通常の気体の色と混同しない。",
+    "note": "放電中の光を通常の気体の色と混同しない。 画像取得・寸法・SHA-256・目視確認済み。",
     "checked": "2026-12-11",
-    "status": "source-checked-pending-image-review"
+    "status": "accepted-visual"
   },
   {
     "z": 57,
@@ -392,15 +392,15 @@ export const specimenCandidates=Object.freeze([
     "credit": "Jurii",
     "license": "https://creativecommons.org/licenses/by/3.0/",
     "licenseName": "CC BY 3.0",
-    "caption": "ランタンの金属片",
+    "caption": "ランタンの金属片（元画像672×672px）",
     "originalSize": [
       672,
       672
     ],
     "page": "https://commons.wikimedia.org/wiki/File:Lanthanum.jpg",
-    "note": "元画像の寸法を明示する。",
+    "note": "元画像の寸法を明示する。 画像取得・寸法・SHA-256・目視確認済み。",
     "checked": "2026-12-11",
-    "status": "source-checked-pending-image-review"
+    "status": "accepted-visual"
   },
   {
     "z": 58,
@@ -408,15 +408,15 @@ export const specimenCandidates=Object.freeze([
     "credit": "Jurii",
     "license": "https://creativecommons.org/licenses/by/3.0/",
     "licenseName": "CC BY 3.0",
-    "caption": "セリウムの標本",
+    "caption": "セリウムの金属片（元画像676×676px）",
     "originalSize": [
       676,
       676
     ],
     "page": "https://commons.wikimedia.org/wiki/File:Cerium.jpg",
-    "note": "単体の標本と酸化物を区別する。",
+    "note": "単体の標本と酸化物を区別する。 画像取得・寸法・SHA-256・目視確認済み。",
     "checked": "2026-12-11",
-    "status": "source-checked-pending-image-review"
+    "status": "accepted-visual"
   },
   {
     "z": 60,
@@ -424,15 +424,15 @@ export const specimenCandidates=Object.freeze([
     "credit": "Wilco Oelen",
     "license": "https://creativecommons.org/licenses/by-sa/3.0/",
     "licenseName": "CC BY-SA 3.0",
-    "caption": "ネオジムの削り片と金属塊",
+    "caption": "ネオジムの削り片と金属塊（元画像500×667px）",
     "originalSize": [
       500,
       667
     ],
     "page": "https://commons.wikimedia.org/wiki/File:Neodymium.jpg",
-    "note": "元画像は500×667px。磁石は単体ネオジムと同一ではない。",
+    "note": "元画像は500×667px。磁石は単体ネオジムと同一ではない。 画像取得・寸法・SHA-256・目視確認済み。",
     "checked": "2026-12-11",
-    "status": "source-checked-pending-image-review"
+    "status": "accepted-visual"
   },
   {
     "z": 73,
@@ -506,4 +506,4 @@ const pendingLabel=c=>c.status.startsWith("held-")?"画像未登録・採用保�
 function info(c){return '<p>'+esc(c.caption)+'</p><small>原資料：'+esc(c.credit)+' ／ '+esc(c.licenseName)+' ／ '+c.originalSize.join(" × ")+' px</small><p class="spc-note">'+esc(c.note)+'</p>'+(c.previousCandidate?'<details><summary>以前の候補と保留理由</summary><p>'+esc(c.previousCandidate.note)+'</p><a href="'+esc(c.previousCandidate.page)+'" target="_blank" rel="noopener noreferrer">以前の原資料 ›</a></details>':"")+'<a class="btn" href="'+esc(c.page)+'" target="_blank" rel="noopener noreferrer">Commonsの原資料を見る ›</a>';}
 export function specimenCandidateDetail(z){const c=specimenCandidate(z);return c?'<aside class="spc-detail" data-spc-z="'+z+'"><strong>外部の標本資料候補（図鑑未登録）</strong>'+info(c)+'<p class="spc-note">図鑑に未登録の資料候補です。画像の取得・照合・目視確認が完了するまでは採用しません。</p></aside>':"";}
 export function specimenCandidateEntry(){const n=pendingSpecimenCandidates().length;return '<section class="panel spc-entry"><div><small>SPECIMEN SOURCE INDEX</small><h2>未収録元素の標本資料を探す</h2><p>外部資料候補 '+n+'元素。採用済みの図鑑写真とは別に表示します。</p></div><a class="btn" href="#gallery/specimen-candidates">原資料候補一覧へ ›</a></section>';}
-export function specimenCandidatePage(){const rows=pendingSpecimenCandidates();return '<section class="spc-shell"><header class="gallery-museum-head"><div class="eyebrow">SPECIMEN SOURCE INDEX</div><h1>標本写真の原資料候補</h1><p>未登録の候補について、取得・審査状況と保留理由を確認できます。外部リンクはオンラインで開きます。</p><a class="btn back" href="#atlas">元素図鑑へ ›</a> <a class="btn back" href="#gallery">採用済み写真の展示へ ›</a></header><div class="spc-grid">'+rows.map(c=>'<article class="panel spc-card" data-spc-z="'+c.z+'"><div class="spc-head"><span aria-hidden="true">'+esc(byZ[c.z].symbol)+'</span><div><small>原子番号 '+c.z+'</small><h2>'+esc(byZ[c.z].name)+'</h2></div></div>'+info(c)+'<p class="spc-note">'+esc(pendingLabel(c))+'</p><a href="#element/'+c.z+'">元素図鑑へ ›</a></article>').join("")+'</div><p class="spc-note">写真の原資料説明は撮影時の状態を示します。画像・キャプションを科学的に精査してから正式採用します。実物の採集や実験を求めません。確認日 2026-12-11。</p></section>';}
+export function specimenCandidatePage(){const rows=pendingSpecimenCandidates();return '<section class="spc-shell"><header class="gallery-museum-head"><div class="eyebrow">SPECIMEN SOURCE INDEX</div><h1>標本写真の原資料候補</h1><p>未登録の候補について、取得・審査状況と保留理由を確認できます。外部リンクはオンラインで開きます。</p><a class="btn back" href="#atlas">元素図鑑へ ›</a> <a class="btn back" href="#gallery">採用済み写真の展示へ ›</a></header>'+(rows.length?"":'<p class="panel spc-empty" role="status">今回の候補はすべて審査済みです。写真未収録の元素は引き続き資料を探します。</p>')+'<div class="spc-grid">'+rows.map(c=>'<article class="panel spc-card" data-spc-z="'+c.z+'"><div class="spc-head"><span aria-hidden="true">'+esc(byZ[c.z].symbol)+'</span><div><small>原子番号 '+c.z+'</small><h2>'+esc(byZ[c.z].name)+'</h2></div></div>'+info(c)+'<p class="spc-note">'+esc(pendingLabel(c))+'</p><a href="#element/'+c.z+'">元素図鑑へ ›</a></article>').join("")+'</div><p class="spc-note">写真の原資料説明は撮影時の状態を示します。画像・キャプションを科学的に精査してから正式採用します。実物の採集や実験を求めません。確認日 2026-12-11。</p></section>';}

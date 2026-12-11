@@ -11,9 +11,9 @@
       1950
     ],
     "page": "https://commons.wikimedia.org/wiki/File:Crystals_of_scandium.jpg",
-    "note": "写真の容器と標本を区別する。",
+    "note": "写真の容器と標本を区別する。 画像取得・寸法・SHA-256・目視確認済み。",
     "checked": "2026-12-11",
-    "status": "source-checked-pending-image-review"
+    "status": "accepted-visual"
   },
   {
     "z": 23,
@@ -123,9 +123,9 @@
       1016
     ],
     "page": "https://commons.wikimedia.org/wiki/File:Krypton-glow.jpg",
-    "note": "放電中の光であり通常の気体の色ではない。",
+    "note": "放電中の光であり通常の気体の色ではない。 画像取得・寸法・SHA-256・目視確認済み。",
     "checked": "2026-12-11",
-    "status": "source-checked-pending-image-review"
+    "status": "accepted-visual"
   },
   {
     "z": 38,
@@ -213,15 +213,15 @@
     "credit": "Jurii",
     "license": "https://creativecommons.org/licenses/by/3.0/",
     "licenseName": "CC BY 3.0",
-    "caption": "表面をエッチングしたルテニウム標本",
+    "caption": "エッチングされたルテニウム標本",
     "originalSize": [
       852,
       852
     ],
     "page": "https://commons.wikimedia.org/wiki/File:Ruthenium.jpg",
-    "note": "表面処理を記載し、固有の色や形と断定しない。",
+    "note": "表面処理を記載し、固有の色や形と断定しない。 画像取得・寸法・SHA-256・目視確認済み。",
     "checked": "2026-12-11",
-    "status": "source-checked-pending-image-review"
+    "status": "accepted-visual"
   },
   {
     "z": 46,
@@ -229,15 +229,15 @@
     "credit": "Hi-Res Images of Chemical Elements",
     "license": "https://creativecommons.org/licenses/by/3.0/",
     "licenseName": "CC BY 3.0",
-    "caption": "パラジウムの小さな結晶",
+    "caption": "小さなパラジウム結晶の集合",
     "originalSize": [
       1004,
       1004
     ],
     "page": "https://commons.wikimedia.org/wiki/File:Palladium_crystals.jpg",
-    "note": "撮影倍率は比較写真間で異なる。",
+    "note": "撮影倍率は比較写真間で異なる。 画像取得・寸法・SHA-256・目視確認済み。",
     "checked": "2026-12-11",
-    "status": "source-checked-pending-image-review"
+    "status": "accepted-visual"
   },
   {
     "z": 48,
@@ -245,15 +245,15 @@
     "credit": "Choij",
     "license": "https://creativecommons.org/publicdomain/mark/1.0/",
     "licenseName": "Public domain",
-    "caption": "カドミウム標本（原資料の純度表記99.999%）",
+    "caption": "容器入りカドミウム標本（写真資料で観察する）",
     "originalSize": [
       826,
       1087
     ],
     "page": "https://commons.wikimedia.org/wiki/File:Cadmium.jpg",
-    "note": "有害なため写真資料で観察する。純度は原資料の説明であって目視判定ではない。",
+    "note": "有害なため写真資料で観察する。純度は原資料の説明であって目視判定ではない。 画像取得・寸法・SHA-256・目視確認済み。",
     "checked": "2026-12-11",
-    "status": "source-checked-pending-image-review"
+    "status": "accepted-visual"
   },
   {
     "z": 49,
@@ -261,15 +261,15 @@
     "credit": "Leiem",
     "license": "https://creativecommons.org/licenses/by-sa/4.0/",
     "licenseName": "CC BY-SA 4.0",
-    "caption": "インジウムの金属標本（原資料は5gと説明）",
+    "caption": "容器に入ったインジウム金属片（原資料の説明）",
     "originalSize": [
       2448,
       3264
     ],
     "page": "https://commons.wikimedia.org/wiki/File:Indium_sample_5g.jpg",
-    "note": "CommonsのEXIFは90度時計回り。原本SHA1と回転前・後の寸法を照合して再審査する。透明導電膜の酸化物と金属単体は区別する。",
+    "note": "CommonsのEXIFは90度時計回り。原本SHA1と回転前・後の寸法を照合して再審査する。透明導電膜の酸化物と金属単体は区別する。 画像取得・寸法・SHA-256・目視確認済み。 取得報告のEXIFタグは8、回転前3264×2448、回転後2448×3264。原資料ページの回転方向表記との違いは残るため、実ファイルの検証記録を保持。表示画像の向きは目視確認済み。",
     "checked": "2026-12-11",
-    "status": "source-checked-pending-image-review",
+    "status": "accepted-visual",
     "previousCandidate": {
       "z": 49,
       "file": "Indium sample 5g.jpg",
@@ -379,9 +379,9 @@
       1140
     ],
     "page": "https://commons.wikimedia.org/wiki/File:Xenon-glow.jpg",
-    "note": "放電中の光を通常の気体の色と混同しない。",
+    "note": "放電中の光を通常の気体の色と混同しない。 画像取得・寸法・SHA-256・目視確認済み。",
     "checked": "2026-12-11",
-    "status": "source-checked-pending-image-review"
+    "status": "accepted-visual"
   },
   {
     "z": 57,
@@ -389,15 +389,15 @@
     "credit": "Jurii",
     "license": "https://creativecommons.org/licenses/by/3.0/",
     "licenseName": "CC BY 3.0",
-    "caption": "ランタンの金属片",
+    "caption": "ランタンの金属片（元画像672×672px）",
     "originalSize": [
       672,
       672
     ],
     "page": "https://commons.wikimedia.org/wiki/File:Lanthanum.jpg",
-    "note": "元画像の寸法を明示する。",
+    "note": "元画像の寸法を明示する。 画像取得・寸法・SHA-256・目視確認済み。",
     "checked": "2026-12-11",
-    "status": "source-checked-pending-image-review"
+    "status": "accepted-visual"
   },
   {
     "z": 58,
@@ -405,15 +405,15 @@
     "credit": "Jurii",
     "license": "https://creativecommons.org/licenses/by/3.0/",
     "licenseName": "CC BY 3.0",
-    "caption": "セリウムの標本",
+    "caption": "セリウムの金属片（元画像676×676px）",
     "originalSize": [
       676,
       676
     ],
     "page": "https://commons.wikimedia.org/wiki/File:Cerium.jpg",
-    "note": "単体の標本と酸化物を区別する。",
+    "note": "単体の標本と酸化物を区別する。 画像取得・寸法・SHA-256・目視確認済み。",
     "checked": "2026-12-11",
-    "status": "source-checked-pending-image-review"
+    "status": "accepted-visual"
   },
   {
     "z": 60,
@@ -421,15 +421,15 @@
     "credit": "Wilco Oelen",
     "license": "https://creativecommons.org/licenses/by-sa/3.0/",
     "licenseName": "CC BY-SA 3.0",
-    "caption": "ネオジムの削り片と金属塊",
+    "caption": "ネオジムの削り片と金属塊（元画像500×667px）",
     "originalSize": [
       500,
       667
     ],
     "page": "https://commons.wikimedia.org/wiki/File:Neodymium.jpg",
-    "note": "元画像は500×667px。磁石は単体ネオジムと同一ではない。",
+    "note": "元画像は500×667px。磁石は単体ネオジムと同一ではない。 画像取得・寸法・SHA-256・目視確認済み。",
     "checked": "2026-12-11",
-    "status": "source-checked-pending-image-review"
+    "status": "accepted-visual"
   },
   {
     "z": 73,

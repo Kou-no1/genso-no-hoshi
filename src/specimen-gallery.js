@@ -3,10 +3,11 @@ import {byZ} from "./elements.js";
 import {verifiedPhotos} from "./verified-photos.js";
 import {formatMetric,propertyReference} from "./compare.js";
 export const specimenRooms=[
- {id:"technology",title:"電子・光・触媒を支える元素",subtitle:"半導体や機能材料につながる標本",ids:[27,32,39,50,51,52,73,78],cover:78,prompt:"金属状の光沢、結晶、凹凸を見つけよう。用途の説明を読み、単体と化合物・合金の違いも考えよう。",note:"写真は撮影時の標本。電子部品には化合物や合金も使われる。色・光沢だけでは組成や純度は判断できない。",lab:"lab/crystal",labLabel:"粒子の配列を学ぶ"},
- {id:"stored-samples",title:"液体・結晶・保管条件",subtitle:"臭素・ストロンチウム・ヨウ素",ids:[35,38,53],cover:35,prompt:"写真の状態と容器、キャプションを比較しよう。単体の状態は温度や圧力によって変わる。",note:"液体臭素、油中のストロンチウム、ヨウ素結晶の写真。実物の採集・開封・加熱・取り扱いは行わない。",lab:"lab/temperature",labLabel:"温度と状態変化を調べる"},
+ {id:"rare-earths",title:"希土類の金属標本",subtitle:"スカンジウム・ランタン・セリウム・ネオジム",ids:[21,57,58,60],cover:21,prompt:"容器や標本の形、光沢を比べよう。元素の名前と利用される化合物や合金の違いを調べよう。",note:"希土類の一部を展示。ランタン・セリウム・ネオジムは元画像の解像度を明示。写真だけで純度や酸化状態は判定できない。実物を扱わない。",lab:"lab/crystal",labLabel:"粒子の配列を学ぶ"},
+ {id:"technology",title:"電子・光・触媒を支える元素",subtitle:"半導体や機能材料につながる標本",ids:[27,32,39,44,46,49,50,51,52,73,78],cover:78,prompt:"金属状の光沢、結晶、凹凸を見つけよう。用途の説明を読み、単体と化合物・合金の違いも考えよう。",note:"写真は撮影時の標本。電子部品には化合物や合金も使われる。色・光沢だけでは組成や純度は判断できない。",lab:"lab/crystal",labLabel:"粒子の配列を学ぶ"},
+ {id:"stored-samples",title:"液体・結晶・保管条件",subtitle:"臭素・ストロンチウム・カドミウム・ヨウ素",ids:[35,38,48,53],cover:35,prompt:"写真の状態と容器、キャプションを比較しよう。単体の状態は温度や圧力によって変わる。",note:"液体臭素、油中のストロンチウム、容器入りカドミウム、ヨウ素結晶の写真。実物の採集・開封・加熱・取り扱いは行わない。",lab:"lab/temperature",labLabel:"温度と状態変化を調べる"},
  {id:"metal-surfaces",title:"金属標本の形と表面",subtitle:"容器・結晶・酸化した表面を観察する",ids:[23,25,40,41,42,74,82],cover:42,prompt:"金属片、容器入り標本、棒の形や表面を比べよう。",note:"写真の表面には酸化や撮影条件の影響がある。マンガンは元画像が小さめ。写真から純度や硬さを断定しない。鉛などを実際に採集・扱わない。",lab:"lab/density",labLabel:"資料値で重さを比べる"},
- {id:"glow",title:"光る放電管",subtitle:"光の色の違いを見つける",ids:[1,2,7,10,18],cover:10,prompt:"放電管の写真を見比べよう。光の色や明るい部分にどんな違いが見える？",note:"放電中の光の写真。通常の気体の色や定量的なスペクトルを示すものではない。撮影条件も異なる。",lab:"lab/spectrum",labLabel:"発光スペクトルを調べる"},
+ {id:"glow",title:"光る放電管",subtitle:"光の色の違いを見つける",ids:[1,2,7,10,18,36,54],cover:54,prompt:"放電管の写真を見比べよう。光の色や明るい部分にどんな違いが見える？",note:"放電中の光の写真。通常の気体の色や定量的なスペクトルを示すものではない。撮影条件も異なる。",lab:"lab/spectrum",labLabel:"発光スペクトルを調べる"},
  {id:"conditions",title:"特別な条件の標本",subtitle:"温度や容器に注目する",ids:[3,8,9,17],cover:8,prompt:"写真の説明を読んで、どんな条件で観察されているか比べよう。",note:"極低温の液体、アルゴン中の金属、密閉標本を含む。常温の状態と写真の状態は同じとは限らない。実物を扱わない。",lab:"lab/temperature",labLabel:"温度と状態変化を調べる"},
  {id:"materials",title:"くらしを支える金属",subtitle:"色や光沢・形を比べる",ids:[13,22,24,26,28,29,30,47,79],cover:29,prompt:"色・光沢・表面の形を比べよう。写真から分かることと、資料で調べたい性質を分けてみよう。",note:"箔、結晶、天然標本、電解金属など形や撮影条件が異なる。写真だけで密度・硬さ・純度は判断できない。",lab:"lab/density",labLabel:"同体積の質量を比べる"},
  {id:"crystals",title:"金属の姿と表面",subtitle:"結晶・粒・表面の模様を観察する",ids:[4,11,12,19,20,31,83],cover:83,prompt:"表面の形や色が違って見えるのはなぜだろう？ 標本の説明も読もう。",note:"形状は標本ごとに異なる。ビスマスの色には酸化膜の影響がある。写真の形と結晶模型・原子の大きさを区別する。",lab:"lab/crystal",labLabel:"結晶の学習模型を見る"},
@@ -32,7 +33,9 @@ export const specimenPresets=[
  {id:"diversity",label:"色と表面の違い",ids:[6,16,83],prompt:"色や形を比べ、同素体や酸化膜などの影響について調べよう。"},
  {id:"surface",label:"表面と形の違い",ids:[25,42,74],prompt:"金属片・結晶・棒の形と光沢を比べよう。酸化した表面と金属固有の色は区別する。"},
  {id:"technology",label:"機能材料につながる標本",ids:[32,52,78],prompt:"光沢や結晶の形を観察し、単体と利用される材料の違いを考えよう。"},
- {id:"stored",label:"液体と保管条件",ids:[35,38,53],prompt:"容器・状態・撮影条件を区別しよう。実物を扱わない。"}
+ {id:"stored",label:"液体と保管条件",ids:[35,38,53],prompt:"容器・状態・撮影条件を区別しよう。実物を扱わない。"},
+ {id:"noble-gases",label:"希ガスの放電光",ids:[18,36,54],prompt:"アルゴン・クリプトン・キセノンの放電光を比べよう。通常の気体の色と区別する。"},
+ {id:"rare-earths",label:"希土類の標本",ids:[21,57,60],prompt:"標本の形や容器を比較し、写真から分かることを整理しよう。"}
 ];
 const validPhoto=z=>Number.isInteger(z)&&Object.hasOwn(verifiedPhotos,z);
 export const normalizeSpecimenSelection=ids=>[...new Set(Array.isArray(ids)?ids.filter(validPhoto):[])].slice(0,3);
