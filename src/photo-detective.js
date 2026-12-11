@@ -18,7 +18,7 @@ export function photoDetectiveAct(s,a,v){
  if(a==="case"&&photoDetectiveCases.some(c=>c.id===v))return {...photoDetectiveState(v),solved:s.solved};
  if(a==="choice"&&[0,1,2].includes(v))return {...s,choice:v,checked:false};
  if(a==="check"&&s.choice!==null){const correct=s.choice===detectiveCase(s.id).answer;return {...s,checked:true,solved:correct?{...s.solved,[s.id]:true}:s.solved};}
- if(a==="next"){const n=photoDetectiveCases.findIndex(c=>c.id===s.id);if(n>=0&&n+1<photoDetectiveCases.length)return {...photoDetectiveState(photoDetectiveCases[n+1].id),solved:s.solved};}
+ if(a==="next"&&s.checked&&s.choice===detectiveCase(s.id).answer){const n=photoDetectiveCases.findIndex(c=>c.id===s.id);if(n>=0&&n+1<photoDetectiveCases.length)return {...photoDetectiveState(photoDetectiveCases[n+1].id),solved:s.solved};}
  if(a==="reset")return photoDetectiveState(s.id);
  return s;
 }
