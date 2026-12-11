@@ -33,6 +33,8 @@ import {verifiedPhotos as photoCatalog} from "./verified-photos.js";
 import {specimenGallery,specimenComparePage,parseSpecimenSelection,specimenSelectionKey,toggleSpecimenSelection} from "./specimen-gallery.js";
 import {everydayEntry,everydayPage} from "./everyday-museum.js";
 import {discoveryEntry,discoveryPage,discoveryAnswer} from "./discovery-museum.js";
+import {spectrumEntry,spectrumPage,spectrumState,spectrumAct,spectrumCase} from "./spectrum-detective.js";
+let detectiveState=spectrumState();
 import {elements,byZ,rows,families,searchElements,worlds} from "./elements.js";
 import {discover,progressKey} from "./storage.js";
 import {createProgressSession,progressWarnings} from "./progress-session.js";
@@ -172,6 +174,7 @@ function render(focus=true){showStorageWarning();setTheme();const [page,id,idx,o
  if(page==="reaction-training"&&id&&id!==activeTrainingRoute){const modes={intro:"入門",standard:"標準",advanced:"発展",review:"review"};if(Object.hasOwn(modes,id))trainingState=trainingAction(trainingState,data.reaction,"mode",modes[id]).state;}
  activeReactionRoute=page==="reaction"?id||null:null;activeTrainingRoute=page==="reaction-training"?id||null:null;
  document.documentElement.dataset.route=page;
+ if(page==="gallery"&&id==="spectra"&&detectiveState.caseId!==spectrumCase(idx).id)detectiveState=spectrumState(idx);
  document.documentElement.dataset.classPage=page==="classroom"?"classroom":page==="projection"?"projection":"";
  document.documentElement.dataset.classOrientation=classroomState.kind==="periodic"?"landscape":"portrait";
  nav.innerHTML=uiNavigation(current);
@@ -181,7 +184,7 @@ function render(focus=true){showStorageWarning();setTheme();const [page,id,idx,o
  activeStructureRoute=page==="structure"?id||"":null;
  if(page==="chem-review"&&id&&id!==activeCrossReviewRoute&&reviewTopics.some(t=>t.id===id))crossReviewState=reviewAction(crossReviewState,"topic",id);
  activeCrossReviewRoute=page==="chem-review"?id||"":null;
- const routes={home,guide:guidePage,more:()=>courseEntry()+uiMorePage(data.ruby)+passportEntry(data),course:()=>coursePage(id,data,courseNavigation.choice,courseNavigation.status),particles:()=>particlePage(id,particleState),advanced:()=>advancedPage(id,advancedState),electro:()=>electroPage(id,electroState),structure:()=>geometryPage(id,geometryState),"chem-review":()=>id==="worksheet"?reviewWorksheet():crossReviewPage(crossReviewState),passport:()=>id==="notebook"?passportNotebookPage():passportPage(data),reaction:()=>reactionPage(reactionState),"reaction-training":()=>trainingPage(trainingState,data.reaction),map:()=>mapPage(false),atlas:()=>mapPage(true),compare:()=>comparePage(Number(id)),gallery:()=>id==="compare"?specimenComparePage(idx,{photo,label:e=>r(e.name,e.kana)}):id==="everyday"?everydayPage(idx,{photo,label:e=>r(e.name,e.kana)}):id==="history"?discoveryPage(idx,{photo,label:e=>r(e.name,e.kana)}):specimenGallery(id,{photo,label:e=>r(e.name,e.kana)})+everydayEntry(photo)+discoveryEntry(photo),element:()=>detail(Number(id)),quest,field:()=>fieldPage(id),investigate:()=>investigate(id),mission:()=>mission(id,Number(idx)),collection,lab:()=>labPage(id,labState,data.labDone,data.reaction)+(id==="temperature"?particleEntry():"")+(id==="molecule"?geometryEntry()+trainingEntry(data.reaction):"")+(id==="atom"||id==="crystal"?advancedEntry("ion"):""),tower:()=>towerMenu(data.tower),"tower-floor":()=>towerFloorPage(data.tower,Number(id),towerOutcome),"tower-review":()=>towerReviewPage(data.tower,id,towerOutcome),"tower-log":()=>towerLogPage(data.tower),classroom:()=>classroomPage(classroomState,classQuery),projection:()=>projectionPage(classroomState),study:()=>studyPage(Number(id),Number(idx),origin),review:reviewPage,"research-log":researchLog,settings:settingsPage,sources};
+ const routes={home,guide:guidePage,more:()=>courseEntry()+uiMorePage(data.ruby)+passportEntry(data),course:()=>coursePage(id,data,courseNavigation.choice,courseNavigation.status),particles:()=>particlePage(id,particleState),advanced:()=>advancedPage(id,advancedState),electro:()=>electroPage(id,electroState),structure:()=>geometryPage(id,geometryState),"chem-review":()=>id==="worksheet"?reviewWorksheet():crossReviewPage(crossReviewState),passport:()=>id==="notebook"?passportNotebookPage():passportPage(data),reaction:()=>reactionPage(reactionState),"reaction-training":()=>trainingPage(trainingState,data.reaction),map:()=>mapPage(false),atlas:()=>mapPage(true),compare:()=>comparePage(Number(id)),gallery:()=>id==="compare"?specimenComparePage(idx,{photo,label:e=>r(e.name,e.kana)}):id==="everyday"?everydayPage(idx,{photo,label:e=>r(e.name,e.kana)}):id==="history"?discoveryPage(idx,{photo,label:e=>r(e.name,e.kana)})+spectrumEntry():id==="spectra"?spectrumPage(detectiveState,{label:e=>r(e.name,e.kana)}):specimenGallery(id,{photo,label:e=>r(e.name,e.kana)})+everydayEntry(photo)+discoveryEntry(photo),element:()=>detail(Number(id)),quest,field:()=>fieldPage(id),investigate:()=>investigate(id),mission:()=>mission(id,Number(idx)),collection,lab:()=>labPage(id,labState,data.labDone,data.reaction)+(id==="temperature"?particleEntry():"")+(id==="spectrum"?spectrumEntry():"")+(id==="molecule"?geometryEntry()+trainingEntry(data.reaction):"")+(id==="atom"||id==="crystal"?advancedEntry("ion"):""),tower:()=>towerMenu(data.tower),"tower-floor":()=>towerFloorPage(data.tower,Number(id),towerOutcome),"tower-review":()=>towerReviewPage(data.tower,id,towerOutcome),"tower-log":()=>towerLogPage(data.tower),classroom:()=>classroomPage(classroomState,classQuery),projection:()=>projectionPage(classroomState),study:()=>studyPage(Number(id),Number(idx),origin),review:reviewPage,"research-log":researchLog,settings:settingsPage,sources};
  main.innerHTML=(Object.hasOwn(routes,page)?routes[page]:home)();
  if(["map","atlas"].includes(page)){document.querySelector("#search").value=query;drawResults()}
  if(page==="compare"){document.querySelector("#compare-search").value=compareQuery;drawCompare()}
@@ -208,6 +211,14 @@ main.addEventListener("click",e=>{
   return;
  }
  const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+ if(d.spectrumReference!==undefined||d.spectrumCheck!==undefined||d.spectrumReset!==undefined){
+  if(location.hash.split("/").slice(0,2).join("/")!=="#gallery/spectra")return;
+  const action=d.spectrumReference!==undefined?"reference":d.spectrumCheck!==undefined?"check":"reset";
+  detectiveState=spectrumAct(detectiveState,action,Number(d.spectrumReference));
+  const y=window.scrollY;render(false);
+  const target=action==="reference"?[...main.querySelectorAll("[data-spectrum-reference]")].find(x=>x.dataset.spectrumReference===d.spectrumReference):main.querySelector(action==="check"?"[data-spectrum-check]":"[data-spectrum-reset]");
+  target?.focus({preventScroll:true});window.scrollTo({top:y,behavior:"auto"});return;
+ }
  if(d.discoveryChoice!==undefined){
   if(location.hash.split("/").slice(0,2).join("/")!=="#gallery/history")return;
   const card=b.closest("[data-discovery-event]"),result=discoveryAnswer(card?.dataset.discoveryEvent,Number(d.discoveryChoice));
