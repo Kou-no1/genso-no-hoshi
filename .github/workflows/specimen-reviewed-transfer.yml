@@ -1,0 +1,46 @@
+# Temporary transfer of visually reviewed images, creates content-addressed blobs only.
+name: Reviewed specimen blob transfer
+on:
+  push:
+    branches: [review/master-v27-classroom-test-visual]
+    paths: [.github/workflows/specimen-reviewed-transfer.yml]
+permissions:
+  actions: read
+  contents: write
+jobs:
+  blobs:
+    if: github.repository == 'Kou-no1/genso-no-hoshi' && github.ref == 'refs/heads/review/master-v27-classroom-test-visual'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: specimen-candidate-review
+          run-id: 48821200817
+          repository: Kou-no1/genso-no-hoshi
+          github-token: ${{ github.token }}
+          path: reviewed-specimens
+      - uses: actions/download-artifact@v4
+        with:
+          name: specimen-replacement-review
+          run-id: 48821200817
+          repository: Kou-no1/genso-no-hoshi
+          github-token: ${{ github.token }}
+          path: reviewed-upgrades
+      - name: Verify reviewed bytes and create immutable blobs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import hashlib,pathlib,json,base64,subprocess
+          approved = [[63,79098,"8dfc5826c9110ee66836db0d50a98159fe3c7ea9dd20fdfa106766d2bf3c9535","da80de795a23f3c2a542e25359ca537b5026ee3b","reviewed-specimens"],[65,690848,"1988e0b59b1dcaf91aa7aa5226d69544f567316b9dec11939f32c33af23a6805","b7a38140febd83a8b5fd797906119cf0ec4678d0","reviewed-specimens"],[69,570008,"8fb5ed5c4329850166098b1a4d04471fe685deafa405d88014540b6e8606a4f5","d53762c5fd0bf139a397715dbb52cbb01d293abf","reviewed-specimens"],[70,743124,"d90e7d3f63b7a4e96640ba013a7eb65726dfcc70c76e9ba81abc5e6892a06ad8","173c96e87d49c49225697f4df7b54b4b6ecdb324","reviewed-specimens"],[80,569314,"8d8a85abe9a65f399cb8324f983177dbb341cc55e73160fb805f35e3e7eb9bb2","75f03d3211812174b5d2b9167a69147b70cadfe4","reviewed-specimens"],[81,88652,"9f98a6248c2111243f992a55e65153c36228d0ab68252319aa8dce68914a4402","133aed78e3baece5cf58a99f2c26ffc1be6e3bdd","reviewed-specimens"],[56,659174,"47ca972aeb98a2622df70323756d938bb814b7facd26c97c84c77e76bd824aab","ca8ac6230cb8c7081a3760238d91b9f9a867391a","reviewed-upgrades"],[57,512406,"4d3f06938ff30b860664ebe81376dc232201f5909f0038611516c879ddb02f6b","d812149248a37d220e352fb0f6dd12bd4bfb094e","reviewed-upgrades"]]
+          for z,size,digest,gitsha,directory in approved:
+              data=(pathlib.Path(directory)/f'{z:03}.webp').read_bytes()
+              assert len(data)==size and hashlib.sha256(data).hexdigest()==digest
+              assert data[:4]==b'RIFF' and data[8:12]==b'WEBP'
+              assert hashlib.sha1(b'blob '+str(size).encode()+b'\0'+data).hexdigest()==gitsha
+              body=json.dumps({'content':base64.b64encode(data).decode(),'encoding':'base64'})
+              result=subprocess.run(['gh','api','--method','POST','repos/Kou-no1/genso-no-hoshi/git/blobs','--input','-'],input=body,text=True,check=True,capture_output=True)
+              assert json.loads(result.stdout)['sha']==gitsha
+              print('VERIFIED_BLOB',z,gitsha,flush=True)
+          PY
