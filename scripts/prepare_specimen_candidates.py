@@ -58,22 +58,38 @@ def verify_sha(raw,source):
     else:ok=False
     if not ok:raise ValueError("Original SHA1 differs")
     return actual
+def normalize_image(im,expected):
+    """Accept raw dimensions or the documented EXIF-oriented dimensions only.
+    A reversed width/height alone is not evidence of an orientation match.
+    """
+    raw=list(im.size)
+    orientation=int(im.getexif().get(274,1))
+    if orientation not in range(1,9):raise ValueError("Invalid EXIF orientation")
+    if min(raw)<500:raise ValueError("Source resolution below minimum")
+    im.load()
+    normalized=ImageOps.exif_transpose(im)
+    oriented=list(normalized.size)
+    expected_oriented=raw[::-1] if orientation in (5,6,7,8) else raw
+    if oriented!=expected_oriented:raise ValueError("Unexpected orientation transform")
+    if expected!=raw and not (orientation in (5,6,7,8) and expected==oriented):
+        raise ValueError("Unexpected image dimensions")
+    return normalized.convert("RGB"),{"rawSize":raw,"orientedSize":oriented,"exifOrientation":orientation}
+
 def prepare(c,out):
     api="https://commons.wikimedia.org/w/api.php?"+urllib.parse.urlencode({"action":"query","format":"json","prop":"imageinfo","iiprop":"url|size|mime|sha1|extmetadata","titles":"File:"+c["file"]})
     info,credit=extract_info(c,json.loads(fetch(api,4*1024*1024)))
     raw=fetch(info["url"],24*1024*1024)
     digest=verify_sha(raw,info["sha1"])
     with Image.open(io.BytesIO(raw)) as im:
-        if list(im.size)!=c["originalSize"] or min(im.size)<500:raise ValueError("Unexpected image dimensions")
-        im.load()
-        im=ImageOps.exif_transpose(im).convert("RGB");im.thumbnail((1800,1800),Image.Resampling.LANCZOS)
+        im,orientation_meta=normalize_image(im,c["originalSize"])
+        im.thumbnail((1800,1800),Image.Resampling.LANCZOS)
         buf=io.BytesIO();im.save(buf,"WEBP",quality=91,method=6);data=buf.getvalue();size=list(im.size)
     with Image.open(io.BytesIO(data)) as im:
         im.load()
         if im.format!="WEBP" or list(im.size)!=size:raise ValueError("WebP decode failed")
         thumb=im.copy();thumb.thumbnail((232,172))
     dst=out/f'{c["z"]:03}.webp';dst.write_bytes(data)
-    return {**c,**credit,"originalURL":info["url"],"originalSHA1":digest,"stagedFile":dst.name,"renderedSize":size,"sha256":hashlib.sha256(data).hexdigest(),"bytes":len(data),"gitBlobSHA1":hashlib.sha1(b"blob "+str(len(data)).encode()+b"\x00"+data).hexdigest(),"status":"staged-pending-visual-review","changes":"EXIF orientation, resize, WebP; original license retained"},thumb
+    return {**c,**credit,**orientation_meta,"originalURL":info["url"],"originalSHA1":digest,"stagedFile":dst.name,"renderedSize":size,"sha256":hashlib.sha256(data).hexdigest(),"bytes":len(data),"gitBlobSHA1":hashlib.sha1(b"blob "+str(len(data)).encode()+b"\x00"+data).hexdigest(),"status":"staged-pending-visual-review","changes":"EXIF orientation, resize, WebP; original license retained"},thumb
 def main():
     parser=argparse.ArgumentParser();parser.add_argument("--output",default="photo-candidate-review");args=parser.parse_args()
     out=(ROOT/args.output).resolve()
@@ -85,7 +101,7 @@ def main():
     for c in candidates:
         if c["z"] in accepted or c["status"].startswith("held-"):continue
         try:
-            r,im=prepare(c,out);records.append(r);thumbs.append((r,im));print("STAGED",c["z"],r["renderedSize"],r["bytes"],flush=True);print("STAGED_METADATA",json.dumps({k:r[k] for k in ("z","file","artist","license","licenseName","attribution","originalURL","originalSHA1","originalSize","renderedSize","sha256","gitBlobSHA1","bytes")},ensure_ascii=False),flush=True)
+            r,im=prepare(c,out);records.append(r);thumbs.append((r,im));print("STAGED",c["z"],r["renderedSize"],r["bytes"],flush=True);print("STAGED_METADATA",json.dumps({k:r[k] for k in ("z","file","artist","license","licenseName","attribution","originalURL","originalSHA1","originalSize","rawSize","orientedSize","exifOrientation","renderedSize","sha256","gitBlobSHA1","bytes")},ensure_ascii=False),flush=True)
         except Exception as e:
             failed.append({"z":c["z"],"reason":str(e)});print("HELD",c["z"],str(e),flush=True)
         time.sleep(1)

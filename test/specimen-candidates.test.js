@@ -4,12 +4,12 @@ import {readFileSync} from "node:fs";
 import {specimenCandidates,pendingSpecimenCandidates,specimenCandidate,specimenCandidateDetail,specimenCandidatePage} from "../src/specimen-candidates.js";
 import {verifiedPhotos} from "../src/verified-photos.js";
 import {byZ} from "../src/elements.js";
-test("19 source records, 18 accepted and 1 held; earlier rejected sources retained",()=>{
+test("28 source records, 18 accepted and 10 pending; earlier rejected sources retained",()=>{
  const json=JSON.parse(readFileSync(new URL("../assets/specimen-candidates.json",import.meta.url),"utf8"));
- assert.deepEqual(specimenCandidates,json);assert.equal(specimenCandidates.length,19);assert.deepEqual(pendingSpecimenCandidates().map(c=>c.z),[49]);
- for(const c of specimenCandidates){assert.ok(byZ[c.z]);assert.ok(c.page.startsWith("https://commons.wikimedia.org/wiki/File:"));assert.ok(c.license.startsWith("https://creativecommons.org/"));assert.ok(c.credit&&c.caption&&c.note);if(c.status==="accepted-visual"){assert.ok(verifiedPhotos[c.z]);assert.equal(specimenCandidateDetail(c.z),"");}else{assert.equal(c.status,"held-dimension-mismatch");assert.equal(verifiedPhotos[c.z],undefined);const h=specimenCandidateDetail(c.z);assert.match(h,/図鑑未登録/);assert.ok(h.includes(c.page));assert.doesNotMatch(h,/<img|<picture|src=/);}}
+ assert.deepEqual(specimenCandidates,json);assert.equal(specimenCandidates.length,28);assert.deepEqual(pendingSpecimenCandidates().map(c=>c.z),[21,36,44,46,48,49,54,57,58,60]);
+ for(const c of specimenCandidates){assert.ok(byZ[c.z]);assert.ok(c.page.startsWith("https://commons.wikimedia.org/wiki/File:"));assert.ok(c.license.startsWith("https://creativecommons.org/"));assert.ok(c.credit&&c.caption&&c.note);if(c.status==="accepted-visual"){assert.ok(verifiedPhotos[c.z]);assert.equal(specimenCandidateDetail(c.z),"");}else{assert.equal(c.status,"source-checked-pending-image-review");assert.equal(verifiedPhotos[c.z],undefined);const h=specimenCandidateDetail(c.z);assert.match(h,/図鑑未登録/);assert.ok(h.includes(c.page));assert.doesNotMatch(h,/<img|<picture|src=/);}}
  assert.equal(specimenCandidate(79),null);assert.equal(specimenCandidate(118),null);
- const h=specimenCandidatePage();assert.equal((h.match(/data-spc-z=/g)||[]).length,1);assert.doesNotMatch(h,/<img|<picture|src=/);
+ const h=specimenCandidatePage();assert.equal((h.match(/data-spc-z=/g)||[]).length,10);assert.doesNotMatch(h,/<img|<picture|src=/);
 });
 
 test("alternate source choices preserve the earlier review decisions",()=>{
@@ -17,3 +17,5 @@ test("alternate source choices preserve the earlier review decisions",()=>{
   const c=specimenCandidates.find(c=>c.z===z);assert.equal(c.file,newFile);assert.equal(c.previousCandidate.status,oldStatus);assert.equal(c.previousCandidate.file,oldFile);assert.equal(c.status,"accepted-visual");assert.equal(verifiedPhotos[z].page,c.page);assert.equal(specimenCandidate(z),null);
  }
 });
+
+test("indium recheck preserves the previous dimension mismatch",()=>{const c=specimenCandidate(49);assert.equal(c.previousCandidate.status,"held-dimension-mismatch");assert.deepEqual(c.originalSize,[2448,3264]);assert.match(c.note,/EXIF/);});

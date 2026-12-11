@@ -1,5 +1,21 @@
 [
   {
+    "z": 21,
+    "file": "Crystals of scandium.jpg",
+    "credit": "Rrausch1974",
+    "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "licenseName": "CC BY-SA 3.0",
+    "caption": "容器に入ったスカンジウム結晶",
+    "originalSize": [
+      2770,
+      1950
+    ],
+    "page": "https://commons.wikimedia.org/wiki/File:Crystals_of_scandium.jpg",
+    "note": "写真の容器と標本を区別する。",
+    "checked": "2026-12-11",
+    "status": "source-checked-pending-image-review"
+  },
+  {
     "z": 23,
     "file": "Vanadium.jpg",
     "credit": "Choij",
@@ -96,6 +112,22 @@
     "status": "accepted-visual"
   },
   {
+    "z": 36,
+    "file": "Krypton-glow.jpg",
+    "credit": "Jurii",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "licenseName": "CC BY 3.0",
+    "caption": "クリプトンの放電管",
+    "originalSize": [
+      1016,
+      1016
+    ],
+    "page": "https://commons.wikimedia.org/wiki/File:Krypton-glow.jpg",
+    "note": "放電中の光であり通常の気体の色ではない。",
+    "checked": "2026-12-11",
+    "status": "source-checked-pending-image-review"
+  },
+  {
     "z": 38,
     "file": "Strontium-1.jpg",
     "credit": "Jurii",
@@ -176,6 +208,54 @@
     "status": "accepted-visual"
   },
   {
+    "z": 44,
+    "file": "Ruthenium.jpg",
+    "credit": "Jurii",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "licenseName": "CC BY 3.0",
+    "caption": "表面をエッチングしたルテニウム標本",
+    "originalSize": [
+      852,
+      852
+    ],
+    "page": "https://commons.wikimedia.org/wiki/File:Ruthenium.jpg",
+    "note": "表面処理を記載し、固有の色や形と断定しない。",
+    "checked": "2026-12-11",
+    "status": "source-checked-pending-image-review"
+  },
+  {
+    "z": 46,
+    "file": "Palladium crystals.jpg",
+    "credit": "Hi-Res Images of Chemical Elements",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "licenseName": "CC BY 3.0",
+    "caption": "パラジウムの小さな結晶",
+    "originalSize": [
+      1004,
+      1004
+    ],
+    "page": "https://commons.wikimedia.org/wiki/File:Palladium_crystals.jpg",
+    "note": "撮影倍率は比較写真間で異なる。",
+    "checked": "2026-12-11",
+    "status": "source-checked-pending-image-review"
+  },
+  {
+    "z": 48,
+    "file": "Cadmium.jpg",
+    "credit": "Choij",
+    "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "licenseName": "Public domain",
+    "caption": "カドミウム標本（原資料の純度表記99.999%）",
+    "originalSize": [
+      826,
+      1087
+    ],
+    "page": "https://commons.wikimedia.org/wiki/File:Cadmium.jpg",
+    "note": "有害なため写真資料で観察する。純度は原資料の説明であって目視判定ではない。",
+    "checked": "2026-12-11",
+    "status": "source-checked-pending-image-review"
+  },
+  {
     "z": 49,
     "file": "Indium sample 5g.jpg",
     "credit": "Leiem",
@@ -187,9 +267,25 @@
       3264
     ],
     "page": "https://commons.wikimedia.org/wiki/File:Indium_sample_5g.jpg",
-    "note": "透明導電膜の酸化物と金属単体を区別。元写真の回転情報は変換時に保持して向きを補正。 取得時の画像寸法と原資料の寸法照合に失敗したため保留。EXIF回転との関係を別途確認する。",
+    "note": "CommonsのEXIFは90度時計回り。原本SHA1と回転前・後の寸法を照合して再審査する。透明導電膜の酸化物と金属単体は区別する。",
     "checked": "2026-12-11",
-    "status": "held-dimension-mismatch"
+    "status": "source-checked-pending-image-review",
+    "previousCandidate": {
+      "z": 49,
+      "file": "Indium sample 5g.jpg",
+      "credit": "Leiem",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "licenseName": "CC BY-SA 4.0",
+      "caption": "インジウムの金属標本（原資料は5gと説明）",
+      "originalSize": [
+        2448,
+        3264
+      ],
+      "page": "https://commons.wikimedia.org/wiki/File:Indium_sample_5g.jpg",
+      "note": "透明導電膜の酸化物と金属単体を区別。元写真の回転情報は変換時に保持して向きを補正。 取得時の画像寸法と原資料の寸法照合に失敗したため保留。EXIF回転との関係を別途確認する。",
+      "checked": "2026-12-11",
+      "status": "held-dimension-mismatch"
+    }
   },
   {
     "z": 50,
@@ -270,6 +366,70 @@
     "note": "原資料にはLanthanum-138の転載情報もあるため、APIの著作者・帰属表記を採用時に確認。ヨウ素を含む化合物の用途とは区別。 画像取得・寸法・SHA-256・目視確認済み。",
     "checked": "2026-12-11",
     "status": "accepted-visual"
+  },
+  {
+    "z": 54,
+    "file": "Xenon-glow.jpg",
+    "credit": "Jurii",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "licenseName": "CC BY 3.0",
+    "caption": "キセノンの放電管",
+    "originalSize": [
+      1140,
+      1140
+    ],
+    "page": "https://commons.wikimedia.org/wiki/File:Xenon-glow.jpg",
+    "note": "放電中の光を通常の気体の色と混同しない。",
+    "checked": "2026-12-11",
+    "status": "source-checked-pending-image-review"
+  },
+  {
+    "z": 57,
+    "file": "Lanthanum.jpg",
+    "credit": "Jurii",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "licenseName": "CC BY 3.0",
+    "caption": "ランタンの金属片",
+    "originalSize": [
+      672,
+      672
+    ],
+    "page": "https://commons.wikimedia.org/wiki/File:Lanthanum.jpg",
+    "note": "元画像の寸法を明示する。",
+    "checked": "2026-12-11",
+    "status": "source-checked-pending-image-review"
+  },
+  {
+    "z": 58,
+    "file": "Cerium.jpg",
+    "credit": "Jurii",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "licenseName": "CC BY 3.0",
+    "caption": "セリウムの標本",
+    "originalSize": [
+      676,
+      676
+    ],
+    "page": "https://commons.wikimedia.org/wiki/File:Cerium.jpg",
+    "note": "単体の標本と酸化物を区別する。",
+    "checked": "2026-12-11",
+    "status": "source-checked-pending-image-review"
+  },
+  {
+    "z": 60,
+    "file": "Neodymium.jpg",
+    "credit": "Wilco Oelen",
+    "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "licenseName": "CC BY-SA 3.0",
+    "caption": "ネオジムの削り片と金属塊",
+    "originalSize": [
+      500,
+      667
+    ],
+    "page": "https://commons.wikimedia.org/wiki/File:Neodymium.jpg",
+    "note": "元画像は500×667px。磁石は単体ネオジムと同一ではない。",
+    "checked": "2026-12-11",
+    "status": "source-checked-pending-image-review"
   },
   {
     "z": 73,
