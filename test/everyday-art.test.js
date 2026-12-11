@@ -24,3 +24,5 @@ test("all registered assets have exact local bytes and an offline shell entry",(
  for(const [id,a] of Object.entries(everydayArt)){assert.ok(everydayArtRoomIds.includes(id));assert.ok(everydayArtFor(id));const b=readFileSync(new URL("../"+a.path.slice(2),import.meta.url));assert.equal(b.length,a.bytes);assert.equal(createHash("sha256").update(b).digest("hex"),a.sha256);assert.ok(shell.includes(a.path));}
  assert.ok(shell.includes("./src/everyday-art.js"));
 });
+
+test("recovered original provenance must retain a named original and SHA256 without inventing a generation ID",()=>{const recovered={...fake,generationId:undefined,recoveredOriginal:{filename:"original.png"},originalSha256:"b".repeat(64)};assert.equal(everydayArtFor("phone",{phone:recovered}),recovered);assert.equal(everydayArtFor("phone",{phone:{...recovered,originalSha256:"bad"}}),null);assert.equal(everydayArtFor("phone",{phone:{...recovered,recoveredOriginal:{filename:"../a.png"}}}),null);});

@@ -46,3 +46,5 @@ test("bad second candidate rejects the entire batch before any writes",async t=>
  await assert.rejects(access(resolve(dir,"assets/everyday/phone.webp")));
  assert.match(await readFile(resolve(dir,"src/everyday-art.js"),"utf8"),/export const everydayArt=\{\};/);
 });
+
+test("recovered original may register only with verified original PNG in batch",async t=>{const {dir,manifest}=await fixture(t),path=resolve(dir,"pack/phone.json"),m=JSON.parse(await readFile(path,"utf8"));delete m.generationId;m.recoveredOriginal={filename:"phone.png"};await writeFile(path,JSON.stringify(m));const single=run(dir,[path,resolve(dir,"pack/phone.webp"),"--approve-concept"]);assert.notEqual(single.status,0);assert.match(single.stderr,/original PNG/);const valid=run(dir,["--batch",manifest,"--approve-concept","--dry-run"]);assert.equal(valid.status,0,valid.stderr);await assert.rejects(access(resolve(dir,"assets/everyday/phone.webp")));});

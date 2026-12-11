@@ -35,12 +35,12 @@ const art={
  car:'<i class="em-shape car-body"></i><i class="em-shape car-window"></i><i class="em-shape car-light"></i><i class="em-shape car-beam"></i><i class="em-shape car-exhaust"></i><i class="em-shape car-wheel left"></i><i class="em-shape car-wheel right"></i>',
  building:'<i class="em-shape building-frame"></i><i class="em-shape building-window"></i><i class="em-shape building-steel"></i><i class="em-shape building-concrete"></i>'
 };
-export function everydayDiagram(room){
+export function everydayDiagram(room,activePart=null){
  const d=everydayDiagrams[room.id];if(!d)return "";
  const markers=room.parts.map((p,i)=>{
   const r=d.regions.find(r=>r.id===p.id);
   if(!r)return "";
-  return '<button type="button" class="em-hotspot" data-everyday-hotspot="'+esc(p.id)+'" aria-controls="em-part-'+esc(p.id)+'" aria-expanded="false" aria-label="'+(i+1)+' '+esc(p.title)+'を調べる" style="--hx:'+r.x+'%;--hy:'+r.y+'%"><span aria-hidden="true">'+(i+1)+'</span></button>';
+  return '<button type="button" class="em-hotspot" data-everyday-hotspot="'+esc(p.id)+'" aria-controls="em-part-'+esc(p.id)+'" aria-expanded="'+String(activePart===p.id)+'" aria-label="'+(i+1)+' '+esc(p.title)+'を調べる" style="--hx:'+r.x+'%;--hy:'+r.y+'%"><span aria-hidden="true">'+(i+1)+'</span></button>';
  }).join("");
  const legend=room.parts.map((p,i)=>'<li><b>'+(i+1)+'</b><span>'+esc(p.title)+'</span></li>').join("");
  return '<section class="em-diagram-panel" aria-label="'+esc(room.title)+'の部位模式図"><header><div><small>INTERACTIVE MATERIAL MAP</small><h3>番号を押して、部位を調べよう</h3></div><span class="em-model-tag">学習用模式図</span></header><div class="em-blueprint em-blueprint-'+d.layout+'"><div class="em-diagram-art" aria-hidden="true">'+art[d.layout]+'</div>'+markers+'</div><ol class="em-diagram-legend">'+legend+'</ol><p class="em-diagram-caption">'+esc(d.caption)+'</p></section>';

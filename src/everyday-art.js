@@ -3,10 +3,16 @@
 export const everydayArt={};
 export const everydayArtRoomIds=["phone","battery","body","car","building"];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+export function everydayArtProvenance(a){
+ if(typeof a?.generationId==="string"&&a.generationId.trim())return "generation-id";
+ const p=a?.recoveredOriginal;
+ if(p&&typeof p.filename==="string"&&p.filename.trim()&&!/[\\/]/.test(p.filename)&&p.filename.endsWith(".png")&&/^[a-f0-9]{64}$/.test(a.originalSha256||""))return "recovered-original";
+ return null;
+}
 export function everydayArtFor(id,registry=everydayArt){
  if(!everydayArtRoomIds.includes(id)||!Object.hasOwn(registry,id))return null;
  const a=registry[id];
- if(!a||a.id!==id||a.path!=="./assets/everyday/"+id+".webp"||a.kind!=="GPT Images生成の展示概念画"||a.review!=="approved-concept"||!a.generationId||!a.alt||!/^[a-f0-9]{64}$/.test(a.sha256)||!Number.isInteger(a.bytes)||a.bytes<=0||!Number.isInteger(a.width)||!Number.isInteger(a.height)||a.width<1000||a.height<650)return null;
+ if(!a||a.id!==id||a.path!=="./assets/everyday/"+id+".webp"||a.kind!=="GPT Images生成の展示概念画"||a.review!=="approved-concept"||!everydayArtProvenance(a)||!a.alt||!/^[a-f0-9]{64}$/.test(a.sha256)||!Number.isInteger(a.bytes)||a.bytes<=0||!Number.isInteger(a.width)||!Number.isInteger(a.height)||a.width<1000||a.height<650)return null;
  return a;
 }
 export function everydayArtFigure(id,registry=everydayArt){

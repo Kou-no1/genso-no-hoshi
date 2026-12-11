@@ -4,7 +4,7 @@ import {resolve,dirname,isAbsolute,relative} from "node:path";
 import {fileURLToPath} from "node:url";
 import {createHash} from "node:crypto";
 import assert from "node:assert/strict";
-import {everydayArt,everydayArtFor} from "../src/everyday-art.js";
+import {everydayArt,everydayArtFor,everydayArtProvenance} from "../src/everyday-art.js";
 const root=fileURLToPath(new URL("../",import.meta.url));
 const args=process.argv.slice(2),dry=args.includes("--dry-run");
 const pos=args.filter(a=>a!=="--dry-run"&&a!=="--approve-concept");
@@ -35,6 +35,7 @@ const candidates=[],seen=new Set(),registry={...everydayArt};
 for(const input of inputs){
  const a=await readJson(input.meta),bytes=await readFile(input.image);
  assert.ok(everydayArtFor(a.id,{[a.id]:a}),"invalid asset metadata");
+ if(everydayArtProvenance(a)==="recovered-original")assert.ok(input.original,"recovered artwork requires the original PNG in a batch");
  assert.ok(!Object.hasOwn(registry,a.id)&&!seen.has(a.id),"duplicate or already registered: "+a.id);
  assert.equal(bytes.length,a.bytes);assert.equal(hash(bytes),a.sha256);
  assert.deepEqual(webpSize(bytes),[a.width,a.height]);
