@@ -1,0 +1,50 @@
+name: Existing learner upgrade rehearsal
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, 'review/master-v27-classroom-test-visual']
+    paths:
+      - '.github/workflows/upgrade-check.yml'
+      - 'scripts/upgrade-smoke.mjs'
+      - 'src/storage.js'
+      - 'src/progress-session.js'
+      - 'src/backup.js'
+      - 'src/pwa.js'
+      - 'sw.js'
+      - 'manifest.webmanifest'
+permissions:
+  contents: read
+jobs:
+  upgrade:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check out exact existing main (rc.8)
+        uses: actions/checkout@v4
+        with:
+          ref: 8c0427c06b38cf5f4430b2e9b27320f9e8018b31
+          path: legacy-source
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build old and candidate static distribution
+        run: |
+          (cd legacy-source && npm run build:release)
+          npm run build:release
+      - name: Install Chromium
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium
+          sudo apt-get -o Acquire::Retries=3 update
+          sudo apt-get -o Acquire::Retries=3 install -y fonts-noto-cjk
+      - name: Rehearse real service worker update and old backup restoration
+        run: node scripts/upgrade-smoke.mjs legacy-source/release-output/site release-output/site
+      - name: Upload upgrade evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: genso-upgrade-rehearsal
+          path: deployment-check/upgrade/
+          if-no-files-found: ignore
