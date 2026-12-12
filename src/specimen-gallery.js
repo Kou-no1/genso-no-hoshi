@@ -1,5 +1,5 @@
 // Photo-led exhibitions, not a chemical classification. Reuse accepted photographs only.
-import {byZ} from "./elements.js";
+import {byZ,searchElements} from "./elements.js";
 import {verifiedPhotos} from "./verified-photos.js";
 import {formatMetric,propertyReference} from "./compare.js";
 import {photoDetectiveEntry} from "./photo-detective.js";
@@ -15,6 +15,15 @@ export const specimenRooms=[
  {id:"diversity",title:"金属以外の多彩な標本",subtitle:"炭素・硫黄などの姿を観察する",ids:[5,6,14,15,16,33,34],cover:16,prompt:"金属以外にも光沢のある標本があるかな？ 色や形、同素体という言葉に注目しよう。",note:"非金属・半金属の写真資料。炭素やリンなど、同じ元素でも単体の構造が異なる例がある。掲載写真だけで全ての形を代表しない。ヒ素など有害物質は写真資料でのみ観察する。",lab:"lab/crystal",labLabel:"構造の学習模型を見る"}
 ];
 export const specimenIds=Object.keys(verifiedPhotos).map(Number).sort((a,b)=>a-b);
+// Atlas-only filters. A missing approved photo never implies the element does not exist.
+export function searchAtlasElements(query="",family="all",state="all",period="all",photo="all"){
+ const q=query.normalize("NFKC").trim();
+ const number=q.match(/^(?:原子番号\s*[:：]?\s*|no\.?\s*|#\s*)?(\d+)$/i);
+ const normalized=number?String(Number(number[1])):q;
+ return searchElements(normalized,family,state).filter(e=>
+  (period==="all"||String(e.period)===period)&&
+  (photo==="all"||(photo==="verified"&&Object.hasOwn(verifiedPhotos,e.z))||(photo==="archive"&&!Object.hasOwn(verifiedPhotos,e.z))));
+}
 export function gallerySelection(id){
  const room=specimenRooms.find(r=>r.id===id)||null;
  return {room,ids:room?[...room.ids]:[...specimenIds]};

@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {specimenRooms,specimenIds,gallerySelection,specimenGallery,specimenPresets,parseSpecimenSelection,specimenSelectionKey,toggleSpecimenSelection,specimenComparePage} from "../src/specimen-gallery.js";
+import {searchAtlasElements,specimenRooms,specimenIds,gallerySelection,specimenGallery,specimenPresets,parseSpecimenSelection,specimenSelectionKey,toggleSpecimenSelection,specimenComparePage} from "../src/specimen-gallery.js";
 import {verifiedPhotos} from "../src/verified-photos.js";
 import {byZ} from "../src/elements.js";
 const render=id=>specimenGallery(id,{photo:(z)=>'<img data-stub="'+z+'" alt="photo">'});
@@ -45,4 +45,20 @@ test("comparison displays accepted caption, source link and reference labels for
   assert.match(h,/同じ倍率/);
   assert.match(h,/厳密な同条件の比較ではありません/);
  }
+});
+
+test("atlas finder separates accepted photo coverage and preserves all element IDs",()=>{
+ const ids=searchAtlasElements().map(e=>e.z),photos=searchAtlasElements("","all","all","all","verified").map(e=>e.z),archive=searchAtlasElements("","all","all","all","archive").map(e=>e.z);
+ assert.equal(ids.length,118);assert.deepEqual(photos,specimenIds);assert.equal(archive.length,39);
+ assert.deepEqual([...photos,...archive].sort((a,b)=>a-b),ids);
+ for(const n of ["4","6","7"]){assert.ok(searchAtlasElements("","all","all",n).every(e=>String(e.period)===n));}
+ assert.ok(searchAtlasElements("","lanth","all","6").some(e=>e.z===57));
+ assert.ok(searchAtlasElements("","act","all","7").some(e=>e.z===89));
+ assert.deepEqual(searchAtlasElements("","noble","all","2","verified").map(e=>e.z),[10]);
+ assert.deepEqual(searchAtlasElements("","noble","all","2","archive"),[]);
+});
+test("atlas finder accepts common atomic-number notation without altering shared search semantics",()=>{
+ for(const q of ["026","原子番号26","原子番号：２６","No. 026","#26","２６","鉄","てつ","Ｆｅ"]){assert.deepEqual(searchAtlasElements(q).map(e=>e.z),[26]);}
+ for(const q of ["原子番号119","0","99999","<img>"])assert.deepEqual(searchAtlasElements(q),[]);
+ assert.deepEqual(searchAtlasElements("26","all","all","3","verified"),[]);
 });
