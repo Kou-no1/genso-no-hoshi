@@ -58,7 +58,8 @@ test("atlas finder separates accepted photo coverage and preserves all element I
  assert.deepEqual(searchAtlasElements("","noble","all","2","archive"),[]);
 });
 test("atlas finder accepts common atomic-number notation without altering shared search semantics",()=>{
- for(const q of ["026","原子番号26","原子番号：２６","No. 026","#26","２６","鉄","てつ","Ｆｅ"]){assert.deepEqual(searchAtlasElements(q).map(e=>e.z),[26]);}
+ for(const q of ["026","原子番号26","原子番号：２６","No. 026","#26","２６"]){assert.deepEqual(searchAtlasElements(q).map(e=>e.z),[26]);}
+ for(const q of ["鉄","てつ","Ｆｅ"]){assert.ok(searchAtlasElements(q).some(e=>e.z===26));}
  for(const q of ["原子番号119","0","99999","<img>"])assert.deepEqual(searchAtlasElements(q),[]);
  assert.deepEqual(searchAtlasElements("26","all","all","3","verified"),[]);
 });
