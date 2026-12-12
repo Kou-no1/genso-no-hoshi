@@ -1,0 +1,60 @@
+# One-time media transfer from a user-supplied, hash-verified git patch.
+name: Verified hero media reconstruction
+on:
+  push:
+    branches: [review/hero-transfer-rc64]
+permissions:
+  contents: write
+jobs:
+  reconstruct:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Reconstruct exact supplied patch
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat .hero-transfer/chunk-*.txt > "$RUNNER_TEMP/hero.patch"
+          echo "5e496bc24a4bcf27c0fe1e036572e8bd776aa24333e55012ce860e828d096210  $RUNNER_TEMP/hero.patch" | sha256sum --check
+          git apply --check "$RUNNER_TEMP/hero.patch"
+          git apply "$RUNNER_TEMP/hero.patch"
+          python3 - <<'PY'
+          import hashlib, json, pathlib, subprocess
+          expected=json.loads(pathlib.Path("assets/hero/expected-manifest.json").read_text())
+          for f in expected["files"]:
+              p=pathlib.Path(f["path"])
+              b=p.read_bytes()
+              assert len(b)==f["bytes"],p
+              assert hashlib.sha256(b).hexdigest()==f["sha256"],p
+              print(p, len(b), hashlib.sha256(b).hexdigest(), subprocess.check_output(["git","hash-object",str(p)],text=True).strip())
+          assert json.loads(pathlib.Path("package.json").read_text())["version"]=="1.0.0-rc.64"
+          PY
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify registered source
+        run: |
+          npm test
+          npm run build:release
+      - name: Register verified Git blobs only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import base64,hashlib,json,subprocess,pathlib
+          expected=json.loads(pathlib.Path("assets/hero/expected-manifest.json").read_text())
+          files=[f["path"] for f in expected["files"]]+["guide/index.html","index.html","package.json","src/hero-registry.js","sw.js"]
+          for name in files:
+              b=pathlib.Path(name).read_bytes()
+              expected_sha=hashlib.sha1(b"blob "+str(len(b)).encode()+b"\x00"+b).hexdigest()
+              data=json.dumps({"content":base64.b64encode(b).decode(),"encoding":"base64"})
+              res=json.loads(subprocess.check_output(["gh","api","--method","POST","repos/${{ github.repository }}/git/blobs","--input","-"],input=data,text=True))
+              assert res["sha"]==expected_sha,name
+              print("VERIFIED_BLOB",name,res["sha"],len(b),hashlib.sha256(b).hexdigest(),flush=True)
+          PY
