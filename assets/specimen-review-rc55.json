@@ -1,0 +1,315 @@
+{
+  "checked": "2026-12-12",
+  "sourceRun": 48783804651,
+  "sourceArtifact": 16520829604,
+  "sourceDigest": "sha256:117de41e223e989e00c04a92bf9fde4db8aa823acc9d72e9cd0290168d62641e",
+  "transferRun": 48819307741,
+  "decisions": [
+    {
+      "z": 37,
+      "bytes": 237600,
+      "sha256": "06fe3b17993b1ea7352b6554350a1d549a5e8d31013ffc0cb925e2190273c898",
+      "gitsha": "f0c5c34d6e09f7e43aaf91533f30a7a097b9a028",
+      "originalSHA1": "a57d3c6542781b6254e74dc648b4270fb62ce76d",
+      "source": "https://commons.wikimedia.org/wiki/File:Rb5.JPG",
+      "originalURL": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Rb5.JPG",
+      "license": "https://creativecommons.org/licenses/by/3.0/",
+      "licenseName": "CC BY 3.0",
+      "credit": "Dnn87",
+      "artistMetadata": "Dnn87",
+      "attribution": "",
+      "rawSize": [
+        4000,
+        3000
+      ],
+      "orientedSize": [
+        4000,
+        3000
+      ],
+      "exifOrientation": 1,
+      "originalSize": [
+        4000,
+        3000
+      ],
+      "renderedSize": [
+        1800,
+        1350
+      ],
+      "decision": "accepted-visual",
+      "reason": "密閉ガラス管内の金属の光沢が明瞭。反射・ガラス・金属の見え方を区別する。状態は原資料の説明に基づく。旧保留写真は置換せず審査履歴に保存。",
+      "artifact": 16520829604
+    },
+    {
+      "z": 62,
+      "bytes": 139768,
+      "sha256": "95a733850144cc163d7f126a670d108736d0cf75aa482d95d10c017020470a74",
+      "gitsha": "4546c1ba614d161829e2d1eb2239880c1449fa0c",
+      "originalSHA1": "70af54b3b806b1654e570ff21e5933415198363f",
+      "source": "https://commons.wikimedia.org/wiki/File:Samarium.%E1%83%95%E1%83%99.jpg",
+      "originalURL": "https://upload.wikimedia.org/wikipedia/commons/5/58/Samarium.%E1%83%95%E1%83%99.jpg",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "licenseName": "CC BY-SA 4.0",
+      "credit": "Vano3333",
+      "artistMetadata": "Vano3333",
+      "attribution": "",
+      "rawSize": [
+        960,
+        960
+      ],
+      "orientedSize": [
+        960,
+        960
+      ],
+      "exifOrientation": 1,
+      "originalSize": [
+        960,
+        960
+      ],
+      "renderedSize": [
+        960,
+        960
+      ],
+      "decision": "accepted-visual",
+      "reason": "複数の金属片の形と表面が観察しやすい。色や表面状態から純度を認定しない。旧保留記録を保持。",
+      "artifact": 16520829604
+    },
+    {
+      "z": 64,
+      "bytes": 171218,
+      "sha256": "678fae7c20d764e8856375738fa459f8f60f38f19c747df31a4621f02c7824dd",
+      "gitsha": "dd323b07eef8761ba0491b6289ab72dd47f85d6a",
+      "originalSHA1": "bccc3ebb1364a0cd67bc2b30e22ae88f9734f503",
+      "source": "https://commons.wikimedia.org/wiki/File:Gadolinium-2.jpg",
+      "originalURL": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Gadolinium-2.jpg",
+      "license": "https://creativecommons.org/licenses/by/3.0/",
+      "licenseName": "CC BY 3.0",
+      "credit": "Jurii",
+      "artistMetadata": "Jurii",
+      "attribution": "",
+      "rawSize": [
+        1144,
+        858
+      ],
+      "orientedSize": [
+        1144,
+        858
+      ],
+      "exifOrientation": 1,
+      "originalSize": [
+        1144,
+        858
+      ],
+      "renderedSize": [
+        1144,
+        858
+      ],
+      "decision": "accepted-visual",
+      "reason": "金属塊の凹凸が明瞭。アクリル封入は原資料の説明であり、画像だけで判断しない。",
+      "artifact": 16520829604
+    },
+    {
+      "z": 66,
+      "bytes": 717950,
+      "sha256": "60924b01c61081eea2bb2ca142b4e9e9087b258f9a70fe1e244dcde287ae2acb",
+      "gitsha": "a01e269daacca3c31f8e297e8dd96666354de25c",
+      "originalSHA1": "c13425cb212b857dcae0b80e48b606a78e5b1874",
+      "source": "https://commons.wikimedia.org/wiki/File:Dysprosium_(Element_-_66)_1.jpg",
+      "originalURL": "https://upload.wikimedia.org/wikipedia/commons/6/61/Dysprosium_%28Element_-_66%29_1.jpg",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "licenseName": "CC BY 2.0",
+      "credit": "James St. John",
+      "artistMetadata": "James St. John",
+      "attribution": "",
+      "rawSize": [
+        2783,
+        2425
+      ],
+      "orientedSize": [
+        2783,
+        2425
+      ],
+      "exifOrientation": 1,
+      "originalSize": [
+        2783,
+        2425
+      ],
+      "renderedSize": [
+        1800,
+        1568
+      ],
+      "decision": "accepted-visual",
+      "reason": "容器中の複数の標本片が確認できる。元素記号付きの展示ラベルも写る。ラベルの数値は図鑑の標準原子量と混同しない。",
+      "artifact": 16520829604
+    },
+    {
+      "z": 67,
+      "bytes": 219696,
+      "sha256": "ce91690584a988bff044cbdb1eb298a745304f0f396b50a61d0865327df9a990",
+      "gitsha": "1d407b91453439b147830e0193739793e8168d7b",
+      "originalSHA1": "f02a9176d58cd93d5942d04cdee4b8bb5c019035",
+      "source": "https://commons.wikimedia.org/wiki/File:Holmium_(1).jpg",
+      "originalURL": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Holmium_%281%29.jpg",
+      "license": "https://creativecommons.org/licenses/by/3.0/",
+      "licenseName": "CC BY 3.0",
+      "credit": "Jurii . Lanthanum-138 at en.wikipedia",
+      "artistMetadata": "Jurii . Lanthanum-138 at en.wikipedia",
+      "attribution": "",
+      "rawSize": [
+        992,
+        992
+      ],
+      "orientedSize": [
+        992,
+        992
+      ],
+      "exifOrientation": 1,
+      "originalSize": [
+        992,
+        992
+      ],
+      "renderedSize": [
+        992,
+        992
+      ],
+      "decision": "accepted-visual",
+      "reason": "波状の金属片が明瞭。原資料の著作者表記と転載情報を保持。",
+      "artifact": 16520829604
+    },
+    {
+      "z": 68,
+      "bytes": 244698,
+      "sha256": "7a6dcda2cb400c4cb16769f190abe72d42ed3a83dc7fb3a8cc68b460a20e068d",
+      "gitsha": "3cab169e0cf2437996fb3aa1fba03a882cfafbcb",
+      "originalSHA1": "0c8c5d4a40e111ccd2097b6a1b6df9890c72f60e",
+      "source": "https://commons.wikimedia.org/wiki/File:Erbium_metal.jpg",
+      "originalURL": "https://upload.wikimedia.org/wikipedia/commons/6/63/Erbium_metal.jpg",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "licenseName": "CC BY-SA 4.0",
+      "credit": "Keresluna",
+      "artistMetadata": "Keresluna",
+      "attribution": "",
+      "rawSize": [
+        1219,
+        828
+      ],
+      "orientedSize": [
+        1219,
+        828
+      ],
+      "exifOrientation": 1,
+      "originalSize": [
+        1219,
+        828
+      ],
+      "renderedSize": [
+        1219,
+        828
+      ],
+      "decision": "accepted-visual",
+      "reason": "金属片の表面の変色と凹凸が観察できる。撮影状態を全ての標本の色と一般化しない。",
+      "artifact": 16520829604
+    },
+    {
+      "z": 71,
+      "bytes": 86338,
+      "sha256": "f4c452edd180a5ef6ea9f5c25ec299307a2636c9b6ba5b575f97a6460b91c58b",
+      "gitsha": "32ecbd21efa5039a7bc1d6b567776ea1c1ec871d",
+      "originalSHA1": "53ed024ed69e6e815a6fff30645b0b546f46bd37",
+      "source": "https://commons.wikimedia.org/wiki/File:Lutetium.jpg",
+      "originalURL": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Lutetium.jpg",
+      "license": "https://creativecommons.org/licenses/by/3.0/",
+      "licenseName": "CC BY 3.0",
+      "credit": "Jurii",
+      "artistMetadata": "Jurii",
+      "attribution": "",
+      "rawSize": [
+        788,
+        788
+      ],
+      "orientedSize": [
+        788,
+        788
+      ],
+      "exifOrientation": 1,
+      "originalSize": [
+        788,
+        788
+      ],
+      "renderedSize": [
+        788,
+        788
+      ],
+      "decision": "accepted-visual",
+      "reason": "金属塊の表面が明瞭。元画像788×788pxを明示し拡大生成しない。",
+      "artifact": 16520829604
+    },
+    {
+      "z": 75,
+      "bytes": 646530,
+      "sha256": "8c5ade2ba57c27b60d6aee89b8f69d457150fc5d5dc540ea4c7b47b857138627",
+      "gitsha": "226ac93b6d4124f97a214f7963fba890bbf9b92b",
+      "originalSHA1": "e43831d7c54e820a58293fa3a21e89cd90b69e20",
+      "source": "https://commons.wikimedia.org/wiki/File:Rhenium_(Element_-_75)_1.jpg",
+      "originalURL": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Rhenium_%28Element_-_75%29_1.jpg",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "licenseName": "CC BY 2.0",
+      "credit": "James St. John",
+      "artistMetadata": "James St. John",
+      "attribution": "",
+      "rawSize": [
+        3025,
+        2790
+      ],
+      "orientedSize": [
+        3025,
+        2790
+      ],
+      "exifOrientation": 1,
+      "originalSize": [
+        3025,
+        2790
+      ],
+      "renderedSize": [
+        1800,
+        1660
+      ],
+      "decision": "accepted-visual",
+      "reason": "容器入りの金属標本と展示用の記号ラベルが観察できる。ラベルの数値は図鑑の標準原子量と混同しない。",
+      "artifact": 16520829604
+    },
+    {
+      "z": 76,
+      "bytes": 74130,
+      "sha256": "404b3a3ecfd0442d46942c55958968b0b9da6c553a260b4deed50692d292839e",
+      "gitsha": "434bba447cfc5fb86631926c53afc560113aa97b",
+      "originalSHA1": "01b13043c4e2e89c8c5b27616dc6331ed973e1a2",
+      "source": "https://commons.wikimedia.org/wiki/File:1.17_grams_of_osmium.jpg",
+      "originalURL": "https://upload.wikimedia.org/wikipedia/commons/8/8a/1.17_grams_of_osmium.jpg",
+      "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "licenseName": "CC BY-SA 3.0",
+      "credit": "Scientific Alan 2",
+      "artistMetadata": "Scientific Alan 2",
+      "attribution": "Scientific Alan 2 at English Wikipedia",
+      "rawSize": [
+        4608,
+        3456
+      ],
+      "orientedSize": [
+        4608,
+        3456
+      ],
+      "exifOrientation": 1,
+      "originalSize": [
+        4608,
+        3456
+      ],
+      "renderedSize": [
+        1800,
+        1350
+      ],
+      "decision": "held-visual-quality",
+      "reason": "標本が画面中央に極端に小さく写り、余白が多く細部を観察しにくい。高解像度でも有効な標本画素数が不足するため保留。近接写真を探す。",
+      "artifact": 16520829604
+    }
+  ]
+}

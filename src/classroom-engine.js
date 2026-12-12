@@ -1,6 +1,6 @@
 import {elements,byZ,rows,families} from "./elements.js";
 import {towerFloors} from "./tower-data.js";
-export const classKinds=[["research","元素調べシート","気になる元素を1〜6種類調べる"],["cards","元素カード","名前・記号・原子番号のカードを切り取る"],["periodic","周期表プリント","全118元素の一覧・穴埋め"],["quiz","記号・原子番号プリント","選んだ範囲の記号・名前・番号を記入"],["test","確認テスト","難易度別の4択問題・解説"]];
+export const classKinds=[["research","元素調べシート","周期表の位置・資料・比較・スケッチで1〜6元素を調べる"],["cards","元素カード","名前・記号・原子番号のカードを切り取る"],["periodic","周期表プリント","全118元素の一覧・穴埋め"],["quiz","記号・原子番号プリント","選んだ範囲の記号・名前・番号を記入"],["test","確認テスト","難易度別の4択問題・図解付き解説"]];
 export const classScopes=[["basic","身近な20元素"],["first20","原子番号1〜20"],["all","全118元素"],["custom","自分で選ぶ"]];
 export const classBasic=[1,2,3,6,7,8,10,11,12,13,14,16,17,19,20,26,29,47,79,80];
 export const classDifficulty=[["easy","入門"],["standard","標準"],["advanced","発展"]];

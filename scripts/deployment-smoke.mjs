@@ -35,6 +35,33 @@ try{
   await p.locator(selector).first().waitFor({state:"visible"});
   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+2),route+" overflow");
  };
+ // Test the runtime served from the distribution ZIP, not the source tree.
+ const hasHero=await p.locator(".museum-hero[data-hero-media]").count()>0;
+ if(hasHero){
+  await p.waitForFunction(()=>document.querySelector("[data-hero-poster]")?.naturalWidth>0);
+  assert.equal(await p.locator(".museum-actions a").count(),2);
+  const registered=await p.locator("[data-hero-poster]").evaluate(img=>img.getAttribute("src")?.includes("/assets/hero/"));
+  if(registered){
+   await p.waitForFunction(()=>document.querySelector("[data-hero-video]")?.readyState>=2,null,{timeout:20000});
+   await p.waitForFunction(()=>document.querySelector(".museum-hero")?.classList.contains("hero-is-playing"),null,{timeout:20000});
+   const media=await p.locator("[data-hero-video]").evaluate(v=>({width:v.videoWidth,height:v.videoHeight,duration:v.duration,muted:v.muted,loop:v.loop,src:v.currentSrc}));
+   assert.ok(media.width>0&&media.height>0&&media.muted&&media.loop&&media.duration>=7.5&&media.duration<=8.5);
+   assert.ok(media.src.startsWith(base+"assets/hero/"),"local packaged hero source");
+   await p.locator("[data-hero-toggle]").click();assert.ok(await p.locator("[data-hero-video]").evaluate(v=>v.paused));
+   await p.screenshot({path:out+"/hero-mobile.png",fullPage:false,animations:"disabled"});
+   await go("atlas","#results");await go("home",".museum-hero");
+   assert.equal(await p.locator("[data-hero-video] source").count(),0);
+   assert.equal(await p.locator("[data-hero-toggle]").innerText(),"動画を再生");
+   await p.locator("[data-hero-toggle]").click();
+   await p.waitForFunction(()=>document.querySelector(".museum-hero")?.classList.contains("hero-is-playing"),null,{timeout:20000});
+   report.checks.push("packaged hero decode, local video URL, mute, loop, session pause and resume");
+  }else report.checks.push("unregistered hero poster fallback");
+  await p.emulateMedia({reducedMotion:"reduce"});await p.reload();await p.locator(".museum-hero").waitFor();
+  assert.equal(await p.locator("[data-hero-video] source").count(),0);
+  assert.equal(await p.locator("[data-hero-toggle]").isVisible(),false);
+  await p.emulateMedia({reducedMotion:"no-preference"});
+  report.checks.push("reduced-motion poster without a video request");
+ }
  await go("map","#results");
  await p.locator('[data-view="table"]').click();
  assert.equal(await p.locator(".period-grid .element").count(),118);
@@ -47,7 +74,9 @@ try{
  await p.screenshot({path:out+"/glossary.png",fullPage:true,animations:"disabled"});
  report.checks.push("uncertain values and readable single-column glossary");
  await go("element/26",".specimen-figure img");
- await p.waitForFunction(()=>document.querySelector(".specimen-figure img")?.naturalWidth>0);
+ await p.waitForFunction(()=>document.querySelector(".specimen-figure img[data-photo='26']")?.naturalWidth>0);
+ await p.locator(".specimen-figure img[data-photo='26']").evaluate(async img=>{await img.decode();await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));});
+ await p.screenshot({path:out+"/iron-specimen.png",fullPage:false,animations:"disabled"});
  await p.locator('[data-discover="26"]').click();
  assert.match(await p.locator("#element-reward").innerText(),/新しい元素カード/);
  report.checks.push("local specimen photograph and card discovery");
@@ -57,11 +86,14 @@ try{
  await go("tower",".tower-hero");await go("classroom",".class-controls");
  report.checks.push("field art, molecule model, tower and classroom");
  await p.goto(base+"guide/");await p.locator(".feature-grid").waitFor();assert.equal(await p.locator(".feature").count(),6);
- report.checks.push("independent introduction page");
+ if(hasHero){await p.waitForFunction(()=>document.querySelector(".museum-hero [data-hero-poster]")?.naturalWidth>0);assert.equal(await p.locator(".museum-hero .museum-actions a").count(),2);assert.ok(await p.locator(".hero .button.gold").getAttribute("href")==="../#home");}
+ report.checks.push("independent introduction page and hero navigation");
  await ctx.setOffline(true);await p.reload();await p.locator(".feature-grid").waitFor();
  await go("element/26",'[data-discover="26"]');assert.ok(await p.locator('[data-discover="26"]').isDisabled());
  await p.waitForFunction(()=>document.querySelector(".specimen-figure img")?.naturalWidth>0);
- await go("home",".home-hero");await p.screenshot({path:out+"/offline-home.png",fullPage:true,animations:"disabled"});
+ await go("home",".home-hero");
+ if(hasHero){await p.waitForFunction(()=>document.querySelector("[data-hero-poster]")?.naturalWidth>0);assert.equal(await p.locator("[data-hero-video] source").count(),0);assert.equal(await p.locator("[data-hero-toggle]").isVisible(),false);report.checks.push("offline registered poster and no video request");}
+ await p.screenshot({path:out+"/offline-home.png",fullPage:true,animations:"disabled"});
  report.checks.push("offline guide, photo, card record and home");
  assert.deepEqual(report.errors,[]);
  console.log(JSON.stringify(report,null,2));

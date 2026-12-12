@@ -1,0 +1,268 @@
+{
+  "checked": "2026-12-11",
+  "sourceRun": 48755051615,
+  "sourceArtifact": 16504294530,
+  "sourceDigest": "d94b9766b0879383278b125399dac97a9ed5e7bdd03ec9e617ff7e340a1708d5",
+  "decisions": [
+    {
+      "z": 21,
+      "bytes": 210484,
+      "sha256": "c43e2a6ac5f815ab5c31444a0e4e3d0a6e6f75f719ddfcae45f66ce292743f53",
+      "gitsha": "bd4d44437e2f4915842c292635e8d816b751ea4a",
+      "originalSHA1": "59591bc21aad9af28547b86c22a0e231dc57ca48",
+      "source": "https://commons.wikimedia.org/wiki/File:Crystals_of_scandium.jpg",
+      "originalURL": "https://upload.wikimedia.org/wikipedia/commons/2/22/Crystals_of_scandium.jpg",
+      "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "credit": "Rrausch1974",
+      "rawSize": [
+        2770,
+        1950
+      ],
+      "orientedSize": [
+        2770,
+        1950
+      ],
+      "exifOrientation": 1,
+      "renderedSize": [
+        1800,
+        1267
+      ],
+      "decision": "accepted-visual",
+      "artifact": 16504294530
+    },
+    {
+      "z": 36,
+      "bytes": 41902,
+      "sha256": "dd6d45fe52c0a2bb94724beb4254877dd213b3bfe0206b20eaf1cba4693c1244",
+      "gitsha": "22b9d72eab4a31668694d5d227c6de1df269b65d",
+      "originalSHA1": "3a2333091fb913028e2a3fea56f34333ccd49c98",
+      "source": "https://commons.wikimedia.org/wiki/File:Krypton-glow.jpg",
+      "originalURL": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Krypton-glow.jpg",
+      "license": "https://creativecommons.org/licenses/by/3.0/",
+      "credit": "Jurii",
+      "rawSize": [
+        1016,
+        1016
+      ],
+      "orientedSize": [
+        1016,
+        1016
+      ],
+      "exifOrientation": 1,
+      "renderedSize": [
+        1016,
+        1016
+      ],
+      "decision": "accepted-visual",
+      "artifact": 16504294530
+    },
+    {
+      "z": 44,
+      "bytes": 121258,
+      "sha256": "acb3550478421470ae37105ddb930d2f91203532b3c9c595ef3027e4b5c6a699",
+      "gitsha": "67825c2adb72588de9a584fbbf79415f7ce38357",
+      "originalSHA1": "341310ded189a2c2b6a5b21b625927281b02c182",
+      "source": "https://commons.wikimedia.org/wiki/File:Ruthenium.jpg",
+      "originalURL": "https://upload.wikimedia.org/wikipedia/commons/6/69/Ruthenium.jpg",
+      "license": "https://creativecommons.org/licenses/by/3.0/",
+      "credit": "Jurii",
+      "rawSize": [
+        852,
+        852
+      ],
+      "orientedSize": [
+        852,
+        852
+      ],
+      "exifOrientation": 1,
+      "renderedSize": [
+        852,
+        852
+      ],
+      "decision": "accepted-visual",
+      "artifact": 16504294530
+    },
+    {
+      "z": 46,
+      "bytes": 183098,
+      "sha256": "315d4e0b681a18b485c6cfc588f81daa43922ac5d2a9ca88e0de48d4c5f299e0",
+      "gitsha": "f8614ae63fdd7fed708fbed81804a7c510990ee3",
+      "originalSHA1": "7929d6c1ff28e01a5b71327f897e079f85be1d4b",
+      "source": "https://commons.wikimedia.org/wiki/File:Palladium_crystals.jpg",
+      "originalURL": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Palladium_crystals.jpg",
+      "license": "https://creativecommons.org/licenses/by/3.0/",
+      "credit": "Hi-Res Images of Chemical Elements",
+      "rawSize": [
+        1004,
+        1004
+      ],
+      "orientedSize": [
+        1004,
+        1004
+      ],
+      "exifOrientation": 1,
+      "renderedSize": [
+        1004,
+        1004
+      ],
+      "decision": "accepted-visual",
+      "artifact": 16504294530
+    },
+    {
+      "z": 48,
+      "bytes": 25940,
+      "sha256": "24c5fede9edef4e4b4381dfd1652714ed056800a6fa72d9c005decc015d177c0",
+      "gitsha": "6e10ec92ebacc1e3434c771b3239ac91d214bca9",
+      "originalSHA1": "33f8a618ef471d87faac9e64de79dcea2d77abfe",
+      "source": "https://commons.wikimedia.org/wiki/File:Cadmium.jpg",
+      "originalURL": "https://upload.wikimedia.org/wikipedia/commons/0/00/Cadmium.jpg",
+      "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "credit": "Choij ( talk )",
+      "rawSize": [
+        826,
+        1087
+      ],
+      "orientedSize": [
+        826,
+        1087
+      ],
+      "exifOrientation": 1,
+      "renderedSize": [
+        826,
+        1087
+      ],
+      "decision": "accepted-visual",
+      "artifact": 16504294530
+    },
+    {
+      "z": 49,
+      "bytes": 117526,
+      "sha256": "da318b48a0627f6189adea27264bf918e6e567a424ed30b9dd7d316353cbc2fa",
+      "gitsha": "6493eb99bd034ee67cdcdc3f68e74d2a752527ab",
+      "originalSHA1": "9f4d065a72b929726b043fa66b27a9472821438d",
+      "source": "https://commons.wikimedia.org/wiki/File:Indium_sample_5g.jpg",
+      "originalURL": "https://upload.wikimedia.org/wikipedia/commons/8/88/Indium_sample_5g.jpg",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "credit": "Leiem",
+      "rawSize": [
+        3264,
+        2448
+      ],
+      "orientedSize": [
+        2448,
+        3264
+      ],
+      "exifOrientation": 8,
+      "renderedSize": [
+        1350,
+        1800
+      ],
+      "decision": "accepted-visual",
+      "artifact": 16504294530
+    },
+    {
+      "z": 54,
+      "bytes": 37548,
+      "sha256": "03979ce913f9936381f266ec36dd6222d6b6b7e9bcbe9470dbd8f121385c7274",
+      "gitsha": "3a050b2df2a6b20f733e23b1616d7febe7df8c21",
+      "originalSHA1": "a032b4310f1320af7785cddaccc864394b8469da",
+      "source": "https://commons.wikimedia.org/wiki/File:Xenon-glow.jpg",
+      "originalURL": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Xenon-glow.jpg",
+      "license": "https://creativecommons.org/licenses/by/3.0/",
+      "credit": "Jurii",
+      "rawSize": [
+        1140,
+        1140
+      ],
+      "orientedSize": [
+        1140,
+        1140
+      ],
+      "exifOrientation": 1,
+      "renderedSize": [
+        1140,
+        1140
+      ],
+      "decision": "accepted-visual",
+      "artifact": 16504294530
+    },
+    {
+      "z": 57,
+      "bytes": 55926,
+      "sha256": "8c4d788f036851d226f15e49f6d0b379d955a8078b67b1d208e9b920d01e4e64",
+      "gitsha": "9c78a6fdec5142a99514f793d25340cf6e475af6",
+      "originalSHA1": "4931874f4b908b3675de2d8712016aae5a7bb46e",
+      "source": "https://commons.wikimedia.org/wiki/File:Lanthanum.jpg",
+      "originalURL": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Lanthanum.jpg",
+      "license": "https://creativecommons.org/licenses/by/3.0/",
+      "credit": "Jurii",
+      "rawSize": [
+        672,
+        672
+      ],
+      "orientedSize": [
+        672,
+        672
+      ],
+      "exifOrientation": 1,
+      "renderedSize": [
+        672,
+        672
+      ],
+      "decision": "accepted-visual",
+      "artifact": 16504294530
+    },
+    {
+      "z": 58,
+      "bytes": 42098,
+      "sha256": "9bffe321eb1cc7400b1b092bfa8f5abad3b75ce2a57e4461c0c0271eceb8beb0",
+      "gitsha": "5ff05aafe071baeb80f3a88b9f87417546110f6f",
+      "originalSHA1": "bbe0dd43759c743ea3c33d1fd87d34dcdd94f8ef",
+      "source": "https://commons.wikimedia.org/wiki/File:Cerium.jpg",
+      "originalURL": "https://upload.wikimedia.org/wikipedia/commons/5/54/Cerium.jpg",
+      "license": "https://creativecommons.org/licenses/by/3.0/",
+      "credit": "Jurii",
+      "rawSize": [
+        676,
+        676
+      ],
+      "orientedSize": [
+        676,
+        676
+      ],
+      "exifOrientation": 1,
+      "renderedSize": [
+        676,
+        676
+      ],
+      "decision": "accepted-visual",
+      "artifact": 16504294530
+    },
+    {
+      "z": 60,
+      "bytes": 37718,
+      "sha256": "109696894fb7b18896042961e05ab28c6ee2397f05312b1a99d676279188f0ed",
+      "gitsha": "c94394853784396decff7a3c7c6838ceb30d4d72",
+      "originalSHA1": "4378dd4638c1de0f851797678ea6a5ed92400798",
+      "source": "https://commons.wikimedia.org/wiki/File:Neodymium.jpg",
+      "originalURL": "https://upload.wikimedia.org/wikipedia/commons/8/85/Neodymium.jpg",
+      "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "credit": "Wilco Oelen",
+      "rawSize": [
+        500,
+        667
+      ],
+      "orientedSize": [
+        500,
+        667
+      ],
+      "exifOrientation": 1,
+      "renderedSize": [
+        500,
+        667
+      ],
+      "decision": "accepted-visual",
+      "artifact": 16504294530
+    }
+  ]
+}

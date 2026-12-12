@@ -540,6 +540,46 @@
     "changes": "EXIF orientation, resize, WebP encoding; same license as original"
   },
   {
+    "z": 21,
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/22/Crystals_of_scandium.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Crystals_of_scandium.jpg",
+    "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "credit": "Rrausch1974",
+    "sourceTitle": "Crystals of scandium.jpg",
+    "caption": "容器に入ったスカンジウム結晶",
+    "kind": "容器入り標本の写真",
+    "local": "./assets/specimens/021.webp",
+    "verifiedCredit": "Rrausch1974",
+    "verifiedLicense": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "verifiedLicenseName": "CC BY-SA 3.0",
+    "verifiedAttribution": "",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Crystals_of_scandium.jpg",
+    "originalSize": [
+      2770,
+      1950
+    ],
+    "rawSize": [
+      2770,
+      1950
+    ],
+    "orientedSize": [
+      2770,
+      1950
+    ],
+    "exifOrientation": 1,
+    "renderedSize": [
+      1800,
+      1267
+    ],
+    "sha256": "c43e2a6ac5f815ab5c31444a0e4e3d0a6e6f75f719ddfcae45f66ce292743f53",
+    "bytes": 210484,
+    "changes": "EXIF orientation, resize, WebP encoding; same license as original",
+    "originalSHA1": "59591bc21aad9af28547b86c22a0e231dc57ca48",
+    "reviewed": "2026-12-11",
+    "reviewArtifact": 16504294530,
+    "reviewStatus": "accepted-visual"
+  },
+  {
     "z": 22,
     "url": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Titanium.jpg",
     "page": "https://commons.wikimedia.org/wiki/File:Titanium.jpg",
@@ -565,6 +605,37 @@
     "sha256": "4d6ad124fd0a38a03fb340ef346baa23d4f1e3d8b63f8bf9423ea8fcc6dc9c0d",
     "bytes": 276342,
     "changes": "EXIF orientation, resize, WebP encoding; same license as original"
+  },
+  {
+    "z": 23,
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/57/Vanadium.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Vanadium.jpg",
+    "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "credit": "Choij",
+    "sourceTitle": "Vanadium.jpg",
+    "caption": "容器入りバナジウム金属標本（ラベルに純度99.7%の表記）",
+    "kind": "容器入り標本の写真",
+    "local": "./assets/specimens/023.webp",
+    "verifiedCredit": "Choij",
+    "verifiedLicense": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "verifiedLicenseName": "Public domain",
+    "verifiedAttribution": "",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Vanadium.jpg",
+    "originalSize": [
+      768,
+      923
+    ],
+    "renderedSize": [
+      768,
+      923
+    ],
+    "sha256": "58b1350a74d4bad1d960af4c30cc3c8ed8d7632b9654fa3983fead6b572af74f",
+    "bytes": 27308,
+    "changes": "EXIF orientation, resize, WebP encoding; same license as original",
+    "originalSHA1": "7981c68af8fd81a75b6de8de70c90e19e6d8c07c",
+    "reviewed": "2026-12-11",
+    "reviewArtifact": 16498768441,
+    "reviewStatus": "accepted-visual"
   },
   {
     "z": 24,
@@ -594,6 +665,37 @@
     "changes": "EXIF orientation, resize, WebP encoding; same license as original"
   },
   {
+    "z": 25,
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/64/Manganese_element.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Manganese_element.jpg",
+    "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "credit": "W. Oelen",
+    "sourceTitle": "Manganese element.jpg",
+    "caption": "マンガン金属の2片（原資料667×500px）",
+    "kind": "標本写真",
+    "local": "./assets/specimens/025.webp",
+    "verifiedCredit": "W. Oelen",
+    "verifiedLicense": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "verifiedLicenseName": "CC BY-SA 3.0",
+    "verifiedAttribution": "",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Manganese_element.jpg",
+    "originalSize": [
+      667,
+      500
+    ],
+    "renderedSize": [
+      667,
+      500
+    ],
+    "sha256": "d124178032c2db8a6e19e0b1ed276ef8b375051c7803bdb54531a2c3868f5e6e",
+    "bytes": 41998,
+    "changes": "EXIF orientation, resize, WebP encoding; same license as original",
+    "originalSHA1": "1b034609cc316d1b76b080267b22187aa87fbaa2",
+    "reviewed": "2026-12-11",
+    "reviewArtifact": 16498768441,
+    "reviewStatus": "accepted-visual"
+  },
+  {
     "z": 26,
     "url": "https://upload.wikimedia.org/wikipedia/commons/0/09/Iron,_electrolytic.jpg",
     "page": "https://commons.wikimedia.org/wiki/File:Iron,_electrolytic.jpg",
@@ -619,6 +721,37 @@
     "sha256": "6e4ec028284141fb91ddeeb9a054974d2e6a5a5d9e3dd4c048c0c7783763891c",
     "bytes": 367636,
     "changes": "EXIF orientation, resize, WebP encoding; same license as original"
+  },
+  {
+    "z": 27,
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b5/Cobalt-cathode.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Cobalt-cathode.jpg",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "credit": "Jurii",
+    "sourceTitle": "Cobalt-cathode.jpg",
+    "caption": "コバルトの陰極片（原資料の説明）",
+    "kind": "標本写真",
+    "local": "./assets/specimens/027.webp",
+    "verifiedCredit": "Jurii",
+    "verifiedLicense": "https://creativecommons.org/licenses/by/3.0/",
+    "verifiedLicenseName": "CC BY 3.0",
+    "verifiedAttribution": "",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Cobalt-cathode.jpg",
+    "originalSize": [
+      1160,
+      1160
+    ],
+    "renderedSize": [
+      1160,
+      1160
+    ],
+    "sha256": "5da263d11869343476898c75b78a66ef31c8d73ef3dc198ea71c4652e7372e68",
+    "bytes": 194986,
+    "changes": "EXIF orientation, resize, WebP encoding; same license as original",
+    "originalSHA1": "38df56cb095eb2d43feec63648146c6cfe8aa325",
+    "reviewed": "2026-12-11",
+    "reviewArtifact": 16504151399,
+    "reviewStatus": "accepted-visual"
   },
   {
     "z": 28,
@@ -729,6 +862,463 @@
     "changes": "EXIF orientation, resize, WebP encoding; same license as original"
   },
   {
+    "z": 32,
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/08/Polycrystalline-germanium.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Polycrystalline-germanium.jpg",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "credit": "Jurii",
+    "sourceTitle": "Polycrystalline-germanium.jpg",
+    "caption": "多結晶ゲルマニウムの標本",
+    "kind": "標本写真",
+    "local": "./assets/specimens/032.webp",
+    "verifiedCredit": "Jurii",
+    "verifiedLicense": "https://creativecommons.org/licenses/by/3.0/",
+    "verifiedLicenseName": "CC BY 3.0",
+    "verifiedAttribution": "",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Polycrystalline-germanium.jpg",
+    "originalSize": [
+      1056,
+      1056
+    ],
+    "renderedSize": [
+      1056,
+      1056
+    ],
+    "sha256": "b316b7a887a95649e59eae7208b0db4219ae2616461d916f529a99cd3817c997",
+    "bytes": 168340,
+    "changes": "EXIF orientation, resize, WebP encoding; same license as original",
+    "originalSHA1": "c5d616a724e3cfcb0cea5f7540f0637d791742b1",
+    "reviewed": "2026-12-11",
+    "reviewArtifact": 16504151399,
+    "reviewStatus": "accepted-visual"
+  },
+  {
+    "z": 33,
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Arsenic.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Arsenic.jpg",
+    "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "credit": "Choij",
+    "sourceTitle": "Arsenic.jpg",
+    "caption": "容器と袋入りのヒ素標本（写真資料で観察する）",
+    "kind": "容器入り標本の写真",
+    "local": "./assets/specimens/033.webp",
+    "verifiedCredit": "Choij",
+    "verifiedLicense": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "verifiedLicenseName": "Public domain",
+    "verifiedAttribution": "",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Arsenic.jpg",
+    "originalSize": [
+      1283,
+      1622
+    ],
+    "rawSize": [
+      1283,
+      1622
+    ],
+    "orientedSize": [
+      1283,
+      1622
+    ],
+    "exifOrientation": 1,
+    "renderedSize": [
+      1283,
+      1622
+    ],
+    "sha256": "a207e39380319128e247be1b421611a7cdc67c27e814f1f796dae38e1fad7062",
+    "bytes": 178120,
+    "changes": "EXIF orientation, resize, WebP encoding; same license as original",
+    "originalSHA1": "a2caa9186cee4b0cab1714346efa8902d3f21147",
+    "reviewed": "2026-12-11",
+    "reviewArtifact": 16507703512,
+    "reviewStatus": "accepted-visual"
+  },
+  {
+    "z": 34,
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Selenium_%28powder_form%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Selenium_(powder_form).jpg",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "credit": "Leiem",
+    "sourceTitle": "Selenium (powder form).jpg",
+    "caption": "粉末状のセレン標本",
+    "kind": "標本写真",
+    "local": "./assets/specimens/034.webp",
+    "verifiedCredit": "Leiem",
+    "verifiedLicense": "https://creativecommons.org/licenses/by/4.0/",
+    "verifiedLicenseName": "CC BY 4.0",
+    "verifiedAttribution": "",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Selenium_(powder_form).jpg",
+    "originalSize": [
+      1830,
+      1657
+    ],
+    "rawSize": [
+      1830,
+      1657
+    ],
+    "orientedSize": [
+      1830,
+      1657
+    ],
+    "exifOrientation": 1,
+    "renderedSize": [
+      1800,
+      1630
+    ],
+    "sha256": "5eecc4563da5c33da654ae1f1b3e32037526c4eab45ba9d647703f9dd8c63815",
+    "bytes": 332656,
+    "changes": "EXIF orientation, resize, WebP encoding; same license as original",
+    "originalSHA1": "4688997cc8ec209a3f9b550bd4deb20dc3a2c314",
+    "reviewed": "2026-12-11",
+    "reviewArtifact": 16507703512,
+    "reviewStatus": "accepted-visual"
+  },
+  {
+    "z": 35,
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/87/Bromine-ampoule.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Bromine-ampoule.jpg",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "credit": "Jurii",
+    "sourceTitle": "Bromine-ampoule.jpg",
+    "caption": "保護されたガラスアンプル内の液体臭素（原資料の説明）",
+    "kind": "密閉標本の写真",
+    "local": "./assets/specimens/035.webp",
+    "verifiedCredit": "Jurii",
+    "verifiedLicense": "https://creativecommons.org/licenses/by/3.0/",
+    "verifiedLicenseName": "CC BY 3.0",
+    "verifiedAttribution": "",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Bromine-ampoule.jpg",
+    "originalSize": [
+      1384,
+      1384
+    ],
+    "renderedSize": [
+      1384,
+      1384
+    ],
+    "sha256": "cb3ddcdfbf0fa37a715d4c2323439cab67da0c55b6cc5c1a0eb52aff78465b8c",
+    "bytes": 78792,
+    "changes": "EXIF orientation, resize, WebP encoding; same license as original",
+    "originalSHA1": "63a1c6a6c8306a3262480d186836fc718b055d29",
+    "reviewed": "2026-12-11",
+    "reviewArtifact": 16504151399,
+    "reviewStatus": "accepted-visual"
+  },
+  {
+    "z": 36,
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Krypton-glow.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Krypton-glow.jpg",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "credit": "Jurii",
+    "sourceTitle": "Krypton-glow.jpg",
+    "caption": "クリプトンの放電管",
+    "kind": "放電管の写真",
+    "local": "./assets/specimens/036.webp",
+    "verifiedCredit": "Jurii",
+    "verifiedLicense": "https://creativecommons.org/licenses/by/3.0/",
+    "verifiedLicenseName": "CC BY 3.0",
+    "verifiedAttribution": "",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Krypton-glow.jpg",
+    "originalSize": [
+      1016,
+      1016
+    ],
+    "rawSize": [
+      1016,
+      1016
+    ],
+    "orientedSize": [
+      1016,
+      1016
+    ],
+    "exifOrientation": 1,
+    "renderedSize": [
+      1016,
+      1016
+    ],
+    "sha256": "dd6d45fe52c0a2bb94724beb4254877dd213b3bfe0206b20eaf1cba4693c1244",
+    "bytes": 41902,
+    "changes": "EXIF orientation, resize, WebP encoding; same license as original",
+    "originalSHA1": "3a2333091fb913028e2a3fea56f34333ccd49c98",
+    "reviewed": "2026-12-11",
+    "reviewArtifact": 16504294530,
+    "reviewStatus": "accepted-visual"
+  },
+  {
+    "z": 37,
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Rb5.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Rb5.JPG",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "credit": "Dnn87",
+    "sourceTitle": "Rb5.JPG",
+    "caption": "密閉ガラス管中のルビジウム（原資料では液体状態）",
+    "kind": "密閉標本の写真",
+    "local": "./assets/specimens/037.webp",
+    "verifiedCredit": "Dnn87",
+    "verifiedLicense": "https://creativecommons.org/licenses/by/3.0/",
+    "verifiedLicenseName": "CC BY 3.0",
+    "verifiedAttribution": "",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Rb5.JPG",
+    "originalSize": [
+      4000,
+      3000
+    ],
+    "rawSize": [
+      4000,
+      3000
+    ],
+    "orientedSize": [
+      4000,
+      3000
+    ],
+    "exifOrientation": 1,
+    "renderedSize": [
+      1800,
+      1350
+    ],
+    "sha256": "06fe3b17993b1ea7352b6554350a1d549a5e8d31013ffc0cb925e2190273c898",
+    "bytes": 237600,
+    "changes": "EXIF orientation, resize, WebP encoding; same license as original",
+    "originalSHA1": "a57d3c6542781b6254e74dc648b4270fb62ce76d",
+    "reviewed": "2026-12-12",
+    "reviewArtifact": 16520829604,
+    "reviewStatus": "accepted-visual"
+  },
+  {
+    "z": 38,
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/84/Strontium-1.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Strontium-1.jpg",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "credit": "Jurii",
+    "sourceTitle": "Strontium-1.jpg",
+    "caption": "パラフィン油中のストロンチウム金属片",
+    "kind": "容器入り標本の写真",
+    "local": "./assets/specimens/038.webp",
+    "verifiedCredit": "Jurii",
+    "verifiedLicense": "https://creativecommons.org/licenses/by/3.0/",
+    "verifiedLicenseName": "CC BY 3.0",
+    "verifiedAttribution": "",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Strontium-1.jpg",
+    "originalSize": [
+      1044,
+      1044
+    ],
+    "renderedSize": [
+      1044,
+      1044
+    ],
+    "sha256": "b1a685a9df9808aa2f730e8dbd9a908f84ff3ed94c22f6edf3847f976ad71763",
+    "bytes": 85470,
+    "changes": "EXIF orientation, resize, WebP encoding; same license as original",
+    "originalSHA1": "18ae3cc2e075bce0f606f640300ee0205164105d",
+    "reviewed": "2026-12-11",
+    "reviewArtifact": 16504151399,
+    "reviewStatus": "accepted-visual"
+  },
+  {
+    "z": 39,
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/a8/Yttrium.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Yttrium.jpg",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "credit": "Jurii",
+    "sourceTitle": "Yttrium.jpg",
+    "caption": "樹枝状のイットリウム結晶（原資料ではアクリル封入）",
+    "kind": "封入標本の写真",
+    "local": "./assets/specimens/039.webp",
+    "verifiedCredit": "Jurii",
+    "verifiedLicense": "https://creativecommons.org/licenses/by/3.0/",
+    "verifiedLicenseName": "CC BY 3.0",
+    "verifiedAttribution": "",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Yttrium.jpg",
+    "originalSize": [
+      1216,
+      1216
+    ],
+    "renderedSize": [
+      1216,
+      1216
+    ],
+    "sha256": "5b86fc3c5cb58d6a7eb766c184a953c4e7516244ad42c9633a4ee56fc4d3b658",
+    "bytes": 179718,
+    "changes": "EXIF orientation, resize, WebP encoding; same license as original",
+    "originalSHA1": "3978900f53b91656ed8271afedc6acda28644709",
+    "reviewed": "2026-12-11",
+    "reviewArtifact": 16504151399,
+    "reviewStatus": "accepted-visual"
+  },
+  {
+    "z": 40,
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Zirconium.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Zirconium.jpg",
+    "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "credit": "Choij",
+    "sourceTitle": "Zirconium.jpg",
+    "caption": "容器に入ったジルコニウムの金属片",
+    "kind": "容器入り標本の写真",
+    "local": "./assets/specimens/040.webp",
+    "verifiedCredit": "Choij",
+    "verifiedLicense": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "verifiedLicenseName": "Public domain",
+    "verifiedAttribution": "",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Zirconium.jpg",
+    "originalSize": [
+      909,
+      1430
+    ],
+    "renderedSize": [
+      909,
+      1430
+    ],
+    "sha256": "7830a3ea288c66a945358e482a08e955c383169d58f5726d7b98bffd98f83a65",
+    "bytes": 91954,
+    "changes": "EXIF orientation, resize, WebP encoding; same license as original",
+    "originalSHA1": "4cb6839a6c1169bfd51f53ffb8ac7ded6bd0403b",
+    "reviewed": "2026-12-11",
+    "reviewArtifact": 16498768441,
+    "reviewStatus": "accepted-visual"
+  },
+  {
+    "z": 41,
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/33/Niobium.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Niobium.jpg",
+    "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "credit": "Choij",
+    "sourceTitle": "Niobium.jpg",
+    "caption": "Nbと記された容器と金属片（原資料はニオブ標本）",
+    "kind": "標本写真",
+    "local": "./assets/specimens/041.webp",
+    "verifiedCredit": "Choij",
+    "verifiedLicense": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "verifiedLicenseName": "Public domain",
+    "verifiedAttribution": "",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Niobium.jpg",
+    "originalSize": [
+      1191,
+      1465
+    ],
+    "renderedSize": [
+      1191,
+      1465
+    ],
+    "sha256": "ce12bffd9e89db7f8c1b5027b4d9cdc1e21c5fd74f9fb061483a987fe26254ed",
+    "bytes": 105970,
+    "changes": "EXIF orientation, resize, WebP encoding; same license as original",
+    "originalSHA1": "746f9083d353cde4751ebf11138d1b7d53df617f",
+    "reviewed": "2026-12-11",
+    "reviewArtifact": 16498768441,
+    "reviewStatus": "accepted-visual"
+  },
+  {
+    "z": 42,
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Molybdenum.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Molybdenum.jpg",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "credit": "Jurii",
+    "sourceTitle": "Molybdenum.jpg",
+    "caption": "モリブデン結晶（原資料は陽極酸化による着色ありと説明）",
+    "kind": "標本写真",
+    "local": "./assets/specimens/042.webp",
+    "verifiedCredit": "Jurii",
+    "verifiedLicense": "https://creativecommons.org/licenses/by/3.0/",
+    "verifiedLicenseName": "CC BY 3.0",
+    "verifiedAttribution": "",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Molybdenum.jpg",
+    "originalSize": [
+      1180,
+      1180
+    ],
+    "renderedSize": [
+      1180,
+      1180
+    ],
+    "sha256": "949662ce505a6e71ff2543997a1409d1518da628ba1755a8045a57503c2a5a94",
+    "bytes": 182584,
+    "changes": "EXIF orientation, resize, WebP encoding; same license as original",
+    "originalSHA1": "a637ee942e697afa6513f0e1890e6c0786d9047b",
+    "reviewed": "2026-12-11",
+    "reviewArtifact": 16498768441,
+    "reviewStatus": "accepted-visual"
+  },
+  {
+    "z": 44,
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/69/Ruthenium.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Ruthenium.jpg",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "credit": "Jurii",
+    "sourceTitle": "Ruthenium.jpg",
+    "caption": "エッチングされたルテニウム標本",
+    "kind": "標本写真",
+    "local": "./assets/specimens/044.webp",
+    "verifiedCredit": "Jurii",
+    "verifiedLicense": "https://creativecommons.org/licenses/by/3.0/",
+    "verifiedLicenseName": "CC BY 3.0",
+    "verifiedAttribution": "",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Ruthenium.jpg",
+    "originalSize": [
+      852,
+      852
+    ],
+    "rawSize": [
+      852,
+      852
+    ],
+    "orientedSize": [
+      852,
+      852
+    ],
+    "exifOrientation": 1,
+    "renderedSize": [
+      852,
+      852
+    ],
+    "sha256": "acb3550478421470ae37105ddb930d2f91203532b3c9c595ef3027e4b5c6a699",
+    "bytes": 121258,
+    "changes": "EXIF orientation, resize, WebP encoding; same license as original",
+    "originalSHA1": "341310ded189a2c2b6a5b21b625927281b02c182",
+    "reviewed": "2026-12-11",
+    "reviewArtifact": 16504294530,
+    "reviewStatus": "accepted-visual"
+  },
+  {
+    "z": 46,
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Palladium_crystals.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Palladium_crystals.jpg",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "credit": "Hi-Res Images of Chemical Elements",
+    "sourceTitle": "Palladium crystals.jpg",
+    "caption": "小さなパラジウム結晶の集合",
+    "kind": "標本写真",
+    "local": "./assets/specimens/046.webp",
+    "verifiedCredit": "Hi-Res Images of Chemical Elements",
+    "verifiedLicense": "https://creativecommons.org/licenses/by/3.0/",
+    "verifiedLicenseName": "CC BY 3.0",
+    "verifiedAttribution": "",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Palladium_crystals.jpg",
+    "originalSize": [
+      1004,
+      1004
+    ],
+    "rawSize": [
+      1004,
+      1004
+    ],
+    "orientedSize": [
+      1004,
+      1004
+    ],
+    "exifOrientation": 1,
+    "renderedSize": [
+      1004,
+      1004
+    ],
+    "sha256": "315d4e0b681a18b485c6cfc588f81daa43922ac5d2a9ca88e0de48d4c5f299e0",
+    "bytes": 183098,
+    "changes": "EXIF orientation, resize, WebP encoding; same license as original",
+    "originalSHA1": "7929d6c1ff28e01a5b71327f897e079f85be1d4b",
+    "reviewed": "2026-12-11",
+    "reviewArtifact": 16504294530,
+    "reviewStatus": "accepted-visual"
+  },
+  {
     "z": 47,
     "url": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Silver-nugget.jpg",
     "page": "https://commons.wikimedia.org/wiki/File:Silver-nugget.jpg",
@@ -756,6 +1346,1103 @@
     "changes": "EXIF orientation, resize, WebP encoding; same license as original"
   },
   {
+    "z": 48,
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/00/Cadmium.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Cadmium.jpg",
+    "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "credit": "Choij ( talk )",
+    "sourceTitle": "Cadmium.jpg",
+    "caption": "容器入りカドミウム標本（写真資料で観察する）",
+    "kind": "容器入り標本の写真",
+    "local": "./assets/specimens/048.webp",
+    "verifiedCredit": "Choij ( talk )",
+    "verifiedLicense": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "verifiedLicenseName": "Public domain",
+    "verifiedAttribution": "",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Cadmium.jpg",
+    "originalSize": [
+      826,
+      1087
+    ],
+    "rawSize": [
+      826,
+      1087
+    ],
+    "orientedSize": [
+      826,
+      1087
+    ],
+    "exifOrientation": 1,
+    "renderedSize": [
+      826,
+      1087
+    ],
+    "sha256": "24c5fede9edef4e4b4381dfd1652714ed056800a6fa72d9c005decc015d177c0",
+    "bytes": 25940,
+    "changes": "EXIF orientation, resize, WebP encoding; same license as original",
+    "originalSHA1": "33f8a618ef471d87faac9e64de79dcea2d77abfe",
+    "reviewed": "2026-12-11",
+    "reviewArtifact": 16504294530,
+    "reviewStatus": "accepted-visual"
+  },
+  {
+    "z": 49,
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/88/Indium_sample_5g.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Indium_sample_5g.jpg",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "credit": "Leiem",
+    "sourceTitle": "Indium sample 5g.jpg",
+    "caption": "容器に入ったインジウム金属片（原資料の説明）",
+    "kind": "容器入り標本の写真",
+    "local": "./assets/specimens/049.webp",
+    "verifiedCredit": "Leiem",
+    "verifiedLicense": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "verifiedLicenseName": "CC BY-SA 4.0",
+    "verifiedAttribution": "",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Indium_sample_5g.jpg",
+    "originalSize": [
+      2448,
+      3264
+    ],
+    "rawSize": [
+      3264,
+      2448
+    ],
+    "orientedSize": [
+      2448,
+      3264
+    ],
+    "exifOrientation": 8,
+    "renderedSize": [
+      1350,
+      1800
+    ],
+    "sha256": "da318b48a0627f6189adea27264bf918e6e567a424ed30b9dd7d316353cbc2fa",
+    "bytes": 117526,
+    "changes": "EXIF orientation, resize, WebP encoding; same license as original",
+    "originalSHA1": "9f4d065a72b929726b043fa66b27a9472821438d",
+    "reviewed": "2026-12-11",
+    "reviewArtifact": 16504294530,
+    "reviewStatus": "accepted-visual"
+  },
+  {
+    "z": 50,
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Tin-2.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Tin-2.jpg",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "credit": "Jurii",
+    "sourceTitle": "Tin-2.jpg",
+    "caption": "スズの金属塊",
+    "kind": "標本写真",
+    "local": "./assets/specimens/050.webp",
+    "verifiedCredit": "Jurii",
+    "verifiedLicense": "https://creativecommons.org/licenses/by/3.0/",
+    "verifiedLicenseName": "CC BY 3.0",
+    "verifiedAttribution": "",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Tin-2.jpg",
+    "originalSize": [
+      1144,
+      1144
+    ],
+    "renderedSize": [
+      1144,
+      1144
+    ],
+    "sha256": "f61cd37b96f40e997096f99b93a88a1258aeceb47e3bcaf266c1ddbeaa97719f",
+    "bytes": 169028,
+    "changes": "EXIF orientation, resize, WebP encoding; same license as original",
+    "originalSHA1": "e8152550d1b90dc3be59e566dd5a9fbea69f0445",
+    "reviewed": "2026-12-11",
+    "reviewArtifact": 16504151399,
+    "reviewStatus": "accepted-visual"
+  },
+  {
+    "z": 51,
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Antimony-piece.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Antimony-piece.jpg",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "credit": "Jurii",
+    "sourceTitle": "Antimony-piece.jpg",
+    "caption": "金属状アンチモンの標本",
+    "kind": "標本写真",
+    "local": "./assets/specimens/051.webp",
+    "verifiedCredit": "Jurii",
+    "verifiedLicense": "https://creativecommons.org/licenses/by/3.0/",
+    "verifiedLicenseName": "CC BY 3.0",
+    "verifiedAttribution": "",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Antimony-piece.jpg",
+    "originalSize": [
+      1074,
+      1074
+    ],
+    "renderedSize": [
+      1074,
+      1074
+    ],
+    "sha256": "e07a135b9e76b25c5501ff8e8bf4e7a414ab767846d0812fc1aad87030862c31",
+    "bytes": 184896,
+    "changes": "EXIF orientation, resize, WebP encoding; same license as original",
+    "originalSHA1": "a495c6cf68ff3abb5b6681d5893cab3295b1ff67",
+    "reviewed": "2026-12-11",
+    "reviewArtifact": 16504151399,
+    "reviewStatus": "accepted-visual"
+  },
+  {
+    "z": 52,
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Tellurium_crystals.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Tellurium_crystals.jpg",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "credit": "Hi-Res Images of Chemical Elements",
+    "sourceTitle": "Tellurium crystals.jpg",
+    "caption": "テルル結晶の表面",
+    "kind": "標本写真",
+    "local": "./assets/specimens/052.webp",
+    "verifiedCredit": "Hi-Res Images of Chemical Elements",
+    "verifiedLicense": "https://creativecommons.org/licenses/by/3.0/",
+    "verifiedLicenseName": "CC BY 3.0",
+    "verifiedAttribution": "",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Tellurium_crystals.jpg",
+    "originalSize": [
+      968,
+      968
+    ],
+    "renderedSize": [
+      968,
+      968
+    ],
+    "sha256": "4a1a44946125ea6a3bd2fe9c9b1b4eb12f96a712a38f6fe8105a1f27297f957e",
+    "bytes": 276762,
+    "changes": "EXIF orientation, resize, WebP encoding; same license as original",
+    "originalSHA1": "8b12acf9876f3c91d8d441a38771b3fe280f5395",
+    "reviewed": "2026-12-11",
+    "reviewArtifact": 16504151399,
+    "reviewStatus": "accepted-visual"
+  },
+  {
+    "z": 53,
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/41/Iodine_crystals.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Iodine_crystals.jpg",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "credit": "Jurii . Lanthanum-138 at en.wikipedia",
+    "sourceTitle": "Iodine crystals.jpg",
+    "caption": "ヨウ素の結晶",
+    "kind": "標本写真",
+    "local": "./assets/specimens/053.webp",
+    "verifiedCredit": "Jurii . Lanthanum-138 at en.wikipedia",
+    "verifiedLicense": "https://creativecommons.org/licenses/by/3.0/",
+    "verifiedLicenseName": "CC BY 3.0",
+    "verifiedAttribution": "",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Iodine_crystals.jpg",
+    "originalSize": [
+      1024,
+      1024
+    ],
+    "renderedSize": [
+      1024,
+      1024
+    ],
+    "sha256": "b8bf5b8cedb18689f764ee6df19e9631eadb020565d7582b88d3114fead98646",
+    "bytes": 149028,
+    "changes": "EXIF orientation, resize, WebP encoding; same license as original",
+    "originalSHA1": "6dba8ef2a556fc85fe7b2e10d2ea0e3f55c1d7b6",
+    "reviewed": "2026-12-11",
+    "reviewArtifact": 16504151399,
+    "reviewStatus": "accepted-visual"
+  },
+  {
+    "z": 54,
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Xenon-glow.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Xenon-glow.jpg",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "credit": "Jurii",
+    "sourceTitle": "Xenon-glow.jpg",
+    "caption": "キセノンの放電管",
+    "kind": "放電管の写真",
+    "local": "./assets/specimens/054.webp",
+    "verifiedCredit": "Jurii",
+    "verifiedLicense": "https://creativecommons.org/licenses/by/3.0/",
+    "verifiedLicenseName": "CC BY 3.0",
+    "verifiedAttribution": "",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Xenon-glow.jpg",
+    "originalSize": [
+      1140,
+      1140
+    ],
+    "rawSize": [
+      1140,
+      1140
+    ],
+    "orientedSize": [
+      1140,
+      1140
+    ],
+    "exifOrientation": 1,
+    "renderedSize": [
+      1140,
+      1140
+    ],
+    "sha256": "03979ce913f9936381f266ec36dd6222d6b6b7e9bcbe9470dbd8f121385c7274",
+    "bytes": 37548,
+    "changes": "EXIF orientation, resize, WebP encoding; same license as original",
+    "originalSHA1": "a032b4310f1320af7785cddaccc864394b8469da",
+    "reviewed": "2026-12-11",
+    "reviewArtifact": 16504294530,
+    "reviewStatus": "accepted-visual"
+  },
+  {
+    "z": 55,
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Cesium.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Cesium.jpg",
+    "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "credit": "Dnn87",
+    "sourceTitle": "Cesium.jpg",
+    "caption": "密閉ガラス管中のセシウム金属標本",
+    "kind": "密閉標本の写真",
+    "local": "./assets/specimens/055.webp",
+    "verifiedCredit": "Dnn87",
+    "verifiedLicense": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "verifiedLicenseName": "CC BY-SA 3.0",
+    "verifiedAttribution": "",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Cesium.jpg",
+    "originalSize": [
+      4000,
+      3000
+    ],
+    "rawSize": [
+      4000,
+      3000
+    ],
+    "orientedSize": [
+      4000,
+      3000
+    ],
+    "exifOrientation": 1,
+    "renderedSize": [
+      1800,
+      1350
+    ],
+    "sha256": "d5cb2973003f5d2916024c3d1a365f196f625753b38cb589c34fff800fd440ba",
+    "bytes": 169190,
+    "changes": "EXIF orientation, resize, WebP encoding; same license as original",
+    "originalSHA1": "14f289d861039c1a19204a386c0fb786715ec412",
+    "reviewed": "2026-12-11",
+    "reviewArtifact": 16507703512,
+    "reviewStatus": "accepted-visual"
+  },
+  {
+    "z": 56,
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Barium.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Barium.jpg",
+    "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "credit": "Wilco Oelen",
+    "sourceTitle": "Barium.jpg",
+    "caption": "鉱油中のバリウム金属（元画像600×700px）",
+    "kind": "容器入り標本の写真",
+    "local": "./assets/specimens/056.webp",
+    "verifiedCredit": "Wilco Oelen",
+    "verifiedLicense": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "verifiedLicenseName": "CC BY-SA 3.0",
+    "verifiedAttribution": "",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Barium.jpg",
+    "originalSize": [
+      600,
+      700
+    ],
+    "rawSize": [
+      600,
+      700
+    ],
+    "orientedSize": [
+      600,
+      700
+    ],
+    "exifOrientation": 1,
+    "renderedSize": [
+      600,
+      700
+    ],
+    "sha256": "8b31f554d9b9f7eed2af7e2bca287321ca8bc4549d28843e34375028aad558d1",
+    "bytes": 43860,
+    "changes": "EXIF orientation, resize, WebP encoding; same license as original",
+    "originalSHA1": "2a9a855a8e087ceb92f73acf921c5b58e12f5a06",
+    "reviewed": "2026-12-11",
+    "reviewArtifact": 16507703512,
+    "reviewStatus": "accepted-visual"
+  },
+  {
+    "z": 57,
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Lanthanum.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Lanthanum.jpg",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "credit": "Jurii",
+    "sourceTitle": "Lanthanum.jpg",
+    "caption": "ランタンの金属片（元画像672×672px）",
+    "kind": "標本写真",
+    "local": "./assets/specimens/057.webp",
+    "verifiedCredit": "Jurii",
+    "verifiedLicense": "https://creativecommons.org/licenses/by/3.0/",
+    "verifiedLicenseName": "CC BY 3.0",
+    "verifiedAttribution": "",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Lanthanum.jpg",
+    "originalSize": [
+      672,
+      672
+    ],
+    "rawSize": [
+      672,
+      672
+    ],
+    "orientedSize": [
+      672,
+      672
+    ],
+    "exifOrientation": 1,
+    "renderedSize": [
+      672,
+      672
+    ],
+    "sha256": "8c4d788f036851d226f15e49f6d0b379d955a8078b67b1d208e9b920d01e4e64",
+    "bytes": 55926,
+    "changes": "EXIF orientation, resize, WebP encoding; same license as original",
+    "originalSHA1": "4931874f4b908b3675de2d8712016aae5a7bb46e",
+    "reviewed": "2026-12-11",
+    "reviewArtifact": 16504294530,
+    "reviewStatus": "accepted-visual"
+  },
+  {
+    "z": 58,
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/54/Cerium.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Cerium.jpg",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "credit": "Jurii",
+    "sourceTitle": "Cerium.jpg",
+    "caption": "セリウムの金属片（元画像676×676px）",
+    "kind": "標本写真",
+    "local": "./assets/specimens/058.webp",
+    "verifiedCredit": "Jurii",
+    "verifiedLicense": "https://creativecommons.org/licenses/by/3.0/",
+    "verifiedLicenseName": "CC BY 3.0",
+    "verifiedAttribution": "",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Cerium.jpg",
+    "originalSize": [
+      676,
+      676
+    ],
+    "rawSize": [
+      676,
+      676
+    ],
+    "orientedSize": [
+      676,
+      676
+    ],
+    "exifOrientation": 1,
+    "renderedSize": [
+      676,
+      676
+    ],
+    "sha256": "9bffe321eb1cc7400b1b092bfa8f5abad3b75ce2a57e4461c0c0271eceb8beb0",
+    "bytes": 42098,
+    "changes": "EXIF orientation, resize, WebP encoding; same license as original",
+    "originalSHA1": "bbe0dd43759c743ea3c33d1fd87d34dcdd94f8ef",
+    "reviewed": "2026-12-11",
+    "reviewArtifact": 16504294530,
+    "reviewStatus": "accepted-visual"
+  },
+  {
+    "z": 59,
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Praseodymium.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Praseodymium.jpg",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "credit": "Jurii",
+    "sourceTitle": "Praseodymium.jpg",
+    "caption": "プラセオジムの金属片（原資料ではアルゴン中）",
+    "kind": "標本写真",
+    "local": "./assets/specimens/059.webp",
+    "verifiedCredit": "Jurii",
+    "verifiedLicense": "https://creativecommons.org/licenses/by/3.0/",
+    "verifiedLicenseName": "CC BY 3.0",
+    "verifiedAttribution": "",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Praseodymium.jpg",
+    "originalSize": [
+      848,
+      848
+    ],
+    "rawSize": [
+      848,
+      848
+    ],
+    "orientedSize": [
+      848,
+      848
+    ],
+    "exifOrientation": 1,
+    "renderedSize": [
+      848,
+      848
+    ],
+    "sha256": "6815657aa36f5650dcbd89675fee54c3df71dd483d81744da8bcdb3789cd7b97",
+    "bytes": 82376,
+    "changes": "EXIF orientation, resize, WebP encoding; same license as original",
+    "originalSHA1": "1199c6fc5c2ea51443c8fc262dd3f7239ac19971",
+    "reviewed": "2026-12-11",
+    "reviewArtifact": 16507703512,
+    "reviewStatus": "accepted-visual"
+  },
+  {
+    "z": 60,
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/85/Neodymium.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Neodymium.jpg",
+    "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "credit": "Wilco Oelen",
+    "sourceTitle": "Neodymium.jpg",
+    "caption": "ネオジムの削り片と金属塊（元画像500×667px）",
+    "kind": "標本写真",
+    "local": "./assets/specimens/060.webp",
+    "verifiedCredit": "Wilco Oelen",
+    "verifiedLicense": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "verifiedLicenseName": "CC BY-SA 3.0",
+    "verifiedAttribution": "",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Neodymium.jpg",
+    "originalSize": [
+      500,
+      667
+    ],
+    "rawSize": [
+      500,
+      667
+    ],
+    "orientedSize": [
+      500,
+      667
+    ],
+    "exifOrientation": 1,
+    "renderedSize": [
+      500,
+      667
+    ],
+    "sha256": "109696894fb7b18896042961e05ab28c6ee2397f05312b1a99d676279188f0ed",
+    "bytes": 37718,
+    "changes": "EXIF orientation, resize, WebP encoding; same license as original",
+    "originalSHA1": "4378dd4638c1de0f851797678ea6a5ed92400798",
+    "reviewed": "2026-12-11",
+    "reviewArtifact": 16504294530,
+    "reviewStatus": "accepted-visual"
+  },
+  {
+    "z": 62,
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/58/Samarium.%E1%83%95%E1%83%99.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Samarium.%E1%83%95%E1%83%99.jpg",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "credit": "Vano3333",
+    "sourceTitle": "Samarium.ვკ.jpg",
+    "caption": "サマリウムの金属片",
+    "kind": "標本写真",
+    "local": "./assets/specimens/062.webp",
+    "verifiedCredit": "Vano3333",
+    "verifiedLicense": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "verifiedLicenseName": "CC BY-SA 4.0",
+    "verifiedAttribution": "",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Samarium.%E1%83%95%E1%83%99.jpg",
+    "originalSize": [
+      960,
+      960
+    ],
+    "rawSize": [
+      960,
+      960
+    ],
+    "orientedSize": [
+      960,
+      960
+    ],
+    "exifOrientation": 1,
+    "renderedSize": [
+      960,
+      960
+    ],
+    "sha256": "95a733850144cc163d7f126a670d108736d0cf75aa482d95d10c017020470a74",
+    "bytes": 139768,
+    "changes": "EXIF orientation, resize, WebP encoding; same license as original",
+    "originalSHA1": "70af54b3b806b1654e570ff21e5933415198363f",
+    "reviewed": "2026-12-12",
+    "reviewArtifact": 16520829604,
+    "reviewStatus": "accepted-visual"
+  },
+  {
+    "z": 63,
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Weakly_oxidized_europium%2C_hence_slightly_yellowish%2C_1.5_grams.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Weakly_oxidized_europium%2C_hence_slightly_yellowish%2C_1.5_grams.jpg",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "credit": "Hi-Res Images of Chemical Elements",
+    "sourceTitle": "Weakly oxidized europium, hence slightly yellowish, 1.5 grams.jpg",
+    "caption": "ガラス管中のユウロピウム金属片（原資料では弱い表面酸化）",
+    "kind": "容器入り標本の写真",
+    "local": "./assets/specimens/063.webp",
+    "verifiedCredit": "Hi-Res Images of Chemical Elements",
+    "verifiedLicense": "https://creativecommons.org/licenses/by/3.0/",
+    "verifiedLicenseName": "CC BY 3.0",
+    "verifiedAttribution": "",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Weakly_oxidized_europium%2C_hence_slightly_yellowish%2C_1.5_grams.jpg",
+    "originalSize": [
+      1084,
+      1084
+    ],
+    "rawSize": [
+      1084,
+      1084
+    ],
+    "orientedSize": [
+      1084,
+      1084
+    ],
+    "exifOrientation": 1,
+    "renderedSize": [
+      1084,
+      1084
+    ],
+    "sha256": "8dfc5826c9110ee66836db0d50a98159fe3c7ea9dd20fdfa106766d2bf3c9535",
+    "bytes": 79098,
+    "changes": "EXIF orientation, resize, WebP encoding; same license as original",
+    "originalSHA1": "51296f21911c730abf830142d9521d0e7b02a4ac",
+    "reviewed": "2026-12-12",
+    "reviewArtifact": 16542911080,
+    "reviewStatus": "accepted-visual"
+  },
+  {
+    "z": 64,
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Gadolinium-2.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Gadolinium-2.jpg",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "credit": "Jurii",
+    "sourceTitle": "Gadolinium-2.jpg",
+    "caption": "ガドリニウムの金属塊（原資料ではアクリル樹脂に封入）",
+    "kind": "標本写真",
+    "local": "./assets/specimens/064.webp",
+    "verifiedCredit": "Jurii",
+    "verifiedLicense": "https://creativecommons.org/licenses/by/3.0/",
+    "verifiedLicenseName": "CC BY 3.0",
+    "verifiedAttribution": "",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Gadolinium-2.jpg",
+    "originalSize": [
+      1144,
+      858
+    ],
+    "rawSize": [
+      1144,
+      858
+    ],
+    "orientedSize": [
+      1144,
+      858
+    ],
+    "exifOrientation": 1,
+    "renderedSize": [
+      1144,
+      858
+    ],
+    "sha256": "678fae7c20d764e8856375738fa459f8f60f38f19c747df31a4621f02c7824dd",
+    "bytes": 171218,
+    "changes": "EXIF orientation, resize, WebP encoding; same license as original",
+    "originalSHA1": "bccc3ebb1364a0cd67bc2b30e22ae88f9734f503",
+    "reviewed": "2026-12-12",
+    "reviewArtifact": 16520829604,
+    "reviewStatus": "accepted-visual"
+  },
+  {
+    "z": 65,
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Terbium_%28Element_-_65%29_1.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Terbium_(Element_-_65)_1.jpg",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "credit": "James St. John",
+    "sourceTitle": "Terbium (Element - 65) 1.jpg",
+    "caption": "容器入りテルビウム標本と展示ラベル",
+    "kind": "容器入り標本の写真",
+    "local": "./assets/specimens/065.webp",
+    "verifiedCredit": "James St. John",
+    "verifiedLicense": "https://creativecommons.org/licenses/by/2.0/",
+    "verifiedLicenseName": "CC BY 2.0",
+    "verifiedAttribution": "",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Terbium_(Element_-_65)_1.jpg",
+    "originalSize": [
+      3289,
+      2936
+    ],
+    "rawSize": [
+      3289,
+      2936
+    ],
+    "orientedSize": [
+      3289,
+      2936
+    ],
+    "exifOrientation": 1,
+    "renderedSize": [
+      1800,
+      1607
+    ],
+    "sha256": "1988e0b59b1dcaf91aa7aa5226d69544f567316b9dec11939f32c33af23a6805",
+    "bytes": 690848,
+    "changes": "EXIF orientation, resize, WebP encoding; same license as original",
+    "originalSHA1": "d18c1e416c2f9d3aa91d173c60954f3892145e84",
+    "reviewed": "2026-12-12",
+    "reviewArtifact": 16542911080,
+    "reviewStatus": "accepted-visual"
+  },
+  {
+    "z": 66,
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/61/Dysprosium_%28Element_-_66%29_1.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Dysprosium_(Element_-_66)_1.jpg",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "credit": "James St. John",
+    "sourceTitle": "Dysprosium (Element - 66) 1.jpg",
+    "caption": "容器入りのジスプロシウム標本と展示ラベル",
+    "kind": "容器入り標本の写真",
+    "local": "./assets/specimens/066.webp",
+    "verifiedCredit": "James St. John",
+    "verifiedLicense": "https://creativecommons.org/licenses/by/2.0/",
+    "verifiedLicenseName": "CC BY 2.0",
+    "verifiedAttribution": "",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Dysprosium_(Element_-_66)_1.jpg",
+    "originalSize": [
+      2783,
+      2425
+    ],
+    "rawSize": [
+      2783,
+      2425
+    ],
+    "orientedSize": [
+      2783,
+      2425
+    ],
+    "exifOrientation": 1,
+    "renderedSize": [
+      1800,
+      1568
+    ],
+    "sha256": "60924b01c61081eea2bb2ca142b4e9e9087b258f9a70fe1e244dcde287ae2acb",
+    "bytes": 717950,
+    "changes": "EXIF orientation, resize, WebP encoding; same license as original",
+    "originalSHA1": "c13425cb212b857dcae0b80e48b606a78e5b1874",
+    "reviewed": "2026-12-12",
+    "reviewArtifact": 16520829604,
+    "reviewStatus": "accepted-visual"
+  },
+  {
+    "z": 67,
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Holmium_%281%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Holmium_(1).jpg",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "credit": "Jurii . Lanthanum-138 at en.wikipedia",
+    "sourceTitle": "Holmium (1).jpg",
+    "caption": "波状のホルミウム金属片",
+    "kind": "標本写真",
+    "local": "./assets/specimens/067.webp",
+    "verifiedCredit": "Jurii . Lanthanum-138 at en.wikipedia",
+    "verifiedLicense": "https://creativecommons.org/licenses/by/3.0/",
+    "verifiedLicenseName": "CC BY 3.0",
+    "verifiedAttribution": "",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Holmium_(1).jpg",
+    "originalSize": [
+      992,
+      992
+    ],
+    "rawSize": [
+      992,
+      992
+    ],
+    "orientedSize": [
+      992,
+      992
+    ],
+    "exifOrientation": 1,
+    "renderedSize": [
+      992,
+      992
+    ],
+    "sha256": "ce91690584a988bff044cbdb1eb298a745304f0f396b50a61d0865327df9a990",
+    "bytes": 219696,
+    "changes": "EXIF orientation, resize, WebP encoding; same license as original",
+    "originalSHA1": "f02a9176d58cd93d5942d04cdee4b8bb5c019035",
+    "reviewed": "2026-12-12",
+    "reviewArtifact": 16520829604,
+    "reviewStatus": "accepted-visual"
+  },
+  {
+    "z": 68,
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/63/Erbium_metal.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Erbium_metal.jpg",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "credit": "Keresluna",
+    "sourceTitle": "Erbium metal.jpg",
+    "caption": "表面に変色があるエルビウム金属片",
+    "kind": "標本写真",
+    "local": "./assets/specimens/068.webp",
+    "verifiedCredit": "Keresluna",
+    "verifiedLicense": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "verifiedLicenseName": "CC BY-SA 4.0",
+    "verifiedAttribution": "",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Erbium_metal.jpg",
+    "originalSize": [
+      1219,
+      828
+    ],
+    "rawSize": [
+      1219,
+      828
+    ],
+    "orientedSize": [
+      1219,
+      828
+    ],
+    "exifOrientation": 1,
+    "renderedSize": [
+      1219,
+      828
+    ],
+    "sha256": "7a6dcda2cb400c4cb16769f190abe72d42ed3a83dc7fb3a8cc68b460a20e068d",
+    "bytes": 244698,
+    "changes": "EXIF orientation, resize, WebP encoding; same license as original",
+    "originalSHA1": "0c8c5d4a40e111ccd2097b6a1b6df9890c72f60e",
+    "reviewed": "2026-12-12",
+    "reviewArtifact": 16520829604,
+    "reviewStatus": "accepted-visual"
+  },
+  {
+    "z": 69,
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Thulium_%28Element_-_69%29_1.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Thulium_(Element_-_69)_1.jpg",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "credit": "James St. John",
+    "sourceTitle": "Thulium (Element - 69) 1.jpg",
+    "caption": "ガラス管中のツリウム標本と展示ラベル",
+    "kind": "容器入り標本の写真",
+    "local": "./assets/specimens/069.webp",
+    "verifiedCredit": "James St. John",
+    "verifiedLicense": "https://creativecommons.org/licenses/by/2.0/",
+    "verifiedLicenseName": "CC BY 2.0",
+    "verifiedAttribution": "",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Thulium_(Element_-_69)_1.jpg",
+    "originalSize": [
+      3409,
+      2648
+    ],
+    "rawSize": [
+      3409,
+      2648
+    ],
+    "orientedSize": [
+      3409,
+      2648
+    ],
+    "exifOrientation": 1,
+    "renderedSize": [
+      1800,
+      1398
+    ],
+    "sha256": "8fb5ed5c4329850166098b1a4d04471fe685deafa405d88014540b6e8606a4f5",
+    "bytes": 570008,
+    "changes": "EXIF orientation, resize, WebP encoding; same license as original",
+    "originalSHA1": "e04996e2cac24b81220a0e23ad21f32b3222a195",
+    "reviewed": "2026-12-12",
+    "reviewArtifact": 16542911080,
+    "reviewStatus": "accepted-visual"
+  },
+  {
+    "z": 70,
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Ytterbium_%28Element_-_70%29_1.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Ytterbium_(Element_-_70)_1.jpg",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "credit": "James St. John",
+    "sourceTitle": "Ytterbium (Element - 70) 1.jpg",
+    "caption": "複数の容器に入ったイッテルビウム標本",
+    "kind": "容器入り標本の写真",
+    "local": "./assets/specimens/070.webp",
+    "verifiedCredit": "James St. John",
+    "verifiedLicense": "https://creativecommons.org/licenses/by/2.0/",
+    "verifiedLicenseName": "CC BY 2.0",
+    "verifiedAttribution": "",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Ytterbium_(Element_-_70)_1.jpg",
+    "originalSize": [
+      2875,
+      2618
+    ],
+    "rawSize": [
+      2875,
+      2618
+    ],
+    "orientedSize": [
+      2875,
+      2618
+    ],
+    "exifOrientation": 1,
+    "renderedSize": [
+      1800,
+      1639
+    ],
+    "sha256": "d90e7d3f63b7a4e96640ba013a7eb65726dfcc70c76e9ba81abc5e6892a06ad8",
+    "bytes": 743124,
+    "changes": "EXIF orientation, resize, WebP encoding; same license as original",
+    "originalSHA1": "dfe9dfc196c85eeee15373a44efdaf5cca3e493b",
+    "reviewed": "2026-12-12",
+    "reviewArtifact": 16542911080,
+    "reviewStatus": "accepted-visual"
+  },
+  {
+    "z": 71,
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Lutetium.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Lutetium.jpg",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "credit": "Jurii",
+    "sourceTitle": "Lutetium.jpg",
+    "caption": "ルテチウムの金属塊（元画像788×788px）",
+    "kind": "標本写真",
+    "local": "./assets/specimens/071.webp",
+    "verifiedCredit": "Jurii",
+    "verifiedLicense": "https://creativecommons.org/licenses/by/3.0/",
+    "verifiedLicenseName": "CC BY 3.0",
+    "verifiedAttribution": "",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Lutetium.jpg",
+    "originalSize": [
+      788,
+      788
+    ],
+    "rawSize": [
+      788,
+      788
+    ],
+    "orientedSize": [
+      788,
+      788
+    ],
+    "exifOrientation": 1,
+    "renderedSize": [
+      788,
+      788
+    ],
+    "sha256": "f4c452edd180a5ef6ea9f5c25ec299307a2636c9b6ba5b575f97a6460b91c58b",
+    "bytes": 86338,
+    "changes": "EXIF orientation, resize, WebP encoding; same license as original",
+    "originalSHA1": "53ed024ed69e6e815a6fff30645b0b546f46bd37",
+    "reviewed": "2026-12-12",
+    "reviewArtifact": 16520829604,
+    "reviewStatus": "accepted-visual"
+  },
+  {
+    "z": 72,
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/19/Hafnium.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Hafnium.jpg",
+    "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "credit": "Choij",
+    "sourceTitle": "Hafnium.jpg",
+    "caption": "Hfと記された容器入りハフニウム標本",
+    "kind": "容器入り標本の写真",
+    "local": "./assets/specimens/072.webp",
+    "verifiedCredit": "Choij",
+    "verifiedLicense": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "verifiedLicenseName": "Public domain",
+    "verifiedAttribution": "",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Hafnium.jpg",
+    "originalSize": [
+      768,
+      1024
+    ],
+    "rawSize": [
+      768,
+      1024
+    ],
+    "orientedSize": [
+      768,
+      1024
+    ],
+    "exifOrientation": 1,
+    "renderedSize": [
+      768,
+      1024
+    ],
+    "sha256": "95bfd0f49a8dc249f3002a9f865fdc3072cd7eed2610993300c7fecd42d28be2",
+    "bytes": 33840,
+    "changes": "EXIF orientation, resize, WebP encoding; same license as original",
+    "originalSHA1": "705f5dab85cc40c3ac879f7cc0bbaba0c1586a6a",
+    "reviewed": "2026-12-11",
+    "reviewArtifact": 16507703512,
+    "reviewStatus": "accepted-visual"
+  },
+  {
+    "z": 73,
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/61/Tantalum.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Tantalum.jpg",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "credit": "Jurii",
+    "sourceTitle": "Tantalum.jpg",
+    "caption": "タンタルの金属片（元画像739×739px）",
+    "kind": "標本写真",
+    "local": "./assets/specimens/073.webp",
+    "verifiedCredit": "Jurii",
+    "verifiedLicense": "https://creativecommons.org/licenses/by/3.0/",
+    "verifiedLicenseName": "CC BY 3.0",
+    "verifiedAttribution": "",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Tantalum.jpg",
+    "originalSize": [
+      739,
+      739
+    ],
+    "renderedSize": [
+      739,
+      739
+    ],
+    "sha256": "36542471a5f1954fd53918290305b6a3c13c2ffa96e3ce4ed8b49dbc3f4cdbe3",
+    "bytes": 92768,
+    "changes": "EXIF orientation, resize, WebP encoding; same license as original",
+    "originalSHA1": "70ab76434322cc9ed739a0a7e3233bc186a3a406",
+    "reviewed": "2026-12-11",
+    "reviewArtifact": 16504151399,
+    "reviewStatus": "accepted-visual"
+  },
+  {
+    "z": 74,
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Tungsten_rod_with_oxidized_surface%2C_80_grams._Original_size_in_cm_-_1.3_x_3.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Tungsten_rod_with_oxidized_surface%2C_80_grams._Original_size_in_cm_-_1.3_x_3.jpg",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "credit": "Hi-Res Images of Chemical Elements",
+    "sourceTitle": "Tungsten rod with oxidized surface, 80 grams. Original size in cm - 1.3 x 3.jpg",
+    "caption": "表面が酸化したタングステン棒",
+    "kind": "標本写真",
+    "local": "./assets/specimens/074.webp",
+    "verifiedCredit": "Hi-Res Images of Chemical Elements",
+    "verifiedLicense": "https://creativecommons.org/licenses/by/3.0/",
+    "verifiedLicenseName": "CC BY 3.0",
+    "verifiedAttribution": "",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Tungsten_rod_with_oxidized_surface%2C_80_grams._Original_size_in_cm_-_1.3_x_3.jpg",
+    "originalSize": [
+      1160,
+      1160
+    ],
+    "renderedSize": [
+      1160,
+      1160
+    ],
+    "sha256": "d06603945e32e74fde2e345da4adada698a7813e171747f8c50a0f38eec32eda",
+    "bytes": 159870,
+    "changes": "EXIF orientation, resize, WebP encoding; same license as original",
+    "originalSHA1": "7387bfed312b744569aa17aa43d237fbb2e9c863",
+    "reviewed": "2026-12-11",
+    "reviewArtifact": 16498768441,
+    "reviewStatus": "accepted-visual"
+  },
+  {
+    "z": 75,
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Rhenium_%28Element_-_75%29_1.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Rhenium_(Element_-_75)_1.jpg",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "credit": "James St. John",
+    "sourceTitle": "Rhenium (Element - 75) 1.jpg",
+    "caption": "容器入りのレニウム標本と展示ラベル",
+    "kind": "容器入り標本の写真",
+    "local": "./assets/specimens/075.webp",
+    "verifiedCredit": "James St. John",
+    "verifiedLicense": "https://creativecommons.org/licenses/by/2.0/",
+    "verifiedLicenseName": "CC BY 2.0",
+    "verifiedAttribution": "",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Rhenium_(Element_-_75)_1.jpg",
+    "originalSize": [
+      3025,
+      2790
+    ],
+    "rawSize": [
+      3025,
+      2790
+    ],
+    "orientedSize": [
+      3025,
+      2790
+    ],
+    "exifOrientation": 1,
+    "renderedSize": [
+      1800,
+      1660
+    ],
+    "sha256": "8c5ade2ba57c27b60d6aee89b8f69d457150fc5d5dc540ea4c7b47b857138627",
+    "bytes": 646530,
+    "changes": "EXIF orientation, resize, WebP encoding; same license as original",
+    "originalSHA1": "e43831d7c54e820a58293fa3a21e89cd90b69e20",
+    "reviewed": "2026-12-12",
+    "reviewArtifact": 16520829604,
+    "reviewStatus": "accepted-visual"
+  },
+  {
+    "z": 77,
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Iridium.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Iridium.jpg",
+    "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "credit": "Greenhorn1",
+    "sourceTitle": "Iridium.jpg",
+    "caption": "円盤状のイリジウム標本（元画像728×697px）",
+    "kind": "標本写真",
+    "local": "./assets/specimens/077.webp",
+    "verifiedCredit": "Greenhorn1",
+    "verifiedLicense": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "verifiedLicenseName": "Public domain",
+    "verifiedAttribution": "",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Iridium.jpg",
+    "originalSize": [
+      728,
+      697
+    ],
+    "rawSize": [
+      728,
+      697
+    ],
+    "orientedSize": [
+      728,
+      697
+    ],
+    "exifOrientation": 1,
+    "renderedSize": [
+      728,
+      697
+    ],
+    "sha256": "7375ef99353e2a083353e37ee861a5ee8522ae54abd7c5283707f5f011305655",
+    "bytes": 125752,
+    "changes": "EXIF orientation, resize, WebP encoding; same license as original",
+    "originalSHA1": "be63734c4377edd091e6ba3d6b7057365b1ea4c5",
+    "reviewed": "2026-12-11",
+    "reviewArtifact": 16507703512,
+    "reviewStatus": "accepted-visual"
+  },
+  {
+    "z": 78,
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/68/Platinum_crystals.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Platinum_crystals.jpg",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "credit": "Periodictableru",
+    "sourceTitle": "Platinum crystals.jpg",
+    "caption": "白金の結晶（原資料では気相輸送で成長）",
+    "kind": "標本写真",
+    "local": "./assets/specimens/078.webp",
+    "verifiedCredit": "Periodictableru",
+    "verifiedLicense": "https://creativecommons.org/licenses/by/3.0/",
+    "verifiedLicenseName": "CC BY 3.0",
+    "verifiedAttribution": "",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Platinum_crystals.jpg",
+    "originalSize": [
+      2084,
+      1460
+    ],
+    "renderedSize": [
+      1800,
+      1261
+    ],
+    "sha256": "e7a7940a47d76f6f7de5366500438875d357ba5f9e85ff6eff3ec304a428becc",
+    "bytes": 196376,
+    "changes": "EXIF orientation, resize, WebP encoding; same license as original",
+    "originalSHA1": "b63014029cec5dfe53a53e6f4ad005251e8eab7c",
+    "reviewed": "2026-12-11",
+    "reviewArtifact": 16504151399,
+    "reviewStatus": "accepted-visual"
+  },
+  {
     "z": 79,
     "url": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Gold_%2879_Au%29.jpg",
     "page": "https://commons.wikimedia.org/wiki/File:Gold_(79_Au).jpg",
@@ -781,6 +2468,117 @@
     "sha256": "90c7977f74735b0cd27fdfee71a584c059cf30f05c5bdb51e2c717ddcc32c28b",
     "bytes": 75908,
     "changes": "EXIF orientation, resize, WebP encoding; same license as original"
+  },
+  {
+    "z": 80,
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Mercury_%28Element_-_80%29_1.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Mercury_(Element_-_80)_1.jpg",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "credit": "James St. John",
+    "sourceTitle": "Mercury (Element - 80) 1.jpg",
+    "caption": "密閉容器中の水銀標本と展示ラベル（写真資料で観察）",
+    "kind": "容器入り標本の写真",
+    "local": "./assets/specimens/080.webp",
+    "verifiedCredit": "James St. John",
+    "verifiedLicense": "https://creativecommons.org/licenses/by/2.0/",
+    "verifiedLicenseName": "CC BY 2.0",
+    "verifiedAttribution": "",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Mercury_(Element_-_80)_1.jpg",
+    "originalSize": [
+      3100,
+      2747
+    ],
+    "rawSize": [
+      3100,
+      2747
+    ],
+    "orientedSize": [
+      3100,
+      2747
+    ],
+    "exifOrientation": 1,
+    "renderedSize": [
+      1800,
+      1595
+    ],
+    "sha256": "8d8a85abe9a65f399cb8324f983177dbb341cc55e73160fb805f35e3e7eb9bb2",
+    "bytes": 569314,
+    "changes": "EXIF orientation, resize, WebP encoding; same license as original",
+    "originalSHA1": "b983fc62f7b27fdda9ef7201e58f11c44be3c276",
+    "reviewed": "2026-12-12",
+    "reviewArtifact": 16542911080,
+    "reviewStatus": "accepted-visual"
+  },
+  {
+    "z": 81,
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/56/Thallium_sample.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Thallium_sample.jpg",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "credit": "2x910",
+    "sourceTitle": "Thallium sample.jpg",
+    "caption": "密閉ガラス管中のタリウム標本（写真資料で観察）",
+    "kind": "容器入り標本の写真",
+    "local": "./assets/specimens/081.webp",
+    "verifiedCredit": "2x910",
+    "verifiedLicense": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "verifiedLicenseName": "CC BY-SA 4.0",
+    "verifiedAttribution": "",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Thallium_sample.jpg",
+    "originalSize": [
+      3264,
+      2448
+    ],
+    "rawSize": [
+      3264,
+      2448
+    ],
+    "orientedSize": [
+      3264,
+      2448
+    ],
+    "exifOrientation": 1,
+    "renderedSize": [
+      1800,
+      1350
+    ],
+    "sha256": "9f98a6248c2111243f992a55e65153c36228d0ab68252319aa8dce68914a4402",
+    "bytes": 88652,
+    "changes": "EXIF orientation, resize, WebP encoding; same license as original",
+    "originalSHA1": "a53551b58110aa3c2545a2bb93fdd57bd8007a07",
+    "reviewed": "2026-12-12",
+    "reviewArtifact": 16542911080,
+    "reviewStatus": "accepted-visual"
+  },
+  {
+    "z": 82,
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Lead.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Lead.jpg",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "credit": "Jurii",
+    "sourceTitle": "Lead.jpg",
+    "caption": "鉛の金属粒（写真資料で観察する）",
+    "kind": "標本写真",
+    "local": "./assets/specimens/082.webp",
+    "verifiedCredit": "Jurii",
+    "verifiedLicense": "https://creativecommons.org/licenses/by/3.0/",
+    "verifiedLicenseName": "CC BY 3.0",
+    "verifiedAttribution": "",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Lead.jpg",
+    "originalSize": [
+      1076,
+      1076
+    ],
+    "renderedSize": [
+      1076,
+      1076
+    ],
+    "sha256": "7f3cec11b25f9728644680ceb85944fbc4783ba8f8bece878c5fd580b0730c3b",
+    "bytes": 129878,
+    "changes": "EXIF orientation, resize, WebP encoding; same license as original",
+    "originalSHA1": "637c95373af7ed5dde2fc7eadf9e6ccb601c358c",
+    "reviewed": "2026-12-11",
+    "reviewArtifact": 16498768441,
+    "reviewStatus": "accepted-visual"
   },
   {
     "z": 83,

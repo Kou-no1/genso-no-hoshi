@@ -1,0 +1,2 @@
+# rc.48 第3次標本候補
+2026-12-11。rc.47 CI全4工程合格。インジウムのCommons原資料 https://commons.wikimedia.org/wiki/File:Indium_sample_5g.jpg は2448×3264、Leiem、CC BY-SA 4.0、EXIF時計回り90度。実ファイルが未検証の段階では原因を断定しない。原本SHA1を照合したうえでrawSizeとorientedSize、exifOrientationを報告。逆寸法を無条件に許容せず回転方向と一致したときだけ許容。合成JPEGによる正常・回転・不一致・最小寸法・無効方向のテストを追加。新規9候補はassets/specimen-candidates.jsonに個別Commons資料・作者・ライセンス・原寸法・説明を記録。Nd/Ce/Laは低解像度なので原寸法を明示し拡大生成しない。元素の標本と化合物・合金・撮影条件を区別し、有害物質は資料閲覧のみ。採用済み48写真はそのまま。候補10件の取得、目視、採用判定は別。新規生成イラスト・本番・既存学習記録変更なし。

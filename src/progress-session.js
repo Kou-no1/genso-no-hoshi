@@ -8,7 +8,7 @@ export function createProgressSession(storage){
   if(snapshot!==null){
    try{
     const value=JSON.parse(snapshot);
-    if(!value||![1,2,3].includes(value.version)||!Array.isArray(value.found)||!Array.isArray(value.solved))throw Error("unsupported record");
+    if(!value||![1,2,3,4].includes(value.version)||!Array.isArray(value.found)||!Array.isArray(value.solved)||value.version===4&&(!value.reaction||!Array.isArray(value.reaction.balanced)||!value.reaction.answers||typeof value.reaction.answers!=="object"||Array.isArray(value.reaction.answers)))throw Error("unsupported record");
     data=normalize(value);
    }catch{status="unreadable"}
   }

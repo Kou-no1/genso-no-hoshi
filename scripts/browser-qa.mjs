@@ -2,6 +2,10 @@ import { chromium } from 'playwright';
 import { spawn } from 'node:child_process';
 import { mkdir,writeFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
+import {pendingSpecimenCandidates} from '../src/specimen-candidates.js';
+import {heroMediaRegistered} from '../src/hero-registry.js';
+const pendingCount=pendingSpecimenCandidates().length;
+async function checkCandidatePage(p){if(pendingCount){await p.locator('.spc-card').first().waitFor();}else{await p.locator('.spc-empty').waitFor();}assert.equal(await p.locator('.spc-card').count(),pendingCount);assert.equal(await p.locator('.spc-card img,.spc-card picture').count(),0);}
 
 const port=8765,base='http://127.0.0.1:'+port+'/',server=spawn('python3',['-m','http.server',String(port),'--bind','127.0.0.1'],{stdio:'ignore'});
 let browser;
@@ -9,7 +13,7 @@ const report={viewportChecks:[],overflows:[],interactions:[],pageErrors:[],print
 const out='qa-output';
 await mkdir(out,{recursive:true});
 async function ready(){for(let i=0;i<80;i++){try{if((await fetch(base)).ok)return}catch{}await new Promise(r=>setTimeout(r,100))}throw Error('Local server did not start')}
-const routes=['home','guide','more','map','atlas','element/6','element/26','element/29','element/100','element/118','compare','quest','field/space','field/volcano','field/mine','field/ocean','field/life','field/future','field/unknown','investigate/space-0','collection','research-log','review','lab','lab/atom','lab/molecule','lab/temperature','lab/density','lab/flame','lab/spectrum','lab/crystal','tower','tower-floor/1','tower-review','tower-log','classroom','projection','settings','sources'];
+const routes=['home','guide','more','map','atlas','gallery','gallery/photo-detective','gallery/rare-earths','gallery/technology','gallery/stored-samples','gallery/metal-surfaces','gallery/glow','gallery/conditions','gallery/materials','gallery/crystals','gallery/diversity','gallery/compare','gallery/compare/none','gallery/everyday','gallery/everyday/mission','gallery/everyday/elements','gallery/everyday/element-14','gallery/everyday/phone/display','gallery/everyday/phone','gallery/everyday/battery','gallery/everyday/body','gallery/everyday/car','gallery/everyday/building','gallery/history','gallery/history/modern','gallery/spectra','gallery/spectra/light-04','gallery/prediction','gallery/prediction/eka-boron','gallery/trends','gallery/trends/79','gallery/ion-config','gallery/bond-lab','gallery/crystal-3d','gallery/crystal-density','gallery/crystal-packing','gallery/high-study','gallery/crystal-workbook','gallery/specimen-candidates','gallery/evidence','gallery/evidence/specimen','gallery/evidence/superheavy','gallery/evidence/113','element/6','element/26','element/29','element/100','element/118','compare','quest','field/space','field/volcano','field/mine','field/ocean','field/life','field/future','field/unknown','investigate/space-0','collection','research-log','review','lab','lab/atom','lab/molecule','lab/temperature','lab/density','lab/flame','lab/spectrum','lab/crystal','tower','tower-floor/1','tower-review','tower-log','classroom','projection','settings','sources'];
 async function go(p,route){await p.evaluate(r=>{location.hash=r},route);await p.waitForFunction(r=>location.hash==='#'+r&&document.querySelector('main')?.innerHTML.length>0,route);await p.waitForTimeout(120);await p.locator('main').waitFor({state:'visible'})}
 async function overflow(p,route,w){const dims=await p.evaluate(()=>{const width=document.documentElement.clientWidth,scroll=document.documentElement.scrollWidth;const bad=Array.from(document.querySelectorAll('body *')).filter(e=>{const r=e.getBoundingClientRect();if(r.width===0||r.right<=width+2)return false;let a=e.parentElement;while(a&&a!==document.body){const cs=getComputedStyle(a);if(['auto','scroll','hidden','clip'].includes(cs.overflowX))return false;a=a.parentElement}return true}).slice(0,8).map(e=>({tag:e.tagName,cls:typeof e.className==='string'?e.className:e.getAttribute('class'),right:Math.round(e.getBoundingClientRect().right),width:Math.round(e.getBoundingClientRect().width)}));return {width,scroll,bad}});report.viewportChecks.push({width:w,route,...dims});if(dims.scroll>dims.width+2){const issue={width:w,route,...dims};report.overflows.push(issue);console.error('UI OVERFLOW '+JSON.stringify(issue));}}
 
@@ -21,8 +25,10 @@ try{
   await page.route('**/*',r=>{const url=new URL(r.request().url());return url.origin===new URL(base).origin?r.continue():r.abort()});
   await page.goto(base);await page.locator('.home-hero').waitFor();
   for(const route of routes){
-   await go(page,route);await overflow(page,route,width);if(route==='home'){assert.equal(await page.locator('main').evaluate(e=>getComputedStyle(e).outlineStyle),'none');}
-   if([390,1440].includes(width)&&['home','guide','more','map','atlas','element/6','element/26','element/29','quest','field/space','field/volcano','field/mine','field/ocean','field/life','field/future','field/unknown','lab','lab/atom','lab/molecule','tower','classroom','projection'].includes(route))await page.screenshot({path:out+'/'+width+'-'+route.replaceAll('/','-')+'.png',fullPage:true,animations:'disabled'});
+   await go(page,route);await overflow(page,route,width);
+    if(route==='gallery'||await page.locator('.pd-entry-art').count()){const geometry=await page.locator('.pd-entry-art').evaluate(art=>{const bounds=art.getBoundingClientRect();return [...art.querySelectorAll('.photo-frame')].map(el=>{const r=el.getBoundingClientRect();return {width:r.width,height:r.height,inside:r.left>=bounds.left-1&&r.right<=bounds.right+1};});});assert.equal(geometry.length,2,'photo detective teaser count');assert.ok(geometry.every(g=>g.inside&&g.width>0&&g.height<=111),'photo detective teaser overflow at '+width+' '+route+': '+JSON.stringify(geometry));}
+if(route==='home'){assert.equal(await page.locator('main').evaluate(e=>getComputedStyle(e).outlineStyle),'none');}
+   if([390,1440].includes(width)&&['home','guide','more','map','atlas','gallery','gallery/photo-detective','gallery/rare-earths','gallery/technology','gallery/stored-samples','gallery/metal-surfaces','gallery/glow','gallery/compare','gallery/everyday','gallery/everyday/phone','gallery/history','gallery/spectra','gallery/prediction','gallery/trends','gallery/trends/79','gallery/ion-config','gallery/bond-lab','gallery/crystal-3d','gallery/crystal-density','gallery/crystal-packing','gallery/high-study','gallery/crystal-workbook','gallery/specimen-candidates','element/6','element/26','element/29','quest','field/space','field/volcano','field/mine','field/ocean','field/life','field/future','field/unknown','lab','lab/atom','lab/molecule','tower','classroom','projection'].includes(route))await page.screenshot({path:out+'/'+width+'-'+route.replaceAll('/','-')+'.png',fullPage:true,animations:'disabled'});
   }
   await page.goto(base+'guide/');await page.locator('.feature-grid').waitFor();await overflow(page,'public-guide',width);assert.ok(await page.locator('.hero h1').evaluate(e=>e.getBoundingClientRect().height<=parseFloat(getComputedStyle(e).lineHeight)*2+2),'public guide headline wraps beyond two lines at '+width);if([390,1440].includes(width))await page.screenshot({path:out+'/'+width+'-public-guide.png',fullPage:true,animations:'disabled'});await context.close();
  }
@@ -31,7 +37,269 @@ try{
  await p.goto(base);
  await p.locator('.beginner-strip a[href="#guide"]').click();await p.locator('.guide-hero').waitFor();assert.equal(await p.locator('.guide-step').count(),3);await p.locator('.guide-hero a[href="#element/6"]').click();await p.locator('[data-discover="6"]').waitFor();assert.match(await p.locator('[data-discover="6"]').innerText(),/カードを集める/);await go(p,'home');await p.locator('.skip').evaluate(e=>e.focus());await p.keyboard.press('Enter');assert.equal(await p.locator('main').evaluate(e=>document.activeElement===e),true);assert.equal(await p.evaluate(()=>location.hash),'#home');await p.goto(base+'guide/');await p.locator('.feature-grid').waitFor();await overflow(p,'public-guide',390);assert.equal(await p.locator('.feature').count(),6);await p.locator('.hero .button.gold').click();await p.locator('.home-hero').waitFor();report.interactions.push('beginner guide, public guide navigation, keyboard skip');
  await p.waitForFunction(()=>document.querySelector('.home-hero-visual img')?.naturalWidth>0);
- assert.match(await p.locator('.home-hero-visual img').getAttribute('src'),/space\.webp$/);
+ assert.match(await p.locator('.home-hero-visual img').getAttribute('src'),/(museum\.webp|genso_hero_leftspace_poster\.webp)$/);
+ assert.equal(await p.locator('.museum-exhibit').count(),4);await p.emulateMedia({reducedMotion:'reduce'});await p.reload();await p.locator('.museum-hero').waitFor();assert.equal(await p.locator('[data-hero-video] source').count(),0);await p.emulateMedia({reducedMotion:'no-preference'});await p.reload();await p.locator('.museum-hero').waitFor();
+ if(heroMediaRegistered){await p.waitForFunction(()=>document.querySelector('[data-hero-video]')?.readyState>=2,null,{timeout:15000});await p.waitForFunction(()=>document.querySelector('.museum-hero').classList.contains('hero-is-playing'));const state=await p.locator('[data-hero-video]').evaluate(v=>({src:v.currentSrc,muted:v.muted,loop:v.loop,width:v.videoWidth}));assert.match(state.src,/mobile_480p\.mp4|\.webm$/);assert.ok(state.muted&&state.loop&&state.width>0);await p.locator('[data-hero-toggle]').click();assert.equal(await p.locator('[data-hero-video]').evaluate(v=>v.paused),true);await go(p,'atlas');await go(p,'home');await p.locator('.museum-hero').waitFor();assert.equal(await p.locator('[data-hero-video] source').count(),0);assert.equal(await p.locator('[data-hero-toggle]').innerText(),'動画を再生');await p.locator('[data-hero-toggle]').click();await p.waitForFunction(()=>document.querySelector('.museum-hero').classList.contains('hero-is-playing'));await p.setViewportSize({width:1024,height:768});await p.waitForFunction(()=>document.querySelector('[data-hero-video] source')?.getAttribute('src')?.endsWith('.webm'));await p.waitForFunction(()=>document.querySelector('.museum-hero').classList.contains('hero-is-playing'));await p.setViewportSize({width:390,height:844});await p.waitForFunction(()=>document.querySelector('[data-hero-video] source')?.getAttribute('src')?.endsWith('mobile_480p.mp4'));report.interactions.push('registered video decode, rotation, route pause preference and resume');}
+ await go(p,'gallery');await p.locator('.gallery-exhibit').first().waitFor();assert.equal(await p.locator('.gallery-exhibit').count(),79);assert.equal(await p.locator('.gallery-room-link').count(),9);
+ const galleryBefore=await p.evaluate(()=>localStorage.getItem('manabitane.genso.v1'));
+ for(const [id,count] of [['rare-earths',15],['technology',12],['stored-samples',9],['metal-surfaces',9],['glow',7],['conditions',4],['materials',9],['crystals',7],['diversity',7]]){
+  await p.locator('.gallery-room-link[href="#gallery/'+id+'"]').click();
+  await p.waitForFunction(id=>document.querySelector('.gallery-room-link[aria-current="page"]')?.getAttribute('href')==='#gallery/'+id,id);
+  assert.equal(await p.locator('.gallery-exhibit').count(),count);
+  assert.equal(await p.locator('.gallery-observe').count(),1);
+ }
+ await p.locator('.gallery-room-link[href="#gallery/glow"]').click();await p.locator('.gallery-exhibit[data-exhibit="10"]').click();await p.locator('.specimen-figure').waitFor();assert.match(await p.locator('.photo-credit').innerText(),/ネオンの放電管/);
+ assert.equal(await p.evaluate(()=>localStorage.getItem('manabitane.genso.v1')),galleryBefore);
+ report.interactions.push('nine photo rooms, 79 exhibits, observation prompts, source detail, unchanged save');
+ await go(p,'gallery');await p.locator('.gallery-compare-entry a').click();await p.locator('.sc-observation').waitFor();
+ assert.equal(await p.locator('.sc-plate').count(),3);
+ assert.equal(await p.locator('[data-specimen-pick="6"]').isDisabled(),true);
+ await p.locator('[data-specimen-pick="29"]').click();
+ assert.equal(await p.locator('.sc-plate').count(),2);
+ assert.equal(await p.locator('[data-specimen-pick="6"]').isDisabled(),false);
+ await p.locator('[data-specimen-pick="6"]').click();
+ assert.deepEqual(await p.locator('.sc-plate').evaluateAll(es=>es.map(e=>Number(e.dataset.specimenPlate))),[26,79,6]);
+ assert.equal(await p.locator('[data-specimen-pick="6"]').evaluate(e=>document.activeElement===e),true);
+ await p.locator('[data-specimen-clear]').click();assert.equal(await p.locator('.sc-plate').count(),0);
+ await p.locator('.sc-preset[href="#gallery/compare/2-10-18"]').click();await p.locator('[data-specimen-plate="10"]').waitFor();
+ await p.waitForFunction(()=>document.querySelector('[data-specimen-plate="10"] img')?.naturalWidth>0);
+ await p.screenshot({path:out+'/390-specimen-compare.png',fullPage:true,animations:'disabled'});
+ assert.equal(await p.evaluate(()=>localStorage.getItem('manabitane.genso.v1')),galleryBefore);
+ report.interactions.push('specimen comparison selection, limit, clear, presets, focus, unchanged save');
+ await go(p,'gallery');await p.locator('.em-entry').click();await p.locator('.em-nav').waitFor();
+ await p.waitForFunction(()=>document.querySelector('.em-museum-scene img')?.naturalWidth>0);
+ assert.equal(await p.locator('.em-room').count(),5);
+ for(const id of ['phone','battery','body','car','building']){
+  await p.locator('.em-room[href="#gallery/everyday/'+id+'"]').click();
+  await p.waitForFunction(id=>document.querySelector('.em-room[aria-current="page"]')?.getAttribute('href')==='#gallery/everyday/'+id,id);
+  const concept=p.locator('[data-everyday-art="'+id+'"]');
+  assert.equal(await concept.count(),['phone','battery'].includes(id)?1:0);
+  if(['phone','battery'].includes(id)){
+   await p.waitForFunction(id=>document.querySelector('[data-everyday-art="'+id+'"]')?.naturalWidth===1536,id);
+   assert.match(await p.locator('.em-concept-figure figcaption').innerText(),/展示概念画/);
+   assert.match(await p.locator('.em-concept-figure figcaption').innerText(),/粒子の並び/);
+   await p.screenshot({path:out+'/390-everyday-'+id+'.png',fullPage:true,animations:'disabled'});
+  }
+  assert.equal(await p.locator('.em-part').count(),3);
+  assert.equal(await p.locator('.em-part[open]').count(),0);
+  assert.equal(await p.locator('.em-hotspot').count(),3);
+  for(const marker of await p.locator('.em-hotspot').all()){
+   const part=await marker.getAttribute('data-everyday-hotspot');
+   const panel=p.locator('[data-everyday-part="'+part+'"]');
+   assert.equal(await marker.getAttribute('aria-expanded'),'false');
+   await marker.click();assert.equal(await panel.evaluate(e=>e.open),true);
+   assert.equal(await marker.getAttribute('aria-expanded'),'true');
+   assert.equal(await panel.locator('summary').evaluate(e=>document.activeElement===e),true);
+   await panel.locator('[data-everyday-return]').click();assert.equal(await marker.evaluate(e=>document.activeElement===e),true);
+   await panel.locator('summary').click();assert.equal(await panel.evaluate(e=>e.open),false);
+   await p.waitForFunction(id=>[...document.querySelectorAll('[data-everyday-hotspot]')].find(e=>e.dataset.everydayHotspot===id)?.getAttribute('aria-expanded')==='false',part);
+  }
+  await p.locator('.em-hotspot').first().focus();await p.keyboard.press('Enter');assert.equal(await p.locator('.em-part[open]').count(),1);
+  assert.ok(await p.locator('.em-part[open] .em-element').count()>0);
+  await p.locator('.em-reflect summary').click();assert.equal(await p.locator('.em-reflect[open]').count(),1);
+  await overflow(p,'everyday/'+id,390);
+  await p.setViewportSize({width:320,height:844});
+  const markerFit=await p.locator('.em-blueprint').evaluate(e=>{const box=e.getBoundingClientRect(),rs=[...e.querySelectorAll('.em-hotspot')].map(x=>x.getBoundingClientRect());return rs.every((r,i)=>r.width>=44&&r.height>=44&&r.left>=box.left&&r.right<=box.right&&r.top>=box.top&&r.bottom<=box.bottom&&rs.every((s,j)=>i===j||r.right<=s.left||s.right<=r.left||r.bottom<=s.top||s.bottom<=r.top))});
+  assert.ok(markerFit,id+' marker fit at 320px');
+  await overflow(p,'everyday/hotspots/'+id,320);await p.setViewportSize({width:390,height:844});
+ }
+ await p.screenshot({path:out+'/390-everyday-building.png',fullPage:true,animations:'disabled'});
+ assert.equal(await p.evaluate(()=>localStorage.getItem('manabitane.genso.v1')),galleryBefore);
+ report.interactions.push('everyday exhibits, all 15 hotspot jumps, keyboard, 320px marker fit, reflection, unchanged save');
+ await go(p,'gallery/everyday');await p.locator('.em-mission-entry').click();await p.locator('.edm-question').waitFor();assert.equal(await p.locator('.edm-choice').count(),3);assert.equal(await p.locator('.edm-progress progress').getAttribute('value'),'0');
+ await p.locator('[data-edm-action="choice"][data-edm-value="1"]').click();await p.locator('.edm-hint').waitFor();assert.equal(await p.locator('.edm-progress progress').getAttribute('value'),'0');assert.equal(await p.locator('.edm-next').count(),0);
+ await p.locator('[data-edm-action="choice"][data-edm-value="0"]').click();await p.locator('.edm-success').waitFor();assert.equal(await p.locator('.edm-progress progress').getAttribute('value'),'1');assert.equal(await p.locator('.edm-success a').getAttribute('href'),'#gallery/everyday/phone/display');await p.locator('.edm-next').click();assert.match(await p.locator('.edm-question h2').innerText(),/半導体/);
+ await p.locator('[data-edm-action="room"][data-edm-value="car"]').click();assert.equal(await p.locator('.edm-progress progress').getAttribute('value'),'1');await p.setViewportSize({width:320,height:844});await overflow(p,'everyday/mission',320);await p.setViewportSize({width:390,height:844});await p.screenshot({path:out+'/390-everyday-mission.png',fullPage:true,animations:'disabled'});report.interactions.push('everyday discovery mission, retry, answer feedback, next and room navigation');
+ await go(p,'element/14');await p.locator('.em-use-entry').click();await p.locator('.em-use-results').waitFor();assert.equal(await p.locator('[data-everyday-element]').count(),15);assert.equal(await p.locator('[data-use-part]').count(),4);
+ await p.locator('[data-use-room="phone"][data-use-part="display"]').click();await p.locator('[data-everyday-part="display"][open]').waitFor();assert.equal(await p.locator('[data-everyday-hotspot="display"]').getAttribute('aria-expanded'),'true');assert.equal(await p.locator('[data-everyday-part="display"] summary').evaluate(e=>document.activeElement===e),true);
+ await go(p,'gallery/everyday/elements');await p.locator('[data-everyday-element="45"]').click();await p.locator('.em-use-results').waitFor();assert.equal(await p.locator('[data-use-part]').count(),1);await overflow(p,'everyday/element-45',390);
+ report.interactions.push('element reverse index, direct part navigation and unphotographed symbol fallback');
+ await go(p,'gallery');await p.locator('.dh-entry').click();await p.locator('.dh-event').first().waitFor();
+ assert.equal(await p.locator('.dh-event').count(),8);
+ const gold=p.locator('[data-discovery-event="gold"]');
+ await gold.locator('[data-discovery-choice="1"]').click();assert.match(await gold.locator('.dh-feedback').innerText(),/もう一度/);
+ await gold.locator('[data-discovery-choice="0"]').focus();await p.keyboard.press('Enter');assert.match(await gold.locator('.dh-feedback').innerText(),/正解/);
+ await p.locator('.dh-filters a[href="#gallery/history/modern"]').click();await p.waitForFunction(()=>document.querySelector('.dh-filters [aria-current="page"]')?.getAttribute('href')==='#gallery/history/modern'&&document.querySelectorAll('.dh-event').length===2);
+ assert.equal(await p.locator('.dh-event').count(),2);assert.equal(await p.locator('.dh-milestones li').count(),4);
+ assert.equal(await p.evaluate(()=>localStorage.getItem('manabitane.genso.v1')),galleryBefore);
+ report.interactions.push('discovery timeline filters, evidence quiz, keyboard, naming milestones, unchanged save');
+ await p.locator('.sd-entry').click();await p.locator('.sd-work').waitFor();
+ assert.equal(await p.locator('.sd-case').count(),5);
+ assert.equal(await p.locator('[data-spectrum-check]').isDisabled(),true);
+ await p.locator('[data-spectrum-reference="1"]').click();
+ assert.equal(await p.locator('.sd-plot').count(),2);
+ await p.locator('[data-spectrum-check]').click();assert.match(await p.locator('.sd-feedback').innerText(),/まだ一致していません/);
+ await p.locator('[data-spectrum-reference="2"]').focus();await p.keyboard.press('Enter');
+ assert.equal(await p.locator('[data-spectrum-reference="2"]').getAttribute('aria-pressed'),'true');
+ await p.locator('[data-spectrum-check]').click();assert.match(await p.locator('.sd-feedback').innerText(),/照合成功/);
+ await p.locator('.sd-values summary').first().click();assert.equal(await p.locator('.sd-values[open]').count(),1);
+ await p.screenshot({path:out+'/390-spectrum-detective.png',fullPage:true,animations:'disabled'});
+ await p.locator('.sd-feedback a[href="#gallery/spectra/light-02"]').click();
+ await p.waitForFunction(()=>document.querySelector('.sd-case[aria-current="page"]')?.getAttribute('href')==='#gallery/spectra/light-02');
+ assert.equal(await p.locator('[data-spectrum-check]').isDisabled(),true);
+ assert.equal(await p.evaluate(()=>localStorage.getItem('manabitane.genso.v1')),galleryBefore);
+ report.interactions.push('spectrum matching, reference selection, keyboard, numeric wavelengths, next case, unchanged save');
+ await go(p,'gallery/history/chemistry');await p.locator('[data-discovery-event="gallium"] a[href="#gallery/prediction/eka-aluminium"]').click();await p.locator('.pl-work').waitFor();
+ assert.equal(await p.locator('.pl-case').count(),3);assert.equal(await p.locator('[data-prediction-check]').isDisabled(),true);
+ await p.locator('[data-prediction-choice="0"]').click();await p.locator('[data-prediction-check]').click();assert.match(await p.locator('.pl-feedback').innerText(),/範囲を見直そう/);
+ assert.equal(await p.locator('.pl-unknown').count(),1);
+ await p.locator('[data-prediction-choice="1"]').focus();await p.keyboard.press('Enter');await p.locator('[data-prediction-check]').click();
+ assert.match(await p.locator('.pl-feedback').innerText(),/予測成功/);assert.equal(await p.locator('.pl-unknown').count(),0);
+ await p.screenshot({path:out+'/390-prediction-lab.png',fullPage:true,animations:'disabled'});
+ await p.locator('.pl-feedback a[href="#gallery/prediction/eka-boron"]').click();await p.waitForFunction(()=>document.querySelector('.pl-case[aria-current="page"]')?.getAttribute('href')==='#gallery/prediction/eka-boron');
+ assert.equal(await p.locator('[data-prediction-check]').isDisabled(),true);
+ assert.equal(await p.evaluate(()=>localStorage.getItem('manabitane.genso.v1')),galleryBefore);
+ report.interactions.push('periodic prediction, hidden identity, keyboard, next case, unchanged save');
+ await go(p,'map');await p.locator('a[href="#gallery/trends"]').click();await p.locator('.tr-work').waitFor();
+ assert.equal(await p.locator('.tr-cell').count(),118);
+ await p.locator('[data-tr-mission="pull"]').click();assert.match(await p.locator('.tr-selected').innerText(),/3.98/);
+ await p.locator('.tr-cell[data-tr-element="10"]').click();assert.match(await p.locator('.tr-selected').innerText(),/資料値なし/);
+ assert.equal(await p.locator('.tr-graph [data-tr-plot-z="10"]').count(),0);
+ await p.locator('[data-tr-mission="reversal"]').click();assert.equal(await p.locator('[data-tr-scope="first36"]').getAttribute('aria-pressed'),'true');
+ await p.locator('.tr-values summary').click();assert.equal(await p.locator('.tr-values tbody tr').count(),36);
+ await p.locator('.tr-data-button[data-tr-element="18"]').focus();await p.keyboard.press('Enter');assert.match(await p.locator('.tr-selected h3').innerText(),/Ar/);
+ assert.equal(await p.locator('.tr-values').evaluate(e=>e.open),true);
+ await p.locator('[data-tr-mission="ion-exception"]').click();assert.match(await p.locator('.tr-selected').innerText(),/13.618 eV/);
+ assert.equal(await p.locator('[data-tr-metric="ion"]').getAttribute('aria-pressed'),'true');
+ assert.match(await p.locator('[data-tr-atom="7"]').innerText(),/14.534 eV/);
+ await p.locator('[data-tr-mission="shell-down"]').click();
+ assert.equal(await p.locator('[data-tr-atom="19"] .tr-shell-row').count(),4);assert.equal(await p.locator('[data-tr-atom="11"] .tr-shell-row').count(),3);
+ await p.locator('[data-tr-pin]').click();await p.locator('.tr-cell[data-tr-element="11"]').click();
+ assert.equal(await p.locator('[data-tr-atom="19"]').count(),1);
+ assert.equal(await p.locator('[data-tr-atom="11"]').count(),1);
+ await p.locator('[data-tr-clear]').click();assert.equal(await p.locator('.tr-atom-card.tr-empty').count(),1);
+ assert.equal(await p.locator('.tr-values').evaluate(e=>e.open),true);
+ await p.screenshot({path:out+'/390-periodic-trends.png',fullPage:true,animations:'disabled'});
+ assert.equal(await p.evaluate(()=>localStorage.getItem('manabitane.genso.v1')),galleryBefore);
+ report.interactions.push('periodic trends, 118 table cells, missing values, ionization, shell comparison, pin/clear, keyboard, unchanged save');
+ await go(p,'atlas');await p.locator('.ae-overview').waitFor();assert.match(await p.locator('.ae-overview').innerText(),/83 \/ 118/);assert.match(await p.locator('.ae-overview').innerText(),/76 \/ 118/);
+ await go(p,'element/79');await p.locator('.ae-detail').waitFor();assert.match(await p.locator('[data-ae-key="radius"]').innerText(),/124 pm/);assert.match(await p.locator('[data-ae-key="en"]').innerText(),/2.54/);
+ await p.locator('.ae-detail a[href="#gallery/trends/79"]').click();await p.waitForFunction(()=>document.querySelector('.tr-selected h3')?.textContent.includes('Au'));assert.match(await p.locator('.tr-selected').innerText(),/124 pm/);
+ await p.locator('[data-tr-mission="heavy-radius"]').click();assert.match(await p.locator('.tr-selected').innerText(),/232 pm/);
+ await p.locator('[data-tr-mission="halogen"]').click();assert.match(await p.locator('.tr-selected').innerText(),/2.66/);
+ await go(p,'element/118');assert.match(await p.locator('.ae-photo-status').innerText(),/未収録/);assert.equal(await p.locator('.ae-metric[data-ae-available="false"]').count(),3);
+ assert.equal(await p.evaluate(()=>localStorage.getItem('manabitane.genso.v1')),galleryBefore);
+ report.interactions.push('atlas source coverage, expanded trends, selected element deep link, no invented values, unchanged save');
+ await go(p,'element/33');await p.locator('.ae-detail').waitFor();assert.match(await p.locator('[data-ae-key="ion"]').innerText(),/9.789 eV/);
+ await go(p,'element/104');assert.match(await p.locator('[data-ae-key="ion"]').innerText(),/6.02 eV△/);assert.match(await p.locator('[data-ae-key="ion"]').innerText(),/理論値等/);
+ await go(p,'gallery/trends');await p.locator('[data-tr-mission="ion-heavy"]').click();assert.equal(await p.locator('.tr-graph [data-ion-kind="theoretical"]').count(),2);assert.equal(await p.locator('.tr-graph [data-ion-kind="semiempirical"]').count(),6);
+ await p.locator('[data-tr-scope="first108"]').click();assert.equal(await p.locator('.tr-graph [data-tr-plot-z]').count(),108);
+ assert.equal(await p.locator('.tr-graph [data-tr-plot-z="109"]').count(),0);
+ assert.equal(await p.evaluate(()=>localStorage.getItem('manabitane.genso.v1')),galleryBefore);
+ report.interactions.push('NIST neutral ionization provenance, 108 data points, flags, missing values, unchanged save');
+ await go(p,'element/49');await p.locator('.specimen-figure').waitFor();await p.waitForFunction(()=>document.querySelector('.specimen-figure img')?.naturalWidth>0);assert.match(await p.locator('.photo-credit').innerText(),/Leiem/);assert.match(await p.locator('.ae-photo-status').innerText(),/登録済み/);assert.equal(await p.locator('.spc-detail').count(),0);
+ for(const z of [56,57]){await go(p,'element/'+z);const supplement=p.locator('[data-supplement-z="'+z+'"]');await supplement.waitFor();await supplement.locator('img').scrollIntoViewIfNeeded();await p.waitForFunction(()=>document.querySelector('.ae-supplement img')?.naturalWidth>0);assert.equal(await p.locator('.specimen-figure img').count(),1);assert.ok((await supplement.innerText()).includes('James St. John'));assert.ok((await supplement.innerText()).includes('CC BY 2.0'));assert.ok((await supplement.locator('img').getAttribute('src')).endsWith('-detail.webp'));assert.equal(await supplement.locator('a').count(),2);await overflow(p,'supplemental/'+z,390);}
+ report.interactions.push('two supplemental specimen images with separate attribution and unchanged primary photo');
+ await go(p,'atlas');await p.locator('.spc-entry a').click();await checkCandidatePage(p);
+ assert.equal(await p.evaluate(()=>localStorage.getItem('manabitane.genso.v1')),galleryBefore);
+ report.interactions.push('source candidates separated from accepted photos, no automatic image loading');
+ await go(p,'atlas');await p.locator('.ea-entry').click();await p.locator('.ea-grid').waitFor();assert.equal(await p.locator('[data-archive-z]').count(),39);assert.equal(await p.locator('.ea-shell img').count(),0);
+ await p.locator('.ea-filter[href="#gallery/evidence/specimen"]').click();await p.waitForFunction(()=>document.querySelectorAll('[data-archive-z]').length===2);await p.locator('[data-archive-z="45"]').click();await p.locator('[data-archive-detail="45"]').waitFor();assert.match(await p.locator('.ea-candidate').innerText(),/採用保留/);
+ await go(p,'element/113');await p.locator('.ea-detail-link').click();await p.locator('[data-archive-detail="113"]').waitFor();assert.equal(await p.locator('.ea-dot').count(),113);assert.match(await p.locator('.ea-fact').innerText(),/2004/);assert.equal(await p.locator('.ea-shell img').count(),0);await overflow(p,'evidence/113',390);await p.screenshot({path:out+'/390-evidence-113.png',fullPage:true,animations:'disabled'});await p.locator('[data-archive-next="114"]').click();await p.locator('[data-archive-detail="114"]').waitFor();assert.match(await p.locator('.ea-fact').innerText(),/2012/);await p.locator('[data-archive-previous="113"]').focus();await p.keyboard.press('Enter');await p.locator('[data-archive-detail="113"]').waitFor();
+ await go(p,'gallery/evidence/76');await p.locator('[data-archive-next="84"]').click();await p.locator('[data-archive-detail="84"]').waitFor();assert.equal(await p.locator('.ea-filter[aria-current="page"]').getAttribute('href'),'#gallery/evidence/radioactive');
+ await go(p,'gallery/evidence/43');assert.equal(await p.locator('[data-archive-previous]').count(),0);await go(p,'gallery/evidence/118');assert.equal(await p.locator('[data-archive-next]').count(),0);
+ assert.equal(await p.evaluate(()=>localStorage.getItem('manabitane.genso.v1')),galleryBefore);
+ report.interactions.push('39 sourced element stories, exact proton counts, previous/next keyboard traversal across themes, unchanged save');
+ await go(p,'gallery/metal-surfaces');await p.locator('.gallery-exhibit[data-exhibit="42"]').click();await p.waitForFunction(()=>document.querySelector('.specimen-figure img')?.naturalWidth>0);assert.match(await p.locator('.photo-credit').innerText(),/陽極酸化/);assert.match(await p.locator('.photo-credit').innerText(),/Jurii/);
+ await p.locator('[data-zoom="42"]').click();await p.locator('#photo-dialog').waitFor({state:'visible'});await p.waitForFunction(()=>document.querySelector('#dialog-image img')?.naturalWidth>0);await p.locator('[data-close-photo]').click();
+ await go(p,'gallery/compare/25-42-74');await p.locator('.sc-plate').first().waitFor();assert.equal(await p.locator('.sc-plate').count(),3);await p.waitForFunction(()=>[...document.querySelectorAll('.sc-plate img')].every(e=>e.naturalWidth>0));
+ assert.equal(await p.evaluate(()=>localStorage.getItem('manabitane.genso.v1')),galleryBefore);
+ report.interactions.push('seven accepted metal specimen photos, attribution, zoom and comparison');
+ await go(p,'gallery/technology');await p.locator('.gallery-exhibit[data-exhibit="78"]').click();await p.waitForFunction(()=>document.querySelector('.specimen-figure img')?.naturalWidth>0);assert.match(await p.locator('.photo-credit').innerText(),/Periodictableru/);
+ await go(p,'gallery/stored-samples');await p.locator('.gallery-exhibit[data-exhibit="35"]').click();await p.waitForFunction(()=>document.querySelector('.specimen-figure img')?.naturalWidth>0);assert.match(await p.locator('.photo-credit').innerText(),/密閉標本/);
+ await go(p,'gallery/compare/32-52-78');await p.locator('.sc-plate').first().waitFor();assert.equal(await p.locator('.sc-plate').count(),3);await p.waitForFunction(()=>[...document.querySelectorAll('.sc-plate img')].every(e=>e.naturalWidth>0));
+ assert.equal(await p.evaluate(()=>localStorage.getItem('manabitane.genso.v1')),galleryBefore);
+ report.interactions.push('eleven second-batch specimen photos, material and storage exhibitions, attribution and comparison');
+ await go(p,'gallery/rare-earths');await p.locator('.gallery-exhibit[data-exhibit="21"]').click();await p.waitForFunction(()=>document.querySelector('.specimen-figure img')?.naturalWidth>0);assert.match(await p.locator('.photo-credit').innerText(),/Rrausch1974/);
+ await go(p,'gallery/compare/18-36-54');await p.locator('.sc-plate').first().waitFor();assert.equal(await p.locator('.sc-plate').count(),3);await p.waitForFunction(()=>[...document.querySelectorAll('.sc-plate img')].every(e=>e.naturalWidth>0));
+ assert.equal(await p.evaluate(()=>localStorage.getItem('manabitane.genso.v1')),galleryBefore);
+ report.interactions.push('ten third-batch photos, corrected indium orientation, rare-earth room and noble gas comparison');
+ await go(p,'gallery');await p.locator('.pd-entry').click();await p.locator('.pd-work').waitFor();assert.equal(await p.locator('.pd-tab').count(),8);
+ await p.locator('[data-pd-action="choice"][data-pd-value="0"]').click();await p.locator('[data-pd-action="check"]').click();assert.match(await p.locator('.pd-feedback').innerText(),/もう一度/);assert.equal(await p.locator('.pd-next').count(),0);
+ await p.locator('[data-pd-action="choice"][data-pd-value="1"]').focus();await p.keyboard.press('Enter');await p.locator('[data-pd-action="check"]').click();assert.match(await p.locator('.pd-feedback').innerText(),/正解/);
+ await p.locator('[data-pd-action="next"]').click();assert.equal(await p.locator('.pd-photo').count(),2);await p.waitForFunction(()=>[...document.querySelectorAll('.pd-photo img')].every(e=>e.naturalWidth>0));
+ await p.locator('[data-pd-action="choice"][data-pd-value="0"]').click();await p.locator('[data-pd-action="check"]').click();assert.match(await p.locator('.pd-status').innerText(),/2 \/ 8/);
+ await p.setViewportSize({width:320,height:844});await overflow(p,'photo-detective/glow',320);await p.setViewportSize({width:390,height:844});
+ await p.screenshot({path:out+'/390-photo-detective.png',fullPage:true,animations:'disabled'});
+ assert.equal(await p.evaluate(()=>localStorage.getItem('manabitane.genso.v1')),galleryBefore);
+ report.interactions.push('eight photo-evidence tasks, local images, retry, keyboard, unchanged save');
+ await go(p,'gallery/trends');
+ await p.locator('.ic-entry').click();await p.locator('.ic-work').waitFor();
+ assert.equal(await p.locator('.ic-case').count(),10);assert.equal(await p.locator('.ic-reference').count(),0);
+ await p.locator('[data-ic-case="na"]').click();await p.locator('[data-ic-electron="1"]').click();await p.locator('[data-ic-check]').click();
+ assert.match(await p.locator('.ic-feedback').innerText(),/電荷をもう一度/);assert.equal(await p.locator('.ic-reference').count(),0);
+ await p.locator('[data-ic-reset]').click();await p.locator('[data-ic-electron="-1"]').focus();await p.keyboard.press('Enter');await p.locator('[data-ic-check]').click();
+ assert.match(await p.locator('.ic-feedback').innerText(),/目標イオンと一致/);assert.equal(await p.locator('.ic-reference .ic-species').count(),2);
+ await p.locator('[data-ic-reason="1"]').click();assert.match(await p.locator('.ic-reason-feedback').innerText(),/陽子数/);
+ await p.locator('[data-ic-reason="0"]').click();assert.match(await p.locator('.ic-reason-feedback').innerText(),/正解/);
+ await p.screenshot({path:out+'/390-ion-configuration.png',fullPage:true,animations:'disabled'});
+ await p.locator('[data-ic-filter="negative"]').click();assert.equal(await p.locator('.ic-case').count(),4);
+ await p.locator('[data-ic-case="o"]').click();await p.locator('[data-ic-electron="1"]').click();await p.locator('[data-ic-electron="1"]').click();await p.locator('[data-ic-check]').click();
+ assert.match(await p.locator('.ic-feedback').innerText(),/目標イオンと一致/);
+ await p.setViewportSize({width:320,height:844});await overflow(p,'ion-configuration/answer',320);await p.setViewportSize({width:390,height:844});
+ assert.equal(await p.evaluate(()=>localStorage.getItem('manabitane.genso.v1')),galleryBefore);
+ report.interactions.push('ion configuration, positive and negative cases, hidden configuration, reason, keyboard, unchanged save');
+ await p.locator('.bl-entry').click();await p.locator('.bl-work').waitFor();
+ await p.locator('[data-bl-action="ionic"][data-bl-value="magnesium"]').click();await p.locator('[data-bl-action="check"]').click();assert.match(await p.locator('.bl-feedback').innerText(),/調整しよう/);
+ await p.locator('[data-bl-action="b"][data-bl-value="2"]').focus();await p.keyboard.press('Enter');await p.locator('[data-bl-action="check"]').click();assert.match(await p.locator('.bl-result').innerText(),/1 : 2/);
+ await p.locator('[data-bl-action="mode"][data-bl-value="covalent"]').click();await p.locator('[data-bl-action="covalent"][data-bl-value="oxygen"]').click();await p.locator('[data-bl-action="check"]').click();assert.equal(await p.locator('.bl-lewis').count(),0);
+ await p.locator('[data-bl-action="pairs"][data-bl-value="2"]').click();await p.locator('[data-bl-action="check"]').click();assert.equal(await p.locator('.bl-shared>span').count(),2);
+ await p.locator('[data-bl-action="mode"][data-bl-value="metallic"]').click();await p.locator('[data-bl-action="field"][data-bl-value="1"]').click();assert.match(await p.locator('.bl-directions').innerText(),/電子の平均的な移動.*←/s);
+ await p.setViewportSize({width:320,height:844});await overflow(p,'bond-lab/metallic',320);await p.setViewportSize({width:390,height:844});
+ await p.locator('[data-bl-action="mode"][data-bl-value="properties"]').click();await p.locator('[data-bl-action="property"][data-bl-value="graphite"]').click();await p.locator('[data-bl-action="guess"][data-bl-value="1"]').click();await p.locator('[data-bl-action="check"]').click();assert.match(await p.locator('.bl-feedback').innerText(),/正解/);
+ await p.screenshot({path:out+'/390-bond-lab.png',fullPage:true,animations:'disabled'});
+ assert.equal(await p.evaluate(()=>localStorage.getItem('manabitane.genso.v1')),galleryBefore);
+ report.interactions.push('bond lab, ionic ratio, Lewis reveal, electron drift, conductivity, keyboard, unchanged save');
+ await p.locator('.cm-entry').click();await p.locator('.cm-work').waitFor();
+ assert.equal(await p.locator('.cm-site').count(),9);assert.match(await p.locator('.cm-counts').innerText(),/Fe.*2個分/s);
+ const oldX=await p.locator('[data-cm-site="0"]').getAttribute('cx');
+ await p.locator('[data-cm-action="yaw"][data-cm-value="30"]').focus();await p.keyboard.press('Enter');
+ assert.notEqual(await p.locator('[data-cm-site="0"]').getAttribute('cx'),oldX);
+ await p.locator('[data-cm-action="extent"][data-cm-value="2"]').click();assert.equal(await p.locator('.cm-site').count(),35);assert.match(await p.locator('.cm-counts').innerText(),/16個分/);
+ await p.locator('.cm-facts summary').click();assert.equal(await p.locator('.cm-facts details').evaluate(e=>e.open),true);
+ await p.locator('[data-cm-action="wire"]').click();assert.equal(await p.locator('.cm-wire').count(),0);assert.equal(await p.locator('.cm-facts details').evaluate(e=>e.open),true);
+ for(const [id,count] of [['copper',14],['salt',27],['diamond',5],['graphite',16]]){
+  await p.locator('[data-cm-action="choose"][data-cm-value="'+id+'"]').click();assert.equal(await p.locator('.cm-site').count(),count);
+  await p.locator('[data-cm-action="zoom"][data-cm-value="1.15"]').click();
+  await p.setViewportSize({width:320,height:844});await overflow(p,'crystal-3d/'+id,320);await p.setViewportSize({width:390,height:844});
+ }
+ await p.locator('[data-cm-action="quiz"][data-cm-value="2"]').click();assert.match(await p.locator('.cm-feedback').innerText(),/正解/);
+ await p.screenshot({path:out+'/390-crystal-museum.png',fullPage:true,animations:'disabled'});
+ assert.equal(await p.evaluate(()=>localStorage.getItem('manabitane.genso.v1')),galleryBefore);
+ report.interactions.push('3D crystals, boundary counts, rotation, expansion, wire toggle, all five models, keyboard, unchanged save');
+ await p.locator('.cd-entry').click();await p.locator('.cd-work').waitFor();
+ assert.equal(await p.locator('[data-cd-site]').count(),9);
+ assert.equal(await p.locator('[data-cd-action="check"]').isDisabled(),true);
+ await p.locator('.cd-choices [data-cd-value="1"]').click();await p.locator('[data-cd-action="check"]').click();assert.match(await p.locator('.cd-feedback').innerText(),/もう一度/);
+ await p.locator('.cd-choices [data-cd-value="0"]').focus();await p.keyboard.press('Enter');await p.locator('[data-cd-action="check"]').click();assert.match(await p.locator('.cd-feedback').innerText(),/正解/);
+ await p.locator('.cd-stages [data-cd-value="units"]').click();await p.locator('.cd-question summary').click();
+ await p.locator('.cd-choices [data-cd-value="1"]').click();assert.equal(await p.locator('.cd-question details').evaluate(e=>e.open),true);
+ await p.locator('[data-cd-action="check"]').click();assert.match(await p.locator('.cd-feedback').innerText(),/正解/);
+ await p.locator('[data-cd-action="case"][data-cd-value="salt"]').click();assert.equal(await p.locator('[data-cd-site]').count(),27);
+ await p.locator('[data-cd-action="scale"][data-cd-value="110"]').click();assert.match(await p.locator('.cd-note').innerText(),/1.33 倍/);
+ assert.match(await p.locator('.cd-progress').innerText(),/2 \/ 12/);
+ await p.setViewportSize({width:320,height:844});await overflow(p,'crystal-density/salt',320);await p.setViewportSize({width:390,height:844});
+ await p.screenshot({path:out+'/390-crystal-density.png',fullPage:true,animations:'disabled'});
+ assert.equal(await p.evaluate(()=>localStorage.getItem('manabitane.genso.v1')),galleryBefore);
+ report.interactions.push('crystal density, four stages, choices, hint, scaling, keyboard, unchanged save');
+ await p.locator('.pk-entry').click();await p.locator('.pk-work').waitFor();
+ assert.equal(await p.locator('.pk-site').count(),8);assert.match(await p.locator('.pk-metrics').innerText(),/52.4%/);
+ await p.locator('[data-pk-action="case"][data-pk-value="bcc"]').click();assert.equal(await p.locator('.pk-site').count(),9);assert.match(await p.locator('.pk-metrics').innerText(),/68%/);
+ const pkX=await p.locator('[data-pk-site="0"]').getAttribute('cx');await p.locator('[data-pk-action="yaw"][data-pk-value="30"]').focus();await p.keyboard.press('Enter');assert.notEqual(await p.locator('[data-pk-site="0"]').getAttribute('cx'),pkX);
+ await p.locator('[data-pk-action="contact"]').click();assert.equal(await p.locator('.pk-contact-line').count(),0);
+ await p.locator('[data-pk-action="case"][data-pk-value="fcc"]').click();assert.equal(await p.locator('.pk-site').count(),14);assert.match(await p.locator('.pk-metrics').innerText(),/74%/);
+ await p.locator('[data-pk-action="edge"][data-pk-value="420"]').click();assert.match(await p.locator('.pk-metrics').innerText(),/148.5 pm/);assert.match(await p.locator('.pk-metrics').innerText(),/74%/);
+ await p.locator('[data-pk-action="choice"][data-pk-value="2"]').click();await p.locator('[data-pk-action="check"]').click();assert.match(await p.locator('.pk-feedback').innerText(),/正解/);
+ await p.setViewportSize({width:320,height:844});await overflow(p,'crystal-packing/fcc',320);await p.setViewportSize({width:390,height:844});
+ await p.screenshot({path:out+'/390-crystal-packing.png',fullPage:true,animations:'disabled'});
+ assert.equal(await p.evaluate(()=>localStorage.getItem('manabitane.genso.v1')),galleryBefore);
+ report.interactions.push('crystal packing, three lattices, contact paths, radius and fill, keyboard, unchanged save');
+ await p.locator('.hs-paper-entry').click();await p.locator('.cw-page').first().waitFor();assert.equal(await p.locator('[data-cw-sheet="student"]').count(),4);assert.equal(await p.locator('.cw-correct').count(),0);assert.equal(await p.locator('[data-cw-visual="given"]').count(),12);
+ await p.locator('.cw-nav a[href="#gallery/crystal-workbook/answer"]').click();await p.waitForFunction(()=>document.querySelectorAll('[data-cw-sheet="answer"]').length===4&&document.querySelectorAll('[data-cw-sheet="student"]').length===0);assert.equal(await p.locator('.cw-correct').count(),12);
+ await p.locator('.cw-screen a[href="#gallery/high-study"]').click();await p.locator('.hs-group').first().waitFor();assert.equal(await p.locator('.hs-task').count(),16);
+ await go(p,'course/high');await p.locator('.hs-entry[href="#gallery/high-study"]').waitFor();await go(p,'lab');await p.locator('.hs-entry[href="#gallery/high-study"]').waitFor();
+ assert.equal(await p.evaluate(()=>localStorage.getItem('manabitane.genso.v1')),galleryBefore);
+ report.interactions.push('high school navigation and separate illustrated workbook question/answer views');
  await go(p,'quest');assert.equal(await p.locator('.field-card').count(),7);assert.equal(await p.locator('.field-card img[data-art-kind="generated"]').count(),7);
  for(const id of ['space','volcano','mine','ocean','life','future','unknown']){await go(p,'field/'+id);await p.waitForFunction(()=>document.querySelector('.field-map .field-art')?.naturalWidth>0);assert.equal(await p.locator('.field-point').count(),5);const src=await p.locator('.field-map .field-art').getAttribute('src');assert.ok(src.endsWith('.webp'));await p.locator('.field-point').first().click();await p.locator('.investigation').waitFor();assert.equal(await p.locator('[data-field-scan]').count(),2)}
  report.interactions.push('seven generated backgrounds, seven field maps and all survey entry links');
@@ -54,12 +322,39 @@ try{
  const landscape=await p.pdf({path:out+'/periodic-a4.pdf',preferCSSPageSize:true,printBackground:true});
  const pages=buf=>Array.from(buf.toString('latin1').matchAll(/\/Type\s*\/Page\b/g)).length;
  report.print.push({kind:'periodic',pages:pages(landscape)});assert.equal(pages(landscape),2,'periodic worksheet page count');
- await p.locator('[data-class-action="kind"][data-class-value="research"]').click();await p.locator('[data-class-action="research-count"][data-class-value="1"]').click();const portrait=await p.pdf({path:out+'/research-a4.pdf',preferCSSPageSize:true,printBackground:true});report.print.push({kind:'research',pages:pages(portrait)});assert.equal(pages(portrait),1,'research worksheet page count');
+ await go(p,'gallery/crystal-workbook/both');await p.locator('.cw-page').first().waitFor();await p.emulateMedia({media:'print'});await p.evaluate(()=>document.fonts.ready);
+ const workbookPdf=await p.pdf({path:out+'/crystal-workbook-a4.pdf',preferCSSPageSize:true,printBackground:false});assert.equal(pages(workbookPdf),8,'crystal workbook eight A4 pages');report.print.push({kind:'crystal-workbook',pages:pages(workbookPdf)});await p.emulateMedia({media:'screen'});
+ await go(p,'classroom');
+ await p.locator('[data-class-action="kind"][data-class-value="research"]').click();await p.locator('[data-class-action="research-count"][data-class-value="1"]').click();await p.locator('.cr-visual').first().waitFor();assert.equal(await p.locator('.cr-field').count(),6);assert.equal(await p.locator('[data-locator-selected="true"]').count(),1);const storageBeforeResearch=await p.evaluate(()=>localStorage.getItem('manabitane.genso.v1'));await p.emulateMedia({media:'print'});await p.evaluate(()=>document.fonts.ready);const portrait=await p.pdf({path:out+'/research-a4.pdf',preferCSSPageSize:true,printBackground:true});report.print.push({kind:'research',pages:pages(portrait)});assert.equal(pages(portrait),1,'research worksheet page count');await p.emulateMedia({media:'screen'});await p.locator('[data-class-action="research-count"][data-class-value="6"]').click();await p.locator('[data-class-action="ink"][data-class-value="color"]').click();assert.equal(await p.locator('.cr-visual').count(),6);assert.equal(await p.locator('.cr-field').count(),36);await p.emulateMedia({media:'print'});await p.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.querySelectorAll('.cr-photo img')].map(i=>i.decode()))});assert.ok(await p.locator('.cr-sketch').evaluateAll(es=>es.every(e=>e.getBoundingClientRect().height>=104)));assert.ok(await p.locator('.class-sheet').evaluateAll(es=>es.every(e=>{const f=e.querySelector('.sheet-footer');const content=e.querySelector('.cr-visual');return f&&content&&content.getBoundingClientRect().bottom<=f.getBoundingClientRect().top+1&&f.getBoundingClientRect().bottom<=e.getBoundingClientRect().bottom+1})));const researchSix=await p.pdf({path:out+'/research-6-color-a4.pdf',preferCSSPageSize:true,printBackground:true});assert.equal(pages(researchSix),6,'six research sheets');await p.emulateMedia({media:'screen'});assert.equal(await p.evaluate(()=>localStorage.getItem('manabitane.genso.v1')),storageBeforeResearch);
+ await go(p,'classroom');await p.locator('[data-class-action="kind"][data-class-value="test"]').click();await p.locator('[data-class-action="count"][data-class-value="30"]').click();await p.locator('[data-class-action="part"][data-class-value="both"]').click();const beforeVisualTest=await p.evaluate(()=>localStorage.getItem('manabitane.genso.v1'));for(const difficulty of ['easy','standard','advanced']){await p.locator('[data-class-action="difficulty"][data-class-value="'+difficulty+'"]').click();await p.locator('.ct-list').first().waitFor();assert.equal(await p.locator('.ct-question-list .ct-question').count(),30);assert.equal(await p.locator('.ct-answer-list .ct-question').count(),30);assert.equal(await p.locator('.ct-question-list [data-test-visual]:not([data-test-visual="given"])').count(),0);assert.ok(await p.locator('.ct-answer-list .ct-visual').count()>0);await p.emulateMedia({media:'print'});await p.evaluate(()=>document.fonts.ready);assert.ok(await p.locator('.class-sheet').evaluateAll(es=>es.every(e=>{const content=e.querySelector('.ct-list'),f=e.querySelector('.sheet-footer');return content&&f&&content.getBoundingClientRect().bottom<=f.getBoundingClientRect().top+1&&f.getBoundingClientRect().bottom<=e.getBoundingClientRect().bottom+1})),difficulty+' test footer fit');const pdf=await p.pdf({path:out+'/test-'+difficulty+'-visual-a4.pdf',preferCSSPageSize:true,printBackground:false});assert.equal(pages(pdf),12,difficulty+' test pages');report.print.push({kind:'test-'+difficulty,pages:pages(pdf)});await p.emulateMedia({media:'screen'});}assert.equal(await p.evaluate(()=>localStorage.getItem('manabitane.genso.v1')),beforeVisualTest);
  await go(p,'projection');await p.locator('[data-class-action="projection"][data-class-value="flash"]').click();assert.match(await p.locator('.project-flash h2').innerText(),/？/);await p.locator('[data-class-action="project-reveal"]').click();assert.doesNotMatch(await p.locator('.project-flash h2').innerText(),/？/);await p.locator('[data-class-action="project-step"][data-class-value="1"]').click();assert.match(await p.locator('.project-flash h2').innerText(),/？/);
- report.interactions.push('projection answer reveal and reset');
+ const beforeProjectionVisual=await p.evaluate(()=>localStorage.getItem('manabitane.genso.v1'));
+ await p.locator('[data-class-action="projection"][data-class-value="question"]').click();
+ await p.locator('[data-class-action="difficulty"][data-class-value="advanced"]').click();
+ let projectedVisual=false;
+ for(let i=0;i<30;i++){
+   assert.equal(await p.locator('.project-explanation').count(),0);
+   assert.equal(await p.locator('.project-visual-stage [data-test-visual]:not([data-test-visual="given"])').count(),0);
+   await p.locator('[data-class-action="project-reveal"]').click();
+   if(await p.locator('.project-visual-stage .ct-visual').count()){
+     projectedVisual=true;
+     assert.ok(await p.locator('.project-visual-stage').evaluate(e=>e.scrollWidth<=e.clientWidth+2));
+     await p.screenshot({path:out+'/projection-visual-answer.png',fullPage:true,animations:'disabled'});
+     await p.locator('[data-class-action="project-reveal"]').click();
+     assert.equal(await p.locator('.project-explanation').count(),0);
+     assert.equal(await p.locator('.project-visual-stage [data-test-visual]:not([data-test-visual="given"])').count(),0);
+     break;
+   }
+   const next=p.locator('[data-class-action="project-step"][data-class-value="1"]');
+   if(await next.isDisabled())break;
+   await next.click();
+ }
+ assert.ok(projectedVisual,'at least one advanced question has an answer model');
+ assert.equal(await p.evaluate(()=>localStorage.getItem('manabitane.genso.v1')),beforeProjectionVisual);
+ report.interactions.push('projection answer reveal and reset; audited visual model; hidden answers; unchanged save');
  await p.evaluate(()=>navigator.serviceWorker.ready);await p.waitForFunction(()=>!!navigator.serviceWorker.controller,null,{timeout:20000});await context.setOffline(true);await p.reload();await p.locator('.projection-shell').waitFor();
- for(const route of ['home','map','element/118','quest','field/space','lab/atom','tower','classroom']){await go(p,route);report.offline.push(route)}
+ for(const route of ['home','map','element/118','quest','field/space','lab/atom','tower','classroom']){await go(p,route);if(route==='home'){await p.waitForFunction(()=>document.querySelector('[data-hero-poster]')?.naturalWidth>0);assert.equal(await p.locator('[data-hero-video] source').count(),0);assert.equal(await p.locator('[data-hero-toggle]').isVisible(),false);report.offline.push('hero poster without video request');}report.offline.push(route)}
  for(const id of ['space','volcano','mine','ocean','life','future','unknown']){await go(p,'field/'+id);await p.waitForFunction(()=>document.querySelector('.field-map .field-art')?.naturalWidth>0);report.offline.push('field/'+id+' generated artwork')}
- await go(p,'guide');await p.locator('.guide-hero').waitFor();report.offline.push('in-app guide');await p.goto(base+'guide/');await p.locator('.feature-grid').waitFor();report.offline.push('public guide');await p.locator('.hero .button.gold').click();await p.locator('.home-hero').waitFor();await go(p,'lab');await p.waitForFunction(()=>document.querySelector('.lab-scene-art')?.naturalWidth>0);report.offline.push('museum scene');await go(p,'tower');await p.waitForFunction(()=>document.querySelector('.tower-scene-art')?.naturalWidth>0);report.offline.push('tower scene');for(const z of [6,26,29]){await go(p,'element/'+z);await p.waitForFunction(()=>document.querySelector('.specimen-figure img')?.naturalWidth>0);report.offline.push('element/'+z+' photograph')}await context.close();assert.deepEqual(report.pageErrors,[]);assert.equal(report.overflows.length,0,JSON.stringify(report.overflows));
+ await go(p,'guide');await p.locator('.guide-hero').waitFor();report.offline.push('in-app guide');await p.goto(base+'guide/');await p.locator('.feature-grid').waitFor();report.offline.push('public guide');await p.locator('.hero .button.gold').click();await p.locator('.home-hero').waitFor();await go(p,'lab');await p.waitForFunction(()=>document.querySelector('.lab-scene-art')?.naturalWidth>0);report.offline.push('museum scene');await go(p,'tower');await p.waitForFunction(()=>document.querySelector('.tower-scene-art')?.naturalWidth>0);report.offline.push('tower scene');for(const z of [6,26,29,23,25,40,41,42,74,82,27,32,35,38,39,50,51,52,53,73,78,21,36,44,46,48,49,54,57,58,60,33,34,55,56,59,72,77,37,62,64,66,67,68,71,75,63,65,69,70,80,81]){await go(p,'element/'+z);await p.waitForFunction(()=>document.querySelector('.specimen-figure img')?.naturalWidth>0);report.offline.push('element/'+z+' photograph')}for(const z of [56,57]){await go(p,'element/'+z);await p.locator('.ae-supplement img').scrollIntoViewIfNeeded();await p.waitForFunction(()=>document.querySelector('.ae-supplement img')?.naturalWidth>0);report.offline.push('element/'+z+' supplementary photograph');}await go(p,'gallery/glow');await p.locator('.gallery-exhibit').first().waitFor();assert.equal(await p.locator('.gallery-exhibit').count(),7);await p.waitForFunction(()=>document.querySelector('.gallery-exhibit img')?.naturalWidth>0);report.offline.push('gallery/glow photographs');await go(p,'gallery/compare/26-29-79');await p.locator('.sc-plate').first().waitFor();assert.equal(await p.locator('.sc-plate').count(),3);await p.waitForFunction(()=>[...document.querySelectorAll('.sc-plate img')].every(e=>e.naturalWidth>0));report.offline.push('specimen comparison');await go(p,'gallery/everyday/body');await p.locator('.em-hotspot').first().click();await p.waitForFunction(()=>document.querySelector('.em-part[open] img')?.naturalWidth>0);report.offline.push('everyday museum');for(const id of ['phone','battery']){await go(p,'gallery/everyday/'+id);await p.waitForFunction(id=>document.querySelector('[data-everyday-art="'+id+'"]')?.naturalWidth===1536,id);report.offline.push('everyday '+id+' concept art');}await go(p,'gallery/everyday/mission');await p.locator('[data-edm-action="room"][data-edm-value="phone"]').click();await p.locator('.edm-choice').first().click();await p.locator('.edm-success').waitFor();report.offline.push('everyday discovery mission');await go(p,'gallery/everyday/element-14');await p.locator('[data-use-room="phone"][data-use-part="chip"]').click();await p.locator('[data-everyday-part="chip"][open]').waitFor();report.offline.push('everyday reverse index and deep link');await go(p,'gallery/evidence/118');await p.locator('[data-archive-detail="118"]').waitFor();assert.equal(await p.locator('.ea-dot').count(),118);assert.match(await p.locator('.ea-fact').innerText(),/2016年/);await p.locator('[data-archive-previous="117"]').click();await p.locator('[data-archive-detail="117"]').waitFor();await go(p,'gallery/evidence/109');assert.doesNotMatch(await p.locator('.ea-fact').innerText(),/未収録/);report.offline.push('unphotographed element evidence archive');await go(p,'gallery/history/modern');await p.locator('[data-discovery-event="nihonium"]').waitFor();await p.locator('[data-discovery-event="nihonium"] [data-discovery-choice="1"]').click();assert.match(await p.locator('[data-discovery-event="nihonium"] .dh-feedback').innerText(),/正解/);report.offline.push('discovery history');await go(p,'gallery/spectra/light-04');await p.locator('[data-spectrum-reference="11"]').click();await p.locator('[data-spectrum-check]').click();assert.match(await p.locator('.sd-feedback').innerText(),/照合成功/);report.offline.push('spectrum detective');await go(p,'gallery/prediction/eka-silicon');await p.locator('[data-prediction-choice="0"]').click();await p.locator('[data-prediction-check]').click();assert.match(await p.locator('.pl-feedback').innerText(),/予測成功/);report.offline.push('periodic prediction');await go(p,'gallery/trends');await p.locator('[data-tr-mission="size"]').click();assert.match(await p.locator('.tr-selected').innerText(),/155 pm/);await p.locator('[data-tr-mission="ion-period"]').click();assert.match(await p.locator('.tr-selected').innerText(),/21.565 eV/);report.offline.push('periodic trends and ionization');await go(p,'gallery/ion-config');await p.locator('[data-ic-filter="all"]').click();await p.locator('[data-ic-case="mg"]').click();await p.locator('[data-ic-electron="-1"]').click();await p.locator('[data-ic-electron="-1"]').click();await p.locator('[data-ic-check]').click();assert.match(await p.locator('.ic-feedback').innerText(),/目標イオンと一致/);report.offline.push('ion configuration');await go(p,'gallery/bond-lab');await p.locator('[data-bl-action="mode"][data-bl-value="ionic"]').click();await p.locator('[data-bl-action="ionic"][data-bl-value="aluminium"]').click();await p.locator('[data-bl-action="a"][data-bl-value="2"]').click();await p.locator('[data-bl-action="b"][data-bl-value="3"]').click();await p.locator('[data-bl-action="check"]').click();assert.match(await p.locator('.bl-result').innerText(),/2 : 3/);report.offline.push('bond lab');await go(p,'gallery/crystal-3d');await p.locator('[data-cm-action="choose"][data-cm-value="salt"]').click();assert.equal(await p.locator('.cm-site').count(),27);assert.match(await p.locator('.cm-counts').innerText(),/Na⁺.*4個分/s);report.offline.push('3D crystal museum');await go(p,'gallery/crystal-density');await p.locator('[data-cd-action="case"][data-cd-value="copper"]').click();await p.locator('.cd-choices [data-cd-value="1"]').click();await p.locator('[data-cd-action="check"]').click();assert.match(await p.locator('.cd-feedback').innerText(),/正解/);report.offline.push('crystal density');await go(p,'gallery/crystal-packing');await p.locator('[data-pk-action="case"][data-pk-value="sc"]').click();assert.match(await p.locator('.pk-metrics').innerText(),/52.4%/);report.offline.push('crystal packing');await go(p,'gallery/high-study');await p.locator('.hs-paper-entry').click();await p.locator('.cw-page').first().waitFor();assert.equal(await p.locator('.cw-item').count(),12);report.offline.push('high school workbook');await go(p,'element/79');assert.match(await p.locator('[data-ae-key="radius"]').innerText(),/124 pm/);report.offline.push('atlas evidence');await go(p,'element/104');assert.match(await p.locator('[data-ae-key="ion"]').innerText(),/6.02 eV△/);report.offline.push('NIST ionization');await go(p,'gallery/specimen-candidates');await checkCandidatePage(p);report.offline.push('specimen source index');await go(p,'gallery/photo-detective');await p.locator('[data-pd-action="case"][data-pd-value="image-size"]').click();await p.waitForFunction(()=>document.querySelector('.pd-photo img')?.naturalWidth>0);await p.locator('[data-pd-action="choice"][data-pd-value="1"]').click();await p.locator('[data-pd-action="check"]').click();assert.match(await p.locator('.pd-feedback').innerText(),/正解/);report.offline.push('photo detective');await context.close();assert.deepEqual(report.pageErrors,[]);assert.equal(report.overflows.length,0,JSON.stringify(report.overflows));
  console.log(JSON.stringify({viewportChecks:report.viewportChecks.length,interactions:report.interactions,print:report.print,offline:report.offline},null,2));
 }finally{await writeFile(out+'/report.json',JSON.stringify(report,null,2));await browser?.close();server.kill()}
