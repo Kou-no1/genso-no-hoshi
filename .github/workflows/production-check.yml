@@ -7,7 +7,7 @@ on:
         type: boolean
         default: true
   push:
-    branches: [main, 'review/master-v27-classroom-test-visual', 'review/rc65-public-guide', 'review/rc66-museum-guide', 'review/rc67-atlas-finder', 'review/rc68-element-relations', 'review/rc69-everyday-forms', 'review/rc70-evidence-catalog', 'review/rc71-grade-paths', 'review/rc72-classroom-observation']
+    branches: [main, 'review/master-v27-classroom-test-visual', 'review/rc65-public-guide', 'review/rc66-museum-guide', 'review/rc67-atlas-finder', 'review/rc68-element-relations', 'review/rc69-everyday-forms', 'review/rc70-evidence-catalog', 'review/rc71-grade-paths', 'review/rc72-classroom-observation', 'review/rc73-release-validation']
     paths:
       - '.github/workflows/production-check.yml'
       - 'scripts/deployment-smoke.mjs'

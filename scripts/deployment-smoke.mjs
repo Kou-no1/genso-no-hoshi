@@ -85,12 +85,33 @@ try{
  assert.match(await p.locator("#lab-result").innerText(),/H₂O/);
  await go("tower",".tower-hero");await go("classroom",".class-controls");
  report.checks.push("field art, molecule model, tower and classroom");
+ // All new release-candidate surfaces must work from extracted bytes, including offline.
+ const addedFeatures=async(offline=false)=>{
+  const raw=await p.evaluate(()=>localStorage.getItem("manabitane.genso.v1"));
+  await go("map","#results");
+  if(!(await p.locator('[data-finder-photo="verified"]').isVisible()))await p.locator("[data-filter-toggle]").click();
+  await p.locator('[data-finder-photo="verified"]').click();assert.match(await p.locator("#result-count").innerText(),/79 \/ 118/);
+  await p.locator('[data-finder-period="2"]').click();assert.match(await p.locator("#result-count").innerText(),/8 \/ 118/);
+  await p.locator("[data-search-clear]").click();assert.match(await p.locator("#result-count").innerText(),/118 \/ 118/);
+  await go("gallery/relations/26",'[data-relation="group"]');assert.equal(await p.locator('[data-relation="group"] a.element').count(),3);
+  const ids=(await p.locator('[data-relation-compare="group"]').getAttribute("href")).split("/")[1].split("-");
+  await p.locator('[data-relation-compare="group"]').click();await p.locator("#compare-selected .picked").first().waitFor();assert.deepEqual(await p.locator("#compare-selected .picked").evaluateAll(es=>es.map(e=>e.dataset.cmp)),ids);
+  await go("gallery/everyday/forms",".edm-form-choice");await p.locator('[data-edm-action="reset"]').click();await p.locator('[data-edm-action="choice"][data-edm-value="1"]').click();await p.locator(".edm-success").waitFor();assert.match(await p.locator(".edm-form").innerText(),/酸化物・ガラス/);
+  await go("gallery/evidence-index/small",".ec-grid");assert.equal(await p.locator("[data-ec-z]").count(),10);
+  await go("course/e5",".course-extensions");assert.equal(await p.locator(".course-extensions .course-task").count(),2);
+  await go("classroom",".class-controls");await p.locator('[data-class-action="kind"][data-class-value="observation"]').click();await p.locator('[data-class-action="part"][data-class-value="both"]').click();assert.equal(await p.locator(".co-sheet").count(),2);await p.locator(".co-photo img").evaluateAll(async es=>{await Promise.all(es.map(e=>e.decode()))});
+  await go("projection",".projection-shell");await p.locator('[data-class-action="projection"][data-class-value="specimens"]').click();await p.locator(".co-projection").waitFor();assert.equal(await p.locator(".co-projection-guide").count(),0);await p.locator('[data-class-action="project-reveal"]').click();assert.equal(await p.locator(".co-projection-guide").count(),1);await p.locator('[data-class-action="specimen-pair"][data-class-value="carbon-bismuth"]').click();assert.equal(await p.locator(".co-projection-guide").count(),0);await p.locator(".co-photo img").evaluateAll(async es=>{await Promise.all(es.map(e=>e.decode()))});
+  assert.equal(await p.evaluate(()=>localStorage.getItem("manabitane.genso.v1")),raw);
+  report.checks.push((offline?"offline":"online")+" packaged atlas filters, relations, form missions, evidence catalog, grade navigation, observation worksheets and projection; unchanged learner record");
+ };
+ await addedFeatures();
  await p.goto(base+"guide/");await p.locator(".feature-grid").waitFor();assert.equal(await p.locator(".feature").count(),6);
  if(hasHero){await p.waitForFunction(()=>document.querySelector(".museum-hero [data-hero-poster]")?.naturalWidth>0);assert.equal(await p.locator(".museum-hero .museum-actions a").count(),2);assert.ok(await p.locator(".hero .button.gold").getAttribute("href")==="../#home");}
  report.checks.push("independent introduction page and hero navigation");
  await ctx.setOffline(true);await p.reload();await p.locator(".feature-grid").waitFor();
  await go("element/26",'[data-discover="26"]');assert.ok(await p.locator('[data-discover="26"]').isDisabled());
  await p.waitForFunction(()=>document.querySelector(".specimen-figure img")?.naturalWidth>0);
+ await addedFeatures(true);
  await go("home",".home-hero");
  if(hasHero){await p.waitForFunction(()=>document.querySelector("[data-hero-poster]")?.naturalWidth>0);assert.equal(await p.locator("[data-hero-video] source").count(),0);assert.equal(await p.locator("[data-hero-toggle]").isVisible(),false);report.checks.push("offline registered poster and no video request");}
  await p.screenshot({path:out+"/offline-home.png",fullPage:true,animations:"disabled"});

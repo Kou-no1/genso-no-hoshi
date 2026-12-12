@@ -1,7 +1,7 @@
 name: UI and learning regression
 on:
   push:
-    branches: [main, 'review/master-v23-cta', 'review/master-v24-passport', 'review/master-v24-reaction', 'review/master-v24-chemistry-course', 'review/master-v24-grade-particles', 'review/master-v24-advanced-chemistry', 'review/master-v25-navigation', 'review/master-v25-electrochemistry', 'review/master-v25-molecular-geometry', 'review/master-v25-chemistry-review', 'review/master-v25-lab-hub', 'review/master-v27-visual-worksheet', 'review/master-v27-observation-notebook', 'review/master-v27-classroom-visual', 'review/master-v27-classroom-test-visual', 'review/rc65-public-guide', 'review/rc66-museum-guide', 'review/rc67-atlas-finder', 'review/rc68-element-relations', 'review/rc69-everyday-forms', 'review/rc70-evidence-catalog', 'review/rc71-grade-paths', 'review/rc72-classroom-observation']
+    branches: [main, 'review/master-v23-cta', 'review/master-v24-passport', 'review/master-v24-reaction', 'review/master-v24-chemistry-course', 'review/master-v24-grade-particles', 'review/master-v24-advanced-chemistry', 'review/master-v25-navigation', 'review/master-v25-electrochemistry', 'review/master-v25-molecular-geometry', 'review/master-v25-chemistry-review', 'review/master-v25-lab-hub', 'review/master-v27-visual-worksheet', 'review/master-v27-observation-notebook', 'review/master-v27-classroom-visual', 'review/master-v27-classroom-test-visual', 'review/rc65-public-guide', 'review/rc66-museum-guide', 'review/rc67-atlas-finder', 'review/rc68-element-relations', 'review/rc69-everyday-forms', 'review/rc70-evidence-catalog', 'review/rc71-grade-paths', 'review/rc72-classroom-observation', 'review/rc73-release-validation']
   workflow_dispatch:
 permissions:
   contents: read

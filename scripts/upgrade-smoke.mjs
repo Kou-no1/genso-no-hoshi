@@ -12,7 +12,8 @@ assert.ok(oldDir&&newDir,"Usage: node scripts/upgrade-smoke.mjs <legacy-site> <c
 const oldRoot=resolve(oldDir),newRoot=resolve(newDir);
 const versionOf=async root=>(await readFile(resolve(root,"sw.js"),"utf8")).match(/const VERSION="genso-shell-(1\.0\.0-rc\.\d+)"/)?.[1];
 const oldVersion=await versionOf(oldRoot),newVersion=await versionOf(newRoot);
-assert.equal(oldVersion,"1.0.0-rc.8");assert.ok(newVersion&&Number(newVersion.split(".").at(-1))>=64);
+assert.ok(["1.0.0-rc.8","1.0.0-rc.64"].includes(oldVersion));assert.ok(newVersion&&Number(newVersion.split(".").at(-1))>=64);
+const legacy=oldVersion==="1.0.0-rc.8",courseKey="manabitane.genso.course-nav.v1";
 let served=oldRoot;
 const prefix="/genso-no-hoshi/",mime={".html":"text/html; charset=utf-8",".js":"application/javascript; charset=utf-8",".css":"text/css; charset=utf-8",".json":"application/json; charset=utf-8",".webmanifest":"application/manifest+json",".webp":"image/webp",".png":"image/png",".svg":"image/svg+xml",".mp4":"video/mp4",".webm":"video/webm",".md":"text/plain; charset=utf-8"};
 const server=createServer(async(req,res)=>{
@@ -67,19 +68,36 @@ try{
  assert.equal(await p.evaluate(async()=>(await navigator.serviceWorker.getRegistration()).scope),base);
  assert.deepEqual(await cacheKeys(p),["genso-shell-"+oldVersion]);
  assert.match(await p.locator("footer").innerText(),new RegExp(oldVersion.replaceAll(".","\\.")));
- const synthetic=await p.evaluate(async({base,fixture})=>{
+ const synthetic=await p.evaluate(async({base,fixture,legacy})=>{
   const m=await import(base+"src/backup.js");
+  if(!legacy){
+   const {trainingQuestions}=await import(base+"src/reaction-training.js");
+   fixture={...fixture,version:4,reaction:{balanced:["water"],answers:{[trainingQuestions[0].id]:{attempts:2,correct:1,needsReview:true},[trainingQuestions[1].id]:{attempts:1,correct:1,needsReview:false}}}};
+  }
   return m.makeBackup(fixture,"2026-12-01T00:00:00.000Z");
- },{base,fixture});
+ },{base,fixture,legacy});
  await restore(p,synthetic);
  const raw=await record(p),saved=JSON.parse(raw);
- assert.equal(saved.version,3);assert.deepEqual(saved.found,[1,6,26]);
+ assert.equal(saved.version,legacy?3:4);assert.deepEqual(saved.found,[1,6,26]);
  assert.equal(saved.ruby,false);assert.equal(saved.mono,true);assert.equal(saved.light,true);
  assert.deepEqual(saved.study,fixture.study);assert.ok(saved.field["space-0"].done);assert.equal(saved.field["space-1"].mask,1);
  assert.deepEqual(saved.labDone,fixture.labDone);assert.deepEqual(saved.tower,fixture.tower);
  const legacyBackup=await exportBackup(p);
  assert.deepEqual(JSON.parse(legacyBackup).data,saved);
- report.checks.push("rc.8 restore, real backup export and nonempty v3 learner record");
+ if(!legacy){
+  assert.deepEqual(saved.reaction,JSON.parse(synthetic).data.reaction);
+  assert.deepEqual(saved.reaction.balanced,["water"]);assert.equal(Object.keys(saved.reaction.answers).length,2);assert.ok(Object.values(saved.reaction.answers).some(x=>x.needsReview));
+ }
+ const expectedV4={...saved,version:4,reaction:saved.reaction??{balanced:[],answers:{}}};
+ let oldCourse=null;
+ if(!legacy){
+  await visit(p,"course/e5",".course-selected");await p.locator('.course-task[data-course-unit="solution"]').click();
+  await p.waitForFunction(()=>document.documentElement.dataset.route==="particles");
+  oldCourse=await p.evaluate(k=>localStorage.getItem(k),courseKey);
+  assert.deepEqual(JSON.parse(oldCourse),{version:1,grade:"e5",unit:"solution"});
+  assert.equal(await record(p),raw);
+ }
+ report.checks.push(oldVersion+" restore, real backup export and nonempty v"+saved.version+" learner record"+(legacy?"":" including reaction and course preference"));
  await visit(p,"element/6",'[data-discover="6"]');
  assert.ok(await p.locator('[data-discover="6"]').isDisabled());
  const origin=await p.evaluate(()=>performance.timeOrigin);
@@ -96,23 +114,33 @@ try{
  await p.waitForFunction(v=>document.querySelector("footer")?.innerText.includes(v),newVersion,{timeout:90000});
  await p.waitForFunction(async v=>{const ks=(await caches.keys()).filter(k=>k.startsWith("genso-shell-"));return ks.length===1&&ks[0]==="genso-shell-"+v;},newVersion,{timeout:60000});
  assert.equal(await p.evaluate(async()=>(await navigator.serviceWorker.getRegistration()).scope),base);
- assert.equal(await record(p),raw,"migration on read must not overwrite raw v3 bytes");
+ assert.equal(await record(p),raw,"reading updated app must not overwrite original learner bytes");
+ if(!legacy)assert.equal(await p.evaluate(k=>localStorage.getItem(k),courseKey),oldCourse);
  assert.equal(await p.locator('[data-pref="ruby"]').getAttribute("aria-pressed"),"false");
  assert.equal(await p.locator('[data-pref="mono"]').getAttribute("aria-pressed"),"true");
  assert.equal(await p.locator('[data-pref="light"]').getAttribute("aria-pressed"),"true");
- report.checks.push("user-triggered update, same scope, old cache removed, v3 bytes and preferences preserved");
+ report.checks.push("user-triggered update, same scope, old cache removed, original learner bytes and preferences preserved");
  await visit(p,"home",".museum-hero");
  assert.match(await p.locator(".museum-hero h1").innerText(),/元素大図鑑/);
  await p.waitForFunction(()=>document.querySelector("[data-hero-poster]")?.naturalWidth>0);
  assert.equal(await p.locator("[data-hero-video] source").count(),0);
+ if(!legacy){
+  await p.locator(".course-resume-link").waitFor();assert.equal(await p.locator(".course-resume-link").getAttribute("href"),"#particles/solution");
+  assert.equal(await p.evaluate(k=>localStorage.getItem(k),courseKey),oldCourse);
+  await visit(p,"course/e5",".course-extensions");
+  assert.equal(await p.locator(".course-extensions .course-task").count(),2);
+  assert.equal(await record(p),raw);
+  report.checks.push("rc.64 saved course choice resumes in expanded grade navigation without changing learner bytes");
+  await visit(p,"home",".museum-hero");
+ }
  await p.screenshot({path:out+"/upgraded-home.png",fullPage:false,animations:"disabled"});
  await visit(p,"element/26",'[data-discover="26"]');assert.ok(await p.locator('[data-discover="26"]').isDisabled());
  assert.equal(await record(p),raw,"viewing new atlas must not write storage");
  await visit(p,"element/29",'[data-discover="29"]');await p.locator('[data-discover="29"]').click();
  const newRaw=await record(p),updated=JSON.parse(newRaw);
  assert.equal(updated.version,4);
- assert.deepEqual(updated,{...saved,version:4,found:[...saved.found,29].sort((a,b)=>a-b),reaction:{balanced:[],answers:{}}});
- report.checks.push("new discovery migrates to v4 without losing any old study, field, tower, lab or setting records");
+ assert.deepEqual(updated,{...expectedV4,found:[...saved.found,29].sort((a,b)=>a-b)});
+ report.checks.push("new discovery preserves study, field, tower, lab, reaction and setting records in v4");
  await ctx.setOffline(true);await p.reload();
  await p.locator('[data-discover="29"]').waitFor();assert.ok(await p.locator('[data-discover="29"]').isDisabled());
  await visit(p,"gallery/evidence/113",'[data-archive-detail="113"]');
@@ -126,10 +154,11 @@ try{
  const q=await ctx.newPage();q.on("pageerror",e=>report.pageErrors.push(String(e)));
  await q.goto(base);await q.locator(".museum-hero").waitFor();await restore(q,legacyBackup);
  const restored=JSON.parse(await record(q));
- assert.deepEqual(restored,{...saved,version:4,reaction:{balanced:[],answers:{}}});
+ assert.deepEqual(restored,expectedV4);
+ assert.equal(await q.evaluate(k=>localStorage.getItem(k),courseKey),null,"course preferences are not included in learner backups");
  const newBackup=JSON.parse(await exportBackup(q));
  assert.equal(newBackup.format,JSON.parse(legacyBackup).format);assert.deepEqual(newBackup.data,restored);
- report.checks.push("actual rc.8 backup restores into fresh rc.64 context and exports v4 intact");
+ report.checks.push("actual "+oldVersion+" backup restores into fresh "+newVersion+" context and exports v4 intact");
  assert.deepEqual(report.pageErrors,[]);
  console.log(JSON.stringify(report,null,2));
 }catch(e){report.failures.push(String(e.stack??e));throw e;}
