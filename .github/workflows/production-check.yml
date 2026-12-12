@@ -7,10 +7,13 @@ on:
         type: boolean
         default: true
   push:
-    branches: [main, 'review/master-v27-classroom-test-visual']
+    branches: [main, 'review/master-v27-classroom-test-visual', 'review/rc65-public-guide']
     paths:
       - '.github/workflows/production-check.yml'
       - 'scripts/deployment-smoke.mjs'
+      - 'scripts/verify-public.mjs'
+      - 'index.html'
+      - 'guide/index.html'
       - 'src/hero-media.js'
       - 'src/hero-registry.js'
       - 'assets/hero/**'
