@@ -2,7 +2,7 @@ name: Existing learner upgrade rehearsal
 on:
   workflow_dispatch:
   push:
-    branches: [main, 'review/master-v27-classroom-test-visual', 'review/rc65-public-guide', 'review/rc66-museum-guide', 'review/rc67-atlas-finder', 'review/rc68-element-relations', 'review/rc69-everyday-forms']
+    branches: [main, 'review/master-v27-classroom-test-visual', 'review/rc65-public-guide', 'review/rc66-museum-guide', 'review/rc67-atlas-finder', 'review/rc68-element-relations', 'review/rc69-everyday-forms', 'review/rc70-evidence-catalog']
     paths:
       - '.github/workflows/upgrade-check.yml'
       - 'scripts/upgrade-smoke.mjs'
