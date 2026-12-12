@@ -1,0 +1,49 @@
+name: rc.64 public HTTPS verification
+on:
+  push:
+    branches: ['review/live-rc64-verification']
+permissions:
+  contents: read
+jobs:
+  live:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: f4117f5d85dead24df1692a3a512139a6c8d5963
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify public bytes against the exact deployed release
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p deployment-check/live
+          npm run build:release
+          # Allow CDN propagation, then require every manifest entry to match.
+          for attempt in 1 2 3 4; do
+            if npm run qa:production -- https://kou-no1.github.io/genso-no-hoshi/ > deployment-check/live/file-verification.txt; then
+              cat deployment-check/live/file-verification.txt
+              exit 0
+            fi
+            cat deployment-check/live/file-verification.txt
+            if [ "$attempt" -lt 4 ]; then sleep 15; fi
+          done
+          exit 1
+      - name: Install browser
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium
+          sudo apt-get -o Acquire::Retries=3 update
+          sudo apt-get -o Acquire::Retries=3 install -y fonts-noto-cjk
+      - name: Verify public site in an isolated browser
+        run: node scripts/deployment-smoke.mjs production
+      - name: Upload public verification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rc64-live-site-check
+          path: deployment-check/
+          if-no-files-found: ignore
