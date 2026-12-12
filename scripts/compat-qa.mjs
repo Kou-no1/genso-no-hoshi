@@ -65,7 +65,8 @@ try{
  report.interactions.push("backup download and confirmed restore");
  await open(p,"classroom");await p.locator('[data-class-action="kind"][data-class-value="periodic"]').tap();assert.equal(await p.locator(".sheet-cell").count(),236);await p.emulateMedia({media:"print"});assert.equal(await p.locator(".class-controls").evaluate(e=>getComputedStyle(e).display),"none");await p.emulateMedia({media:"screen"});
  await open(p,"projection");await p.locator('[data-class-action="projection"][data-class-value="flash"]').tap();assert.match(await p.locator(".project-flash h2").innerText(),/？/);await p.locator('[data-class-action="project-reveal"]').tap();assert.doesNotMatch(await p.locator(".project-flash h2").innerText(),/？/);
- report.interactions.push("print stylesheet and projection reveal (physical printing not tested)");
+ await p.locator('[data-class-action="projection"][data-class-value="specimens"]').tap();await p.locator(".co-projection").waitFor();await p.waitForFunction(()=>[...document.querySelectorAll('.co-photo img')].every(i=>i.naturalWidth>0));assert.equal(await p.locator(".co-projection-guide").count(),0);await p.locator('[data-class-action="project-reveal"]').tap();assert.equal(await p.locator(".co-projection-guide").count(),1);await p.locator('[data-class-action="specimen-pair"][data-class-value="carbon-bismuth"]').tap();assert.equal(await p.locator(".co-projection-guide").count(),0);
+ report.interactions.push("print stylesheet and projection reveal, specimen comparison (physical printing not tested)");
  await p.waitForFunction(()=>navigator.serviceWorker.controller?.scriptURL===new URL("./sw.js",location.href).href,null,{timeout:30000});
  const registration=await p.evaluate(async()=>(await navigator.serviceWorker.getRegistration()).scope);assert.equal(registration,base);
  await context.setOffline(true);await p.reload();await p.locator(".projection-shell").waitFor();
