@@ -9,6 +9,7 @@ export const guideSteps=[
  {id:"research",title:"研究してカードを育てよう",description:"集めたカードの研究クイズに答えると、レベルが1から5まで上がる。間違えても何度でも挑戦できるよ。",route:"collection",action:"カードをひらく",icon:"lab",image:"./assets/fields/museum.webp",kind:"科学博物館の概念イラスト"}
 ];
 const guideModes=[
+ ["gallery/relations","元素のつながり研究館","同じ族・周期・仲間を見つけて、元素同士の性質を比べる。","つながり研究館へ","./assets/fields/museum.webp","科学博物館の概念イラスト"],
  ["gallery","標本写真をくらべて観察","出典付きの標本写真で、色・形・光沢を観察しよう。写真だけでは性質を断定できないよ。","標本ギャラリーへ","./assets/specimens/026.webp","電解鉄の標本写真"],
  ["gallery/evidence","写真のない元素の研究館","実物写真が未収録の元素も、陽子の数や発見の資料から調べられる。","研究資料へ","./assets/fields/museum.webp","科学博物館の概念イラスト"],
  ["gallery/everyday/mission","身近な元素 発見ミッション","写真と記号を選び、身近な15の部位に関係する元素を見つける。","ミッションへ","./assets/specimens/026.webp","電解鉄の標本写真"],
