@@ -311,6 +311,12 @@ if(route==='home'){assert.equal(await page.locator('main').evaluate(e=>getComput
  await p.locator('.hs-paper-entry').click();await p.locator('.cw-page').first().waitFor();assert.equal(await p.locator('[data-cw-sheet="student"]').count(),4);assert.equal(await p.locator('.cw-correct').count(),0);assert.equal(await p.locator('[data-cw-visual="given"]').count(),12);
  await p.locator('.cw-nav a[href="#gallery/crystal-workbook/answer"]').click();await p.waitForFunction(()=>document.querySelectorAll('[data-cw-sheet="answer"]').length===4&&document.querySelectorAll('[data-cw-sheet="student"]').length===0);assert.equal(await p.locator('.cw-correct').count(),12);
  await p.locator('.cw-screen a[href="#gallery/high-study"]').click();await p.locator('.hs-group').first().waitFor();assert.equal(await p.locator('.hs-task').count(),16);
+ await go(p,'course/e5');await p.locator('.course-extensions').waitFor();assert.equal(await p.locator('.course-extensions .course-task').count(),2);
+ await p.locator('.course-extensions a[href="#gallery/everyday/forms"]').click();await p.locator('.edm-form-choice').first().waitFor();
+ assert.equal(JSON.parse(await p.evaluate(()=>localStorage.getItem('manabitane.genso.course-nav.v1'))).unit,'museum-forms');
+ await go(p,'course/e5');await p.locator('.course-task.recommended[data-course-unit="museum-forms"]').waitFor();await p.locator('[data-course-clear]').click();
+ await go(p,'course/find');assert.equal(await p.locator('.course-scene').count(),8);await p.locator('.course-scene[href="#course/j1"]').click();await p.locator('.course-extensions').waitFor();
+ await p.setViewportSize({width:320,height:844});await overflow(p,'course/j1',320);await p.setViewportSize({width:390,height:844});report.interactions.push('optional grade explorations, last selection, eight scene paths and 320px layout');
  await go(p,'course/high');await p.locator('.hs-entry[href="#gallery/high-study"]').waitFor();await go(p,'lab');await p.locator('.hs-entry[href="#gallery/high-study"]').waitFor();
  assert.equal(await p.evaluate(()=>localStorage.getItem('manabitane.genso.v1')),galleryBefore);
  report.interactions.push('high school navigation and separate illustrated workbook question/answer views');

@@ -29,7 +29,7 @@ for(const [w,h] of profiles){
  if(w===390||w===1440){
  const original=await p.evaluate(()=>localStorage.getItem("manabitane.genso.v1"));
  await p.locator('a.course-home-link[href="#course"]').click();await p.waitForFunction(()=>document.documentElement.dataset.route==="course");
- await p.locator('a[href="#course/find"]').click();await p.locator(".course-scene").first().waitFor();assert.equal(await p.locator(".course-scene").count(),7);assert.ok(await overflow(p));
+ await p.locator('a[href="#course/find"]').click();await p.locator(".course-scene").first().waitFor();assert.equal(await p.locator(".course-scene").count(),8);assert.ok(await overflow(p));
  await p.locator('.course-grade[data-course-grade="e5"]').click();await p.locator(".course-task.recommended").waitFor();assert.equal(await p.locator(".course-task.recommended").count(),1);
  await p.locator('.course-task[href="#particles/solution"]').click();await p.waitForFunction(()=>document.documentElement.dataset.route==="particles");
  assert.deepEqual(JSON.parse(await p.evaluate(()=>localStorage.getItem("manabitane.genso.course-nav.v1"))),{version:1,grade:"e5",unit:"solution"});
