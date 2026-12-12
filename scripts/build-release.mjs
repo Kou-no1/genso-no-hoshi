@@ -54,6 +54,8 @@ const root=fileURLToPath(new URL("../",import.meta.url)),dest=resolve(root,"rele
 const read=p=>readFile(resolve(root,p),"utf8");
 const pkg=JSON.parse(await read("package.json")),worker=await read("sw.js");
 const shell=JSON.parse(worker.match(/const SHELL=(\[.*?\]);/)[1]);
+const heroRegistered=(await read("src/hero-registry.js")).includes("export const heroMediaRegistered=true;");
+const heroExpected=JSON.parse(await read("assets/hero/expected-manifest.json"));for(const f of heroExpected.files){assert.equal(shell.includes("./"+f.path),heroRegistered);if(heroRegistered){const b=await readFile(resolve(root,f.path));assert.equal(b.length,f.bytes);assert.equal(createHash("sha256").update(b).digest("hex"),f.sha256);}}
 assert.match(worker,new RegExp("genso-shell-"+pkg.version.replaceAll(".","\\.")));
 const paths=[...new Set(shell.map(p=>p.replace(/^\.\//,"")).map(p=>p.endsWith("/")?p+"index.html":p||"index.html")),"sw.js",".nojekyll","docs/content-policy.md","docs/field-art.md"];
 const files=[...new Set(paths)].sort();

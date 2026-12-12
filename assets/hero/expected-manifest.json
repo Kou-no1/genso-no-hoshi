@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "kind": "提供された生成展示イメージ（実物標本写真ではない）",
+  "duration": 8,
+  "fps": 24,
+  "files": [
+    {
+      "path": "assets/hero/genso_hero_leftspace_720p.mp4",
+      "bytes": 1503714,
+      "sha256": "49d9101e1138e9b4e839702eb91556210895265fb73345be08218d035f863939"
+    },
+    {
+      "path": "assets/hero/genso_hero_leftspace_mobile_480p.mp4",
+      "bytes": 627921,
+      "sha256": "a51ef2949fbfd5e56595bc3d968e58e7a5f755547271a65f0b72e08619d22f44"
+    },
+    {
+      "path": "assets/hero/genso_hero_leftspace.webm",
+      "bytes": 615764,
+      "sha256": "6828ff64f49593287b16b33fa7263dca5c0e6525c7676691167866848aa8980b"
+    },
+    {
+      "path": "assets/hero/genso_hero_leftspace_poster.webp",
+      "bytes": 37394,
+      "sha256": "7d48522bfa2f58cf1e7719c10010e75dbb045e7f9bd81ffcea32c11508d74dfd"
+    }
+  ]
+}
