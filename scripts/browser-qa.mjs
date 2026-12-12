@@ -3,6 +3,7 @@ import { spawn } from 'node:child_process';
 import { mkdir,writeFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import {pendingSpecimenCandidates} from '../src/specimen-candidates.js';
+import {heroMediaRegistered} from '../src/hero-registry.js';
 const pendingCount=pendingSpecimenCandidates().length;
 async function checkCandidatePage(p){if(pendingCount){await p.locator('.spc-card').first().waitFor();}else{await p.locator('.spc-empty').waitFor();}assert.equal(await p.locator('.spc-card').count(),pendingCount);assert.equal(await p.locator('.spc-card img,.spc-card picture').count(),0);}
 
@@ -38,6 +39,7 @@ if(route==='home'){assert.equal(await page.locator('main').evaluate(e=>getComput
  await p.waitForFunction(()=>document.querySelector('.home-hero-visual img')?.naturalWidth>0);
  assert.match(await p.locator('.home-hero-visual img').getAttribute('src'),/(museum\.webp|genso_hero_leftspace_poster\.webp)$/);
  assert.equal(await p.locator('.museum-exhibit').count(),4);await p.emulateMedia({reducedMotion:'reduce'});await p.reload();await p.locator('.museum-hero').waitFor();assert.equal(await p.locator('[data-hero-video] source').count(),0);await p.emulateMedia({reducedMotion:'no-preference'});await p.reload();await p.locator('.museum-hero').waitFor();
+ if(heroMediaRegistered){await p.waitForFunction(()=>document.querySelector('[data-hero-video]')?.readyState>=2,null,{timeout:15000});await p.waitForFunction(()=>document.querySelector('.museum-hero').classList.contains('hero-is-playing'));const state=await p.locator('[data-hero-video]').evaluate(v=>({src:v.currentSrc,muted:v.muted,loop:v.loop,width:v.videoWidth}));assert.match(state.src,/mobile_480p\.mp4|\.webm$/);assert.ok(state.muted&&state.loop&&state.width>0);await p.locator('[data-hero-toggle]').click();assert.equal(await p.locator('[data-hero-video]').evaluate(v=>v.paused),true);await p.locator('[data-hero-toggle]').click();await p.waitForFunction(()=>document.querySelector('.museum-hero').classList.contains('hero-is-playing'));report.interactions.push('registered video decode, source, pause and resume');}
  await go(p,'gallery');await p.locator('.gallery-exhibit').first().waitFor();assert.equal(await p.locator('.gallery-exhibit').count(),79);assert.equal(await p.locator('.gallery-room-link').count(),9);
  const galleryBefore=await p.evaluate(()=>localStorage.getItem('manabitane.genso.v1'));
  for(const [id,count] of [['rare-earths',15],['technology',12],['stored-samples',9],['metal-surfaces',9],['glow',7],['conditions',4],['materials',9],['crystals',7],['diversity',7]]){

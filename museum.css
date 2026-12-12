@@ -36,3 +36,19 @@ body{background:#f3f1eb}.wrap{width:min(1320px,calc(100% - 56px))}.header,.heade
  }
  @media(max-width:680px){.master-primary .mode-art .specimen-mosaic{padding:4px;gap:2px}}
 }
+
+/* The hero itself is the first learning entrance; keep both CTAs visible on short displays. */
+@media screen{
+ .master-primary .home-mode{border-color:#637f8d}
+ .museum-hero .museum-actions .btn,.museum-hero .museum-actions .button{min-height:48px}
+ @media(orientation:landscape) and (max-height:520px) and (min-width:681px){
+  .museum-hero.home-hero,.museum-hero.hero{min-height:208px;aspect-ratio:auto;padding:14px 22px}
+  .museum-hero .museum-copy,.museum-hero .hero-copy{max-width:62%}
+  .museum-hero h1,.museum-hero.home-hero h1{font-size:32px;line-height:1.12;margin:0 0 5px}
+  .museum-hero .museum-copy p.museum-kicker{font-size:9px;margin:0 0 4px}
+  .museum-hero .museum-copy p.museum-catch{font-size:19px;line-height:1.25;margin:0 0 5px}
+  .museum-hero .museum-catch br,.museum-hero .museum-lead br{display:none}
+  .museum-hero .museum-copy p.museum-lead{font-size:12px;line-height:1.4;margin:0 0 8px}
+  .museum-hero .museum-actions .btn,.museum-hero .museum-actions .button{font-size:12px;padding:7px 12px}
+ }
+}
