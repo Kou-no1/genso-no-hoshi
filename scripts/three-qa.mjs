@@ -35,8 +35,28 @@ try{
  report.checks.push("8 canonical molecules, view/selection/quality/reset and context loss "+(canLose?"tested":"extension unavailable"));
  await p.waitForFunction(()=>!!navigator.serviceWorker.controller,null,{timeout:60000});await ctx.setOffline(true);await p.reload();await p.locator("[data-molecule-three]").waitFor();await p.locator('[data-m3-action="open"]').click();await p.locator('[data-m3-state="ready"]').waitFor({timeout:30000});
  assert.equal(await p.evaluate(()=>localStorage.getItem("manabitane.genso.v1")),before);report.checks.push("offline Three.js load; learner bytes unchanged");
+ // Crystal interaction uses the same cached engine while offline.
+ await p.goto(base+"#gallery/crystal-3d");await p.locator("[data-crystal-three]").waitFor();
+ assert.equal(await p.locator(".m3-stage canvas").count(),0);
+ await p.locator('[data-m3-action="open"]').click();await p.locator('[data-m3-state="ready"]').waitFor({timeout:30000});
+ for(const [id,counts] of [["iron",[9,35]],["copper",[14,63]],["salt",[27,125]],["diamond",[5,17]],["graphite",[16,36]]]){
+  await p.locator('[data-cm-action="choose"][data-cm-value="'+id+'"]').click();
+  await p.locator('[data-m3-state="ready"]').waitFor({timeout:30000});
+  await p.waitForFunction(n=>document.querySelector(".m3-stage")?.dataset.modelSites===String(n),counts[0]);
+  await p.locator('[data-m3-action="select-next"]').click();assert.match(await p.locator(".m3-selection").innerText(),/粒子 1 \/ /);
+  await p.locator('[data-m3-action="top"]').click();
+  await p.locator('[data-cm-action="extent"][data-cm-value="2"]').click();await p.locator('[data-m3-state="ready"]').waitFor({timeout:30000});
+  await p.waitForFunction(n=>document.querySelector(".m3-stage")?.dataset.modelSites===String(n),counts[1]);
+  await p.locator('[data-m3-action="select-next"]').click();
+  if(id==="salt"){await p.waitForFunction(()=>Number(document.querySelector(".m3-stage")?.dataset.drawCalls)>0);assert.ok(Number(await p.locator(".m3-stage").getAttribute("data-draw-calls"))<12,"125 ions use instancing and limited draw calls");await p.locator('[data-m3-action="wire"]').click();assert.equal(await p.locator('[data-m3-action="wire"]').getAttribute("aria-pressed"),"false");}
+  await p.locator(".m3-stage").screenshot({path:out+"/crystal-"+id+".png",animations:"disabled"});
+  assert.equal(await p.locator(".cm-view").count(),1);assert.equal(await p.locator(".cm-quiz").count(),1);
+ }
+ await p.locator('[data-m3-action="close"]').click();assert.equal(await p.locator(".m3-stage canvas").count(),0);assert.equal(await p.evaluate(()=>localStorage.getItem("manabitane.genso.v1")),before);
+ report.checks.push("all 5 crystals and 10 extents offline; instanced salt 125 sites, selection, wire toggle, unchanged storage");
  await ctx.close();
  const fallback=await browser.newContext({viewport:{width:320,height:844}});await fallback.addInitScript(()=>{const original=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(type,...args){return /^webgl/.test(type)?null:original.call(this,type,...args);};});
  const q=await fallback.newPage();q.on("pageerror",e=>report.errors.push(String(e)));await q.goto(base+"#structure/water");await q.locator('[data-m3-action="open"]').click();await q.locator('[data-m3-state="fallback"]').waitFor();assert.equal(await q.locator(".geom-viewer").count(),1);assert.equal(await q.locator(".geom-quiz").count(),1);await q.locator('[data-geometry-action="yaw"]').first().click();assert.equal(await q.locator(".geom-viewer").count(),1);report.checks.push("no WebGL: equivalent 2D operation and existing quiz at 320px");
+ await q.goto(base+"#gallery/crystal-3d");await q.locator('[data-crystal-three] [data-m3-action="open"]').click();await q.locator('[data-m3-state="fallback"]').waitFor();assert.equal(await q.locator(".cm-view").count(),1);assert.equal(await q.locator(".cm-quiz").count(),1);report.checks.push("crystal no-WebGL fallback");
  assert.deepEqual(report.errors,[]);await fallback.close();
 }finally{await writeFile(out+"/report.json",JSON.stringify(report,null,2));await browser?.close();server.kill();}

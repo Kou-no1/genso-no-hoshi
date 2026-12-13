@@ -12,9 +12,11 @@ export function moleculeThreePanel(m){
  if(!model)return "";
  return '<section class="m3-panel" data-molecule-three aria-label="分子のインタラクティブ3D"><div class="m3-head"><div><small>INTERACTIVE 3D LAB</small><h3>分子を手で回して確かめる</h3><p>別の方向から見ると、形はどう見える？ 予想してから操作しよう。</p></div>'+button("open","3Dで観察する")+'</div><p class="m3-status" role="status" aria-live="polite">3Dはボタンを押したときに読み込みます。上の2D模型と同じ座標・学習問題です。</p><div class="m3-work" hidden><div class="m3-stage" tabindex="0" role="region" aria-label="分子3D操作。矢印キーで回転、プラス・マイナスで拡大、Homeでリセット"></div><div class="m3-controls" role="group" aria-label="視点操作">'+button("yaw","← 左",-15)+button("yaw","右 →",15)+button("pitch","↑ 上",15)+button("pitch","↓ 下",-15)+button("front","正面")+button("side","側面")+button("top","真上")+button("zoom-out","縮小 −")+button("zoom-in","拡大 ＋")+button("reset","視点リセット")+button("quality","低負荷","low")+button("quality","標準","normal")+'</div><h4>原子を選んで確かめる</h4><div class="m3-atoms" role="group" aria-label="原子一覧">'+model.atoms.map((a,i)=>'<button type="button" class="btn" data-m3-action="select" data-m3-value="'+i+'" aria-pressed="false">'+esc(a.label)+'（'+(i+1)+'）</button>').join("")+'</div><p class="m3-selection" aria-live="polite">原子を選ぶと模型上で強調します。</p>'+button("close","3Dを閉じる・2Dで学ぶ")+'</div><p class="muted">球と棒は説明用。実際の原子半径・結合距離・電子軌道を再現していません。原子数、結合角、学習問題は既存の座標データを使います。3D非対応時も上の2D模型で同じ学習ができます。</p></section>';
 }
-export function mountMoleculeThree(root,m){
- const panel=root.querySelector("[data-molecule-three]");if(!panel)return ()=>{};
- const model=moleculeScene(m),work=panel.querySelector(".m3-work"),host=panel.querySelector(".m3-stage"),status=panel.querySelector(".m3-status"),open=panel.querySelector('[data-m3-action="open"]'),selection=panel.querySelector(".m3-selection");
+export function mountMoleculeThree(root,m){return mountThreePanel(root.querySelector("[data-molecule-three]"),moleculeScene(m));}
+// Shared HTML controller, used by molecule and crystal panels. No scientific calculations.
+export function mountThreePanel(panel,model,{describe,autoOpen=false}={}){
+ if(!panel||!model)return ()=>{};
+ const work=panel.querySelector(".m3-work"),host=panel.querySelector(".m3-stage"),status=panel.querySelector(".m3-status"),open=panel.querySelector('[data-m3-action="open"]'),selection=panel.querySelector(".m3-selection");
  let viewer=null,disposed=false,generation=0,loading=false,view=defaultView();
  const setStatus=t=>{status.textContent=t;};
  function close(failed=false){
@@ -26,7 +28,8 @@ export function mountMoleculeThree(root,m){
   view=v;
   for(const b of panel.querySelectorAll('[data-m3-action="select"]'))b.setAttribute("aria-pressed",String(Number(b.dataset.m3Value)===v.selected));
   for(const b of panel.querySelectorAll('[data-m3-action="quality"]'))b.setAttribute("aria-pressed",String(b.dataset.m3Value===v.quality));
-  const message=v.selected===null?"原子を選ぶと模型上で強調します。":model.atoms[v.selected].label+"（原子 "+(v.selected+1)+" / "+model.atoms.length+"）を選択中。";
+  for(const b of panel.querySelectorAll('[data-m3-action="wire"]'))b.setAttribute("aria-pressed",String(!!v.wire));
+  const message=describe?describe(v.selected):v.selected===null?"原子を選ぶと模型上で強調します。":model.atoms[v.selected].label+"（原子 "+(v.selected+1)+" / "+model.atoms.length+"）を選択中。";
   if(selection.textContent!==message)selection.textContent=message;
  }
  async function start(){
@@ -47,8 +50,9 @@ export function mountMoleculeThree(root,m){
   if(action==="close"){close();open.focus({preventScroll:true});return;}
   if(!viewer)return;
   if(action==="zoom-in"||action==="zoom-out")viewer.update("zoom",view.zoom+(action==="zoom-in"?.15:-.15));
+  else if(action==="select-next"||action==="select-prev"){const n=model.atoms.length,i=view.selected;viewer.update("select",i===null?(action==="select-next"?0:n-1):(i+(action==="select-next"?1:n-1))%n);}
   else viewer.update(action,action==="select"?Number(v):v);
  }
- panel.dataset.m3State="closed";panel.addEventListener("click",click);
+ panel.dataset.m3State="closed";panel.addEventListener("click",click);if(autoOpen)start();
  return ()=>{disposed=true;generation++;panel.removeEventListener("click",click);viewer?.dispose();viewer=null;};
 }

@@ -16,7 +16,8 @@ export function viewAction(state,action,value){
  case "front":return {...state,yaw:0,pitch:0};
  case "side":return {...state,yaw:90,pitch:0};
  case "top":return {...state,yaw:0,pitch:90};
- case "reset":return {...defaultView(),quality:state.quality};
+ case "reset":return {...defaultView(),quality:state.quality,...(Object.hasOwn(state,"wire")?{wire:state.wire}:{})};
+ case "wire":return Object.hasOwn(state,"wire")?{...state,wire:!state.wire}:state;
  case "quality":return ["low","normal"].includes(value)?{...state,quality:value}:state;
  case "select":return value===null||Number.isInteger(value)&&value>=0?{...state,selected:value}:state;
  default:return state;
@@ -25,16 +26,17 @@ export function viewAction(state,action,value){
 export function createModelViewer(THREE,host,model,{onView=()=>{},onFailure=()=>{},initial=defaultView()}={}){
  const atoms=model.atoms;
  if(!Array.isArray(atoms)||!atoms.length||atoms.length>256||atoms.some(a=>![a.x,a.y,a.z,a.radius].every(Number.isFinite)||a.radius<=0))throw Error("invalid model");
- let state={...initial},renderer=null,scene=null,group=null,observer=null,frame=0,disposed=false,failed=false;
- const geometries=new Set(),materials=new Set(),textures=new Set(),meshes=[],pointers=new Map(),labels=[];
+ let state={...initial,...(model.edges?.length?{wire:model.showEdges!==false}:{})},renderer=null,scene=null,group=null,observer=null,frame=0,disposed=false,failed=false;
+ const geometries=new Set(),materials=new Set(),textures=new Set(),meshes=[],pointers=new Map(),selectedLabels=new Map();
  const listen=[];let dragMoved=false;
  const bind=(target,type,fn,options)=>{target.addEventListener(type,fn,options);listen.push(()=>target.removeEventListener(type,fn,options));};
  const vec=a=>new THREE.Vector3(a.x,a.y,a.z);
  const material=(color,opts={})=>{const m=new THREE.MeshStandardMaterial({color,roughness:.43,metalness:.06,...opts});materials.add(m);return m;};
  const geom=g=>{geometries.add(g);return g;};
- let camera,highlight;
+ let camera,highlight,wire;
  function dispose(){
   if(disposed)return;disposed=true;cancelAnimationFrame(frame);observer?.disconnect();for(const fn of listen)fn();pointers.clear();
+  for(const mesh of meshes)if(mesh.isInstancedMesh)mesh.dispose();
   for(const t of textures)t.dispose();for(const m of materials)m.dispose();for(const g of geometries)g.dispose();
   if(renderer){renderer.dispose();renderer.forceContextLoss();renderer.domElement.remove();}
  }
@@ -52,7 +54,10 @@ export function createModelViewer(THREE,host,model,{onView=()=>{},onFailure=()=>
    const chosen=atoms[state.selected];
    highlight.visible=!!chosen;
    if(chosen){highlight.position.copy(vec(chosen));highlight.scale.setScalar(chosen.radius*1.13);}
+   if(wire)wire.visible=state.wire;
+   for(const [symbol,sprite] of selectedLabels){sprite.visible=!!chosen&&chosen.label===symbol;if(sprite.visible){sprite.position.copy(vec(chosen));sprite.position.y+=chosen.radius+.08;}}
    renderer.render(scene,camera);
+   host.dataset.drawCalls=String(renderer.info.render.calls);host.dataset.triangles=String(renderer.info.render.triangles);host.dataset.modelSites=String(atoms.length);
   }catch{fail();}
  }
  function schedule(){if(!disposed&&!frame&&!document.hidden)frame=requestAnimationFrame(draw);}
@@ -61,14 +66,14 @@ export function createModelViewer(THREE,host,model,{onView=()=>{},onFailure=()=>
   if(action==="select"&&value!==null&&(!Number.isInteger(value)||value>=atoms.length))return state;
   state=viewAction(state,action,value);onView({...state});schedule();return state;
  }
- function labelSprite(a){
+ function labelSprite(a,visible=true){
   const c=document.createElement("canvas");c.width=128;c.height=64;
   const ctx=c.getContext("2d");if(!ctx)return;
   ctx.font="bold 36px sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.lineWidth=6;ctx.strokeStyle="#132e43";ctx.fillStyle="#ffffff";
   ctx.strokeText(a.label,64,32);ctx.fillText(a.label,64,32);
   const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;textures.add(t);
   const mat=new THREE.SpriteMaterial({map:t,transparent:true,depthTest:true,depthWrite:false});materials.add(mat);
-  const sprite=new THREE.Sprite(mat);sprite.position.copy(vec(a));sprite.position.y+=a.radius+.12;sprite.scale.set(.46,.23,1);group.add(sprite);labels.push(sprite);
+  const sprite=new THREE.Sprite(mat);sprite.position.copy(vec(a));sprite.position.y+=a.radius+.12;sprite.scale.set(a.labelScale??.46,(a.labelScale??.46)/2,1);sprite.visible=visible;group.add(sprite);return sprite;
  }
  try{
   renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:"low-power"});
@@ -89,7 +94,28 @@ export function createModelViewer(THREE,host,model,{onView=()=>{},onFailure=()=>
    for(const offset of offsets){const rod=new THREE.Mesh(cylinder,order===1.5?resMat:bondMat);rod.position.copy(a).add(b).multiplyScalar(.5).addScaledVector(perp,offset);rod.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),axis);rod.scale.set(.042,len,.042);group.add(rod);}
   }
   const atomMaterials=new Map();
-  atoms.forEach((a,i)=>{if(!atomMaterials.has(a.color))atomMaterials.set(a.color,material(a.color));const mesh=new THREE.Mesh(sphere,atomMaterials.get(a.color));mesh.position.copy(vec(a));mesh.scale.setScalar(a.radius);mesh.userData.index=i;group.add(mesh);meshes.push(mesh);labelSprite(a);});
+  if(model.instanced){
+   // One draw call per particle color. Geometry is the same as individual spheres.
+   const groups=new Map();
+   atoms.forEach((a,i)=>{if(!groups.has(a.color))groups.set(a.color,[]);groups.get(a.color).push(i);});
+   for(const [color,indices] of groups){
+    const mesh=new THREE.InstancedMesh(sphere,material(color),indices.length),dummy=new THREE.Object3D();
+    indices.forEach((i,j)=>{const a=atoms[i];dummy.position.copy(vec(a));dummy.scale.setScalar(a.radius);dummy.updateMatrix();mesh.setMatrixAt(j,dummy.matrix);});
+    mesh.instanceMatrix.needsUpdate=true;mesh.computeBoundingSphere();mesh.userData.indices=indices;group.add(mesh);meshes.push(mesh);
+   }
+  }else{
+   atoms.forEach((a,i)=>{if(!atomMaterials.has(a.color))atomMaterials.set(a.color,material(a.color));const mesh=new THREE.Mesh(sphere,atomMaterials.get(a.color));mesh.position.copy(vec(a));mesh.scale.setScalar(a.radius);mesh.userData.index=i;group.add(mesh);meshes.push(mesh);});
+  }
+  for(const a of atoms){
+   if(model.labelMode==="selected"){if(!selectedLabels.has(a.label)){const sprite=labelSprite(a,false);if(sprite)selectedLabels.set(a.label,sprite);}}
+   else labelSprite(a);
+  }
+  if(model.edges?.length){
+   const positions=model.edges.flatMap(([a,b])=>[a.x,a.y,a.z,b.x,b.y,b.z]);
+   const line=geom(new THREE.BufferGeometry());line.setAttribute("position",new THREE.Float32BufferAttribute(positions,3));
+   const lm=new THREE.LineBasicMaterial({color:0xa4c4da,transparent:true,opacity:.75});materials.add(lm);
+   wire=new THREE.LineSegments(line,lm);wire.visible=state.wire;group.add(wire);
+  }
   const hmat=new THREE.MeshBasicMaterial({color:0xffd17a,wireframe:true});materials.add(hmat);highlight=new THREE.Mesh(sphere,hmat);highlight.visible=false;group.add(highlight);
   const canvas=renderer.domElement,ray=new THREE.Raycaster();
   const pairDistance=()=>{const a=[...pointers.values()];return a.length===2?Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y):0;};
@@ -101,7 +127,7 @@ export function createModelViewer(THREE,host,model,{onView=()=>{},onFailure=()=>
    else if(dx||dy){state=viewAction(viewAction(state,"yaw",dx*.45),"pitch",dy*.45);onView({...state});schedule();}
   });
   bind(canvas,"pointerup",e=>{
-   if(pointers.has(e.pointerId)&&!dragMoved&&pointers.size===1){const r=canvas.getBoundingClientRect();scene.updateMatrixWorld(true);ray.setFromCamera(new THREE.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1),camera);const hit=ray.intersectObjects(meshes,false)[0];if(hit)update("select",hit.object.userData.index);}
+   if(pointers.has(e.pointerId)&&!dragMoved&&pointers.size===1){const r=canvas.getBoundingClientRect();scene.updateMatrixWorld(true);ray.setFromCamera(new THREE.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1),camera);const hit=ray.intersectObjects(meshes,false)[0];if(hit){const index=hit.object.isInstancedMesh?hit.object.userData.indices[hit.instanceId]:hit.object.userData.index;if(Number.isInteger(index))update("select",index);}}
    pointers.delete(e.pointerId);
   });
   for(const type of ["pointercancel","lostpointercapture"])bind(canvas,type,e=>pointers.delete(e.pointerId));
