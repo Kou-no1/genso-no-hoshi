@@ -54,9 +54,23 @@ try{
  }
  await p.locator('[data-m3-action="close"]').click();assert.equal(await p.locator(".m3-stage canvas").count(),0);assert.equal(await p.evaluate(()=>localStorage.getItem("manabitane.genso.v1")),before);
  report.checks.push("all 5 crystals and 10 extents offline; instanced salt 125 sites, selection, wire toggle, unchanged storage");
+ await p.goto(base+"#gallery/crystal-section/iron");await p.locator(".cs-shell").waitFor();
+ assert.equal(await p.locator("[data-section-site]").count(),1);assert.equal(await p.locator(".m3-stage canvas").count(),0);
+ await p.locator('[data-m3-action="open"]').click();await p.locator('[data-m3-state="ready"]').waitFor({timeout:30000});
+ await p.waitForFunction(()=>document.querySelector(".m3-stage")?.dataset.modelSites==="1");
+ await p.locator('[data-cs-action="level"][data-cs-value="0"]').click();await p.locator('[data-m3-state="ready"]').waitFor({timeout:30000});
+ await p.waitForFunction(()=>document.querySelector(".m3-stage")?.dataset.modelSites==="4");assert.equal(await p.locator("[data-section-site]").count(),4);
+ await p.locator('[data-cs-action="display"][data-cs-value="all"]').click();await p.locator('[data-m3-state="ready"]').waitFor({timeout:30000});await p.waitForFunction(()=>document.querySelector(".m3-stage")?.dataset.modelSites==="9");
+ await p.locator('[data-cs-action="weight"][data-cs-value="0.25"]').click();assert.equal(await p.locator(".cs-share-pieces span").count(),4);
+ await p.locator('[data-cs-action="predict"][data-cs-value="0.5"]').click();assert.match(await p.locator(".cs-feedback").innerText(),/正解/);
+ await p.locator('[data-cs-action="case"][data-cs-value="salt"]').click();await p.locator('[data-m3-state="ready"]').waitFor({timeout:30000});assert.equal(await p.locator("[data-hard-site]").count(),0);await p.locator('[data-cs-action="extent"][data-cs-value="2"]').click();await p.locator('[data-m3-state="ready"]').waitFor({timeout:30000});await p.waitForFunction(()=>document.querySelector(".m3-stage")?.dataset.modelSites==="25");
+ await p.locator('[data-cs-action="axis"][data-cs-value="x"]').click();await p.locator('[data-m3-state="ready"]').waitFor({timeout:30000});await p.locator(".m3-stage").screenshot({path:out+"/salt-layer.png",animations:"disabled"});
+ assert.equal(await p.evaluate(()=>localStorage.getItem("manabitane.genso.v1")),before);report.checks.push("offline center layers, stable full-frame scale, boundary sharing, ideal hard sphere distinction");
  await ctx.close();
  const fallback=await browser.newContext({viewport:{width:320,height:844}});await fallback.addInitScript(()=>{const original=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(type,...args){return /^webgl/.test(type)?null:original.call(this,type,...args);};});
  const q=await fallback.newPage();q.on("pageerror",e=>report.errors.push(String(e)));await q.goto(base+"#structure/water");await q.locator('[data-m3-action="open"]').click();await q.locator('[data-m3-state="fallback"]').waitFor();assert.equal(await q.locator(".geom-viewer").count(),1);assert.equal(await q.locator(".geom-quiz").count(),1);await q.locator('[data-geometry-action="yaw"]').first().click();assert.equal(await q.locator(".geom-viewer").count(),1);report.checks.push("no WebGL: equivalent 2D operation and existing quiz at 320px");
  await q.goto(base+"#gallery/crystal-3d");await q.locator('[data-crystal-three] [data-m3-action="open"]').click();await q.locator('[data-m3-state="fallback"]').waitFor();assert.equal(await q.locator(".cm-view").count(),1);assert.equal(await q.locator(".cm-quiz").count(),1);report.checks.push("crystal no-WebGL fallback");
+ await q.goto(base+"#gallery/crystal-section/copper");await q.locator(".cs-shell").waitFor();await q.locator('[data-m3-action="open"]').click();await q.locator('[data-m3-state="fallback"]').waitFor();
+ await q.locator('[data-cs-action="axis"][data-cs-value="x"]').click();assert.ok(await q.locator("[data-section-site]").count()>0);assert.ok(await q.locator("[data-hard-site]").count()>0);assert.ok(await q.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+2));report.checks.push("section and hard-sphere 2D fallback at 320px");
  assert.deepEqual(report.errors,[]);await fallback.close();
 }finally{await writeFile(out+"/report.json",JSON.stringify(report,null,2));await browser?.close();server.kill();}
