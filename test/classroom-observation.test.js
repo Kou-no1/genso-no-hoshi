@@ -17,7 +17,7 @@ test("four comparisons use approved printable photos with exact attribution and 
  assert.equal(observationPair("<img>").id,observationPairs[0].id);
 });
 test("print parts and projection reveal remain independent of element scope",()=>{
- let s={...classInitial(),kind:"observation",scope:"custom",custom:[]};assert.equal(classKinds.length,6);
+ let s={...classInitial(),kind:"observation",scope:"custom",custom:[]};assert.equal(classKinds.length,7);
  assert.deepEqual(classPageParts(s),["questions","answers"]);assert.equal((classPreview(s).match(/class="class-sheet portrait"/g)||[]).length,2);
  for(const part of ["questions","answers"]){s=classAct(s,"part",part);const h=classPreview(s);assert.equal((h.match(/class="class-sheet portrait"/g)||[]).length,1);assert.ok(h.includes('data-observation-part="'+part+'"'));}
  assert.match(classroomPage(s),/観察する組み合わせ/);assert.doesNotMatch(classroomPage(s),/data-class-action="scope"|data-class-action="count"/);

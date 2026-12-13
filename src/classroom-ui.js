@@ -3,6 +3,7 @@ import {testVisual,testReasonField} from "./classroom-test-visual.js";
 import {researchVisualBody} from "./classroom-research.js";
 import {observationPairs,observationPair,observationSheetBody,observationProjection} from "./classroom-observation.js";
 import {trendShells} from "./periodic-trends.js";
+import {neutralAtomIds} from "./atom-three.js";
 import {atomThreePage,atomThreeState} from "./atom-three.js";
 import {research} from "./atlas-data.js";
 import {extraResearch} from "./research-extra.js";
