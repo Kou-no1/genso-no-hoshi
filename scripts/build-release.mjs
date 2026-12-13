@@ -56,6 +56,9 @@ const root=fileURLToPath(new URL("../",import.meta.url)),dest=resolve(root,"rele
 const read=p=>readFile(resolve(root,p),"utf8");
 const pkg=JSON.parse(await read("package.json")),worker=await read("sw.js");
 const shell=JSON.parse(worker.match(/const SHELL=(\[.*?\]);/)[1]);
+const threeLock=JSON.parse(await read("vendor/three/vendor-lock.json"));assert.equal(threeLock.version,"0.180.0");assert.equal(threeLock.license,"MIT");
+for(const [name,entry] of Object.entries(threeLock.files)){const path="vendor/three/"+name,bytes=await readFile(resolve(root,path));assert.ok(shell.includes("./"+path));assert.equal(createHash("sha1").update("blob "+bytes.length+"\0").update(bytes).digest("hex"),entry.gitBlobSha,"upstream Three.js blob "+name);}
+assert.ok(shell.includes("./src/manabitane-3d.js")&&shell.includes("./src/molecule-three.js"));
 const heroRegistered=(await read("src/hero-registry.js")).includes("export const heroMediaRegistered=true;");
 const heroExpected=JSON.parse(await read("assets/hero/expected-manifest.json"));for(const f of heroExpected.files){assert.equal(shell.includes("./"+f.path),heroRegistered);if(heroRegistered){const b=await readFile(resolve(root,f.path));assert.equal(b.length,f.bytes);assert.equal(createHash("sha256").update(b).digest("hex"),f.sha256);}}
 assert.match(worker,new RegExp("genso-shell-"+pkg.version.replaceAll(".","\\.")));
