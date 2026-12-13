@@ -33,7 +33,7 @@ export function createModelViewer(THREE,host,model,{onView=()=>{},onFailure=()=>
  const vec=a=>new THREE.Vector3(a.x,a.y,a.z);
  const material=(color,opts={})=>{const m=new THREE.MeshStandardMaterial({color,roughness:.43,metalness:.06,...opts});materials.add(m);return m;};
  const geom=g=>{geometries.add(g);return g;};
- let camera,highlight,wire;
+ let camera,highlight,wire,lastWidth=0,lastHeight=0,lastDpr=0;
  function dispose(){
   if(disposed)return;disposed=true;cancelAnimationFrame(frame);observer?.disconnect();for(const fn of listen)fn();pointers.clear();
   for(const mesh of meshes)if(mesh.isInstancedMesh)mesh.dispose();
@@ -46,8 +46,9 @@ export function createModelViewer(THREE,host,model,{onView=()=>{},onFailure=()=>
   try{
    const w=Math.max(1,host.clientWidth),h=Math.max(1,host.clientHeight),aspect=w/h;
    if(w<2||h<2)return;
-   renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,state.quality==="normal"?1.5:1));
-   renderer.setSize(w,h,false);
+   const dpr=Math.min(window.devicePixelRatio||1,state.quality==="normal"?1.5:1);
+   if(dpr!==lastDpr){renderer.setPixelRatio(dpr);lastDpr=dpr;lastWidth=0;}
+   if(w!==lastWidth||h!==lastHeight){renderer.setSize(w,h,false);lastWidth=w;lastHeight=h;}
    const half=1.62,wide=Math.max(1,aspect),tall=Math.max(1,1/aspect);
    camera.left=-half*wide;camera.right=half*wide;camera.top=half*tall;camera.bottom=-half*tall;camera.zoom=state.zoom;camera.updateProjectionMatrix();
    group.rotation.set(THREE.MathUtils.degToRad(state.pitch),THREE.MathUtils.degToRad(state.yaw),0,"XYZ");
