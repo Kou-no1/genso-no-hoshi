@@ -21,7 +21,7 @@ test("BCC and FCC ideal hard sphere sections use analytic circle radii and known
  assert.equal(b.circles.length,1);assert.ok(Math.abs(b.radius-Math.sqrt(3)/4)<1e-10);
  assert.ok(Math.abs(b.circles[0].radius-b.radius)<1e-10);assert.ok(Math.abs(b.packing-Math.PI*Math.sqrt(3)/8)<1e-10);
  assert.ok(Math.abs(f.packing-Math.PI/(3*Math.sqrt(2)))<1e-10);
- const off=hardSphereSection("iron",1,"z",.25);assert.equal(off.circles.length,9);assert.ok(off.circles.every(c=>c.radius<b.radius));
+ const off=hardSphereSection("iron",1,"z",.25);assert.equal(off.circles.length,5);assert.deepEqual(off.circles.map(c=>c.sourceIndex).sort((a,b)=>a-b),crystalModel("iron",1).sites.flatMap((p,i)=>p.z===0||p.z===.5?[i]:[]));assert.ok(off.circles.every(c=>c.radius<b.radius));
  for(const id of ["salt","diamond","graphite"])assert.equal(hardSphereSection(id,1,"z",0),null);
  assert.equal(hardSphereSection("iron",1,"bad",0),null);assert.equal(hardSphereSection("iron",1,"z",-1),null);
 });
