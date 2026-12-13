@@ -15,7 +15,7 @@ try{
  await go("structure/water");
  assert.equal(await p.locator(".m3-stage canvas").count(),0);
  await p.locator('[data-m3-action="open"]').click();await p.locator('[data-m3-state="ready"]').waitFor({timeout:30000});
- assert.equal(await p.locator(".m3-stage canvas").count(),1);
+ assert.equal(await p.locator(".m3-stage canvas").count(),1);assert.equal(await p.locator('[data-m3-action="open"]').getAttribute("aria-expanded"),"true");
  await p.locator('[data-m3-action="select"][data-m3-value="1"]').click();assert.equal(await p.locator('[data-m3-action="select"][data-m3-value="1"]').getAttribute("aria-pressed"),"true");
  await p.locator('[data-m3-action="top"]').click();await p.locator(".m3-stage").focus();await p.keyboard.press("ArrowLeft");await p.keyboard.press("+");await p.keyboard.press("Home");
  assert.equal(await p.locator('[data-m3-action="select"][data-m3-value="1"]').getAttribute("aria-pressed"),"false");
@@ -23,7 +23,7 @@ try{
  await p.locator(".m3-stage").screenshot({path:out+"/water.png",animations:"disabled"});
  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+2));
  const before=await p.evaluate(()=>localStorage.getItem("manabitane.genso.v1"));
- await p.locator('[data-m3-action="close"]').click();assert.equal(await p.locator(".m3-stage canvas").count(),0);assert.equal(await p.locator(".geom-viewer").count(),1);
+ await p.locator('[data-m3-action="close"]').click();assert.equal(await p.locator('[data-m3-action="open"]').getAttribute("aria-expanded"),"false");assert.ok(await p.locator('[data-m3-action="open"]').evaluate(e=>e===document.activeElement));assert.equal(await p.locator(".m3-stage canvas").count(),0);assert.equal(await p.locator(".geom-viewer").count(),1);
  for(const id of ["carbon-dioxide","ammonia","methane","hydrogen","oxygen","nitrogen","ozone"]){
   await p.locator('[data-geometry-action="choose"][data-geometry-value="'+id+'"]').click();await p.locator('[data-m3-action="open"]').click();await p.locator('[data-m3-state="ready"]').waitFor({timeout:30000});
   assert.equal(await p.locator(".m3-stage canvas").count(),1);await p.locator('[data-m3-action="close"]').click();

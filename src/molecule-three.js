@@ -20,8 +20,10 @@ export function mountThreePanel(panel,model,{describe,autoOpen=false}={}){
  let viewer=null,disposed=false,generation=0,loading=false,view=defaultView();
  const setStatus=t=>{status.textContent=t;};
  function close(failed=false){
+  const restoreFocus=work.contains(document.activeElement)||document.activeElement===open;
   generation++;loading=false;viewer?.dispose();viewer=null;host.replaceChildren();work.hidden=true;open.disabled=false;open.hidden=false;
   panel.dataset.m3State=failed?"fallback":"closed";
+  open.setAttribute("aria-expanded","false");if(restoreFocus)open.focus({preventScroll:true});
   setStatus(failed?"3Dを表示できません。この端末では上の2D模型と同じ問題で学習できます。":"3Dを閉じました。上の2D模型でも学習できます。");
  }
  function updateUI(v){
@@ -39,8 +41,8 @@ export function mountThreePanel(panel,model,{describe,autoOpen=false}={}){
    work.hidden=false;const initial=defaultView();initial.quality=view.quality;
    viewer=createModelViewer(THREE,host,model,{initial,onView:updateUI,onFailure:()=>{if(!disposed&&token===generation)close(true);}});
    if(disposed||token!==generation){viewer?.dispose();viewer=null;return;}
-   loading=false;panel.dataset.m3State="ready";open.hidden=true;open.disabled=false;setStatus("ドラッグ・ピンチ、または下のボタンで操作できます。");
-   host.focus({preventScroll:true});
+   loading=false;open.setAttribute("aria-expanded","true");panel.dataset.m3State="ready";open.hidden=true;open.disabled=false;setStatus("ドラッグ・ピンチ、または下のボタンで操作できます。");
+   if(!autoOpen||document.activeElement===open)host.focus({preventScroll:true});
   }catch{if(!disposed&&token===generation)close(true);}
  }
  function click(e){
@@ -53,6 +55,6 @@ export function mountThreePanel(panel,model,{describe,autoOpen=false}={}){
   else if(action==="select-next"||action==="select-prev"){const n=model.atoms.length,i=view.selected;viewer.update("select",i===null?(action==="select-next"?0:n-1):(i+(action==="select-next"?1:n-1))%n);}
   else viewer.update(action,action==="select"?Number(v):v);
  }
- panel.dataset.m3State="closed";panel.addEventListener("click",click);if(autoOpen)start();
+ panel.dataset.m3State="closed";open.setAttribute("aria-expanded","false");panel.addEventListener("click",click);if(autoOpen)start();
  return ()=>{disposed=true;generation++;panel.removeEventListener("click",click);viewer?.dispose();viewer=null;};
 }
